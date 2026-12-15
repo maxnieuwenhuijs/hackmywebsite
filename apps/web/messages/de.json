@@ -885,7 +885,7 @@
       "reportLanguage": "Sprache des Berichts",
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
       "statement": {
-        "standard": "Die ausgewählte Domain gehört mir oder ich bin befugt, für ihren Inhaber zu handeln. Ich ermächtige hackmywebsite.ai, diese Sicherheitsprüfung an dieser Domain und ihrem www-Host im von mir gewählten Paket durchzuführen. Mir ist bekannt, dass der Testverkehr von den Scanner-Adressen kommt, die hackmywebsite.ai veröffentlicht, und dass der Preis des Pakets reserviert wird, sobald die Prüfung in der Warteschlange steht: Eine abgeschlossene Prüfung kostet diesen Preis, und eine Prüfung, die vorzeitig mit einem Teilergebnis endet oder die ich abbreche, während sie läuft, kostet die geleistete Arbeit, höchstens diesen Preis. Ich bestelle diese Prüfung für ein Unternehmen oder einen Beruf, nicht als Verbraucher. Ich habe Version 1.0 dieser Dokumente der Nerd B.V., des Unternehmens hinter hackmywebsite.ai, gelesen und akzeptiere sie: Allgemeine Geschäftsbedingungen, Testvollmacht und Testregeln, Nutzungsrichtlinie und Auftragsverarbeitungsvertrag. Mir ist bekannt, dass ein Sicherheitstest eine Website stören kann, dass diese Dokumente die Haftung der Nerd B.V. begrenzen und dass ich die Nerd B.V. von Ansprüchen Dritter aus dieser Prüfung freistelle.",
+        "standard": "Die ausgewählte Domain gehört mir oder ich bin befugt, für ihren Inhaber zu handeln. Ich ermächtige hackmywebsite.ai, diese Sicherheitsprüfung an dieser Domain und ihrem www-Host im von mir gewählten Paket durchzuführen. Mir ist bekannt, dass der Testverkehr von den Scanner-Adressen kommt, die hackmywebsite.ai veröffentlicht, und dass der Preis des Pakets reserviert wird, sobald die Prüfung in der Warteschlange steht: Eine abgeschlossene Prüfung kostet diesen Preis, und eine Prüfung, die vorzeitig mit einem Teilergebnis endet oder die ich abbreche, während sie läuft, kostet die geleistete Arbeit, höchstens diesen Preis. Ich bestelle diese Prüfung für ein Unternehmen oder einen Beruf, nicht als Verbraucher. Ich habe Version 1.1 dieser Dokumente der Nerd B.V., des Unternehmens hinter hackmywebsite.ai, gelesen und akzeptiere sie: Allgemeine Geschäftsbedingungen, Testvollmacht und Testregeln, Nutzungsrichtlinie und Auftragsverarbeitungsvertrag. Mir ist bekannt, dass ein Sicherheitstest eine Website stören kann, dass diese Dokumente die Haftung der Nerd B.V. begrenzen und dass ich die Nerd B.V. von Ansprüchen Dritter aus dieser Prüfung freistelle.",
         "deep": "Für diese Deep-Prüfung stimme ich ausdrücklich Tests zu, die Daten verändern. Die Agenten dürfen auf dem Ziel eigene Testobjekte anlegen, dürfen nur diese Objekte verändern und müssen die Änderungen rückgängig machen, wenn sie fertig sind."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Noch keine Befunde. Die Liste füllt sich, sobald der Schwarm sie meldet.",
         "empty": "Für diesen Lauf wurden keine Befunde aufgezeichnet.",
         "untitled": "Befund ohne Titel",
-        "noEndpoint": "Endpunkt nicht erfasst"
+        "noEndpoint": "Endpunkt nicht erfasst",
+        "locked": "Der Liefercode ist nicht mehr gültig. Fordern Sie oben einen neuen Code an, um den versiegelten Bericht zu öffnen."
       },
       "updates": {
         "title": "Fortschrittsmeldungen",
@@ -1153,7 +1154,8 @@
       "limited": "Sie haben in der letzten Stunde {limit} neue Codes angefordert. Der nächste ist nach {retry} möglich.",
       "anHour": "einer Stunde",
       "rules": "Der Zustellcode läuft nach 48 Stunden ab. Zum Entschlüsseln ist Ihre Passphrase erforderlich. Ein neuer Code ersetzt den aktuellen und geht nur an die Kontoadresse. Höchstens {limit} neue Codes pro Stunde.",
-      "localCode": "Lokaler Zustellcode: {code}"
+      "localCode": "Lokaler Zustellcode: {code}",
+      "retention": "Ihr versiegelter Bericht bleibt 90 Tage nach dem Test verfügbar und wird danach automatisch gelöscht. Er ist mit Ihrem Schlüssel verschlüsselt; wir können ihn nicht lesen."
     },
     "swarm": {
       "warning": "Warnung",

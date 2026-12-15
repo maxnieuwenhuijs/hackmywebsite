@@ -55,6 +55,12 @@ const PINNED = {
     deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
     languages: "567f4736a2a55cb6fbd0be9a478fdbd24bf1e352ae48ea3be83a912a6ebae12c",
   },
+  // The data processing agreement of 1.1 says the report and its findings are erased 90 days after the test.
+  "2026-12-15.1": {
+    standard: "93c8f75a388eb3cae2549b8f466d9feceb61ee05f4a963f72e5a5e7b6a72f493",
+    deep: "675235d8c6ce4a7aa27db9fa00c7ccaf8483c2e2c1c0f04a05d45c80ad9d0d6d",
+    languages: "e95c9e01d1a6cc2e286ed4a3757070dc69f34cc0d85f57399c2a00031d8ab15a",
+  },
 };
 
 /** What the order form shows in one language: the two statements, and the names of the four documents. */

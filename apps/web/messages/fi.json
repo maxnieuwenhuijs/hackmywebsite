@@ -885,7 +885,7 @@
       "reportLanguage": "Raportin kieli",
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
       "statement": {
-        "standard": "Omistan valitun verkkotunnuksen tai minulla on valtuudet toimia sen omistajan puolesta. Valtuutan hackmywebsite.ai:n tekemään tämän tietoturva-arvioinnin kyseiselle verkkotunnukselle ja sen www-isännälle valitsemassani paketissa. Ymmärrän, että testiliikenne tulee skannerin osoitteista, jotka hackmywebsite.ai julkaisee, ja että paketin hinta varataan, kun arviointi asetetaan jonoon: valmis arviointi maksaa tämän hinnan, ja arviointi, joka päättyy ennenaikaisesti osittaiseen tulokseen tai jonka peruutan sen ollessa käynnissä, maksaa tehdyn työn verran, enintään tämän hinnan. Tilaan tämän arvioinnin yritystä tai ammattia varten, en kuluttajana. Olen lukenut ja hyväksyn version 1.0 näistä Nerd B.V.:n, hackmywebsite.ai:n takana olevan yrityksen, asiakirjoista: Yleiset ehdot, Testausvaltuutus ja testaussäännöt, Hyväksyttävän käytön säännöt ja Tietojenkäsittelysopimus. Ymmärrän, että tietoturvatesti voi häiritä verkkosivustoa, että nämä asiakirjat rajoittavat Nerd B.V.:n vastuuta ja että vapautan Nerd B.V.:n vastuusta tätä arviointia koskevissa kolmansien osapuolten vaatimuksissa.",
+        "standard": "Omistan valitun verkkotunnuksen tai minulla on valtuudet toimia sen omistajan puolesta. Valtuutan hackmywebsite.ai:n tekemään tämän tietoturva-arvioinnin kyseiselle verkkotunnukselle ja sen www-isännälle valitsemassani paketissa. Ymmärrän, että testiliikenne tulee skannerin osoitteista, jotka hackmywebsite.ai julkaisee, ja että paketin hinta varataan, kun arviointi asetetaan jonoon: valmis arviointi maksaa tämän hinnan, ja arviointi, joka päättyy ennenaikaisesti osittaiseen tulokseen tai jonka peruutan sen ollessa käynnissä, maksaa tehdyn työn verran, enintään tämän hinnan. Tilaan tämän arvioinnin yritystä tai ammattia varten, en kuluttajana. Olen lukenut ja hyväksyn version 1.1 näistä Nerd B.V.:n, hackmywebsite.ai:n takana olevan yrityksen, asiakirjoista: Yleiset ehdot, Testausvaltuutus ja testaussäännöt, Hyväksyttävän käytön säännöt ja Tietojenkäsittelysopimus. Ymmärrän, että tietoturvatesti voi häiritä verkkosivustoa, että nämä asiakirjat rajoittavat Nerd B.V.:n vastuuta ja että vapautan Nerd B.V.:n vastuusta tätä arviointia koskevissa kolmansien osapuolten vaatimuksissa.",
         "deep": "Tätä Deep-arviointia varten annan nimenomaisen suostumukseni testeihin, jotka muuttavat tietoja. Agentit saavat luoda kohteeseen omia testiobjekteja, saavat muuttaa vain niitä ja niiden on palautettava muutokset, kun ne ovat valmiita."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Ei vielä havaintoja. Lista täyttyy, kun parvi raportoi niitä.",
         "empty": "Tälle ajolle ei kirjattu havaintoja.",
         "untitled": "Nimetön havainto",
-        "noEndpoint": "kohdetta ei kirjattu"
+        "noEndpoint": "kohdetta ei kirjattu",
+        "locked": "Toimituskoodi ei ole enää voimassa. Pyydä uusi koodi yllä avataksesi sinetöidyn raportin."
       },
       "updates": {
         "title": "Tilannepäivitykset",
@@ -1153,7 +1154,8 @@
       "limited": "Pyysit {limit} uutta koodia viimeisen tunnin aikana. Seuraava on mahdollinen {retry} kuluttua.",
       "anHour": "tunnin",
       "rules": "Toimituskoodi vanhenee 48 tunnin kuluttua. Salauksen purkuun tarvitaan tunnuslauseesi. Uusi koodi korvaa nykyisen ja lähetetään vain tilin osoitteeseen. Enintään {limit} uutta koodia tunnissa.",
-      "localCode": "Paikallinen toimituskoodi: {code}"
+      "localCode": "Paikallinen toimituskoodi: {code}",
+      "retention": "Sinetöity raporttisi on saatavilla 90 päivää testin jälkeen ja poistetaan sen jälkeen automaattisesti. Se on salattu avaimellasi; emme voi lukea sitä."
     },
     "swarm": {
       "warning": "varoitus",

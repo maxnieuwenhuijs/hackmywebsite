@@ -885,7 +885,7 @@
       "reportLanguage": "Rapportens sprog",
       "authorizationNote": "Vi gemmer denne tilladelse med hver kørsel: hvem der gav den, hvornår, og for hvilket domæne og hvilken pakke.",
       "statement": {
-        "standard": "Jeg ejer det valgte domæne, eller jeg har fuldmagt til at handle på ejerens vegne. Jeg giver hackmywebsite.ai tilladelse til at udføre denne sikkerhedstest på domænet og dets www-host med den pakke, jeg har valgt. Jeg forstår, at testtrafikken kommer fra de scanneradresser, som hackmywebsite.ai offentliggør, og at pakkens pris reserveres, når testen sættes i kø: En gennemført test koster den pris, og en test, der slutter før tid med et delvist resultat, eller som jeg annullerer, mens den kører, koster det udførte arbejde, højst den pris. Jeg bestiller denne test til en virksomhed eller et erhverv, ikke som forbruger. Jeg har læst og accepterer version 1.0 af disse dokumenter fra Nerd B.V., virksomheden bag hackmywebsite.ai: Generelle vilkår, Testfuldmagt og testregler, Regler for acceptabel brug og Databehandleraftale. Jeg forstår, at en sikkerhedstest kan forstyrre et website, at disse dokumenter begrænser Nerd B.V.s ansvar, og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne test.",
+        "standard": "Jeg ejer det valgte domæne, eller jeg har fuldmagt til at handle på ejerens vegne. Jeg giver hackmywebsite.ai tilladelse til at udføre denne sikkerhedstest på domænet og dets www-host med den pakke, jeg har valgt. Jeg forstår, at testtrafikken kommer fra de scanneradresser, som hackmywebsite.ai offentliggør, og at pakkens pris reserveres, når testen sættes i kø: En gennemført test koster den pris, og en test, der slutter før tid med et delvist resultat, eller som jeg annullerer, mens den kører, koster det udførte arbejde, højst den pris. Jeg bestiller denne test til en virksomhed eller et erhverv, ikke som forbruger. Jeg har læst og accepterer version 1.1 af disse dokumenter fra Nerd B.V., virksomheden bag hackmywebsite.ai: Generelle vilkår, Testfuldmagt og testregler, Regler for acceptabel brug og Databehandleraftale. Jeg forstår, at en sikkerhedstest kan forstyrre et website, at disse dokumenter begrænser Nerd B.V.s ansvar, og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne test.",
         "deep": "Til denne Deep-test giver jeg udtrykkeligt samtykke til test, der ændrer data. Agenterne må oprette deres egne testobjekter på målet, må kun ændre disse objekter og skal rulle ændringerne tilbage, når de er færdige."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Ingen fund endnu. Listen fyldes, efterhånden som sværmen rapporterer dem.",
         "empty": "Der blev ikke registreret fund for denne kørsel.",
         "untitled": "Fund uden titel",
-        "noEndpoint": "endpoint ikke registreret"
+        "noEndpoint": "endpoint ikke registreret",
+        "locked": "Leveringskoden er ikke længere gyldig. Bed om en ny kode ovenfor for at åbne den forseglede rapport."
       },
       "updates": {
         "title": "Statusopdateringer",
@@ -1153,7 +1154,8 @@
       "limited": "Du har bedt om {limit} nye koder inden for den seneste time. Den næste er mulig efter {retry}.",
       "anHour": "en time",
       "rules": "Leveringskoden udløber efter 48 timer. Din adgangssætning kræves for at dekryptere. En ny kode erstatter den nuværende og sendes kun til kontoens adresse. Højst {limit} nye koder pr. time.",
-      "localCode": "Lokal leveringskode: {code}"
+      "localCode": "Lokal leveringskode: {code}",
+      "retention": "Din forseglede rapport er tilgængelig i 90 dage efter testen og slettes derefter automatisk. Den er krypteret med din nøgle; vi kan ikke læse den."
     },
     "swarm": {
       "warning": "advarsel",

@@ -252,6 +252,7 @@ export async function FinalReportCard({ runId, userId }: { runId: string; userId
         <>
           <DeliveryLine state={state} t={t} f={f} />
           <MailLine state={state} t={t} />
+          <p className="mt-2 text-xs leading-5 text-slate-500">{t("retention")}</p>
 
           <div className="mt-4 border-t border-slate-100 pt-4">
             {reissue.allowed ? (

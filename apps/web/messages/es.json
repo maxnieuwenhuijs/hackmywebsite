@@ -885,7 +885,7 @@
       "reportLanguage": "Idioma del informe",
       "authorizationNote": "Guardamos un registro de esta autorización con cada prueba: quién la dio, cuándo y para qué dominio y paquete.",
       "statement": {
-        "standard": "El dominio seleccionado es mío o tengo autorización para actuar en nombre de su propietario. Autorizo a hackmywebsite.ai a realizar esta evaluación de seguridad en ese dominio y su host www, con el paquete que he elegido. Entiendo que el tráfico de la prueba procede de las direcciones del escáner que publica hackmywebsite.ai y que el precio del paquete se retiene cuando la evaluación entra en la cola: una evaluación completada cuesta ese precio, y una que termina antes con un resultado parcial o que cancelo mientras está en curso cuesta el trabajo realizado, hasta ese precio como máximo. Pido esta evaluación para una empresa o una profesión, no como consumidor. He leído y acepto la versión 1.0 de estos documentos de Nerd B.V., la empresa que está detrás de hackmywebsite.ai: Condiciones generales, Autorización de pruebas y reglas de la prueba, Política de uso aceptable y Acuerdo de tratamiento de datos. Entiendo que una prueba de seguridad puede alterar el funcionamiento de un sitio web, que estos documentos limitan la responsabilidad de Nerd B.V. y que mantendré indemne a Nerd B.V. frente a reclamaciones de terceros sobre esta evaluación.",
+        "standard": "El dominio seleccionado es mío o tengo autorización para actuar en nombre de su propietario. Autorizo a hackmywebsite.ai a realizar esta evaluación de seguridad en ese dominio y su host www, con el paquete que he elegido. Entiendo que el tráfico de la prueba procede de las direcciones del escáner que publica hackmywebsite.ai y que el precio del paquete se retiene cuando la evaluación entra en la cola: una evaluación completada cuesta ese precio, y una que termina antes con un resultado parcial o que cancelo mientras está en curso cuesta el trabajo realizado, hasta ese precio como máximo. Pido esta evaluación para una empresa o una profesión, no como consumidor. He leído y acepto la versión 1.1 de estos documentos de Nerd B.V., la empresa que está detrás de hackmywebsite.ai: Condiciones generales, Autorización de pruebas y reglas de la prueba, Política de uso aceptable y Acuerdo de tratamiento de datos. Entiendo que una prueba de seguridad puede alterar el funcionamiento de un sitio web, que estos documentos limitan la responsabilidad de Nerd B.V. y que mantendré indemne a Nerd B.V. frente a reclamaciones de terceros sobre esta evaluación.",
         "deep": "Para esta evaluación Deep doy mi consentimiento explícito a pruebas que cambian datos. Los agentes pueden crear sus propios objetos de prueba en el objetivo, solo pueden cambiar esos objetos y deben deshacer los cambios cuando terminen."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Aún no hay hallazgos. La lista se llena a medida que el enjambre los comunica.",
         "empty": "No se registraron hallazgos en esta prueba.",
         "untitled": "Hallazgo sin título",
-        "noEndpoint": "endpoint no registrado"
+        "noEndpoint": "endpoint no registrado",
+        "locked": "El código de entrega ya no es válido. Solicita un nuevo código arriba para abrir el informe sellado."
       },
       "updates": {
         "title": "Actualizaciones de progreso",
@@ -1153,7 +1154,8 @@
       "limited": "Has pedido {limit} códigos nuevos en la última hora. El siguiente será posible dentro de {retry}.",
       "anHour": "una hora",
       "rules": "El código de entrega caduca a las 48 horas. Se necesita tu frase de contraseña para descifrar. Un código nuevo sustituye al actual y solo se envía a la dirección de la cuenta. Como máximo {limit} códigos nuevos por hora.",
-      "localCode": "Código de entrega local: {code}"
+      "localCode": "Código de entrega local: {code}",
+      "retention": "Tu informe sellado sigue disponible durante 90 días después del test y luego se borra automáticamente. Está cifrado con tu clave; nosotros no podemos leerlo."
     },
     "swarm": {
       "warning": "aviso",

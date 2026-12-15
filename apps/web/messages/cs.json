@@ -885,7 +885,7 @@
       "reportLanguage": "Jazyk zprávy",
       "authorizationNote": "U každého testu uchováváme záznam o tomto pověření: kdo ho dal, kdy a pro jakou doménu a balíček.",
       "statement": {
-        "standard": "Vybraná doména patří mně, nebo mám oprávnění jednat jménem jejího vlastníka. Pověřuji hackmywebsite.ai provedením tohoto bezpečnostního testu na této doméně a jejím hostiteli www ve zvoleném balíčku. Rozumím, že testovací provoz přichází z adres skeneru, které hackmywebsite.ai zveřejňuje, a že cena balíčku se zablokuje, jakmile je test zařazen do fronty: dokončený test stojí tuto cenu a test, který skončí dříve s částečným výsledkem nebo který za běhu zruším, stojí odvedenou práci, nejvýše však tuto cenu. Tento test objednávám pro podnikání nebo povolání, nikoli jako spotřebitel. Potvrzuji přečtení a přijetí verze 1.0 těchto dokumentů společnosti Nerd B.V., která stojí za hackmywebsite.ai: Všeobecné obchodní podmínky, Pověření k testování a pravidla testu, Zásady přijatelného užívání a Smlouva o zpracování osobních údajů. Rozumím, že bezpečnostní test může narušit provoz webu, že tyto dokumenty omezují odpovědnost společnosti Nerd B.V. a že společnost Nerd B.V. odškodním za nároky třetích osob týkající se tohoto testu.",
+        "standard": "Vybraná doména patří mně, nebo mám oprávnění jednat jménem jejího vlastníka. Pověřuji hackmywebsite.ai provedením tohoto bezpečnostního testu na této doméně a jejím hostiteli www ve zvoleném balíčku. Rozumím, že testovací provoz přichází z adres skeneru, které hackmywebsite.ai zveřejňuje, a že cena balíčku se zablokuje, jakmile je test zařazen do fronty: dokončený test stojí tuto cenu a test, který skončí dříve s částečným výsledkem nebo který za běhu zruším, stojí odvedenou práci, nejvýše však tuto cenu. Tento test objednávám pro podnikání nebo povolání, nikoli jako spotřebitel. Potvrzuji přečtení a přijetí verze 1.1 těchto dokumentů společnosti Nerd B.V., která stojí za hackmywebsite.ai: Všeobecné obchodní podmínky, Pověření k testování a pravidla testu, Zásady přijatelného užívání a Smlouva o zpracování osobních údajů. Rozumím, že bezpečnostní test může narušit provoz webu, že tyto dokumenty omezují odpovědnost společnosti Nerd B.V. a že společnost Nerd B.V. odškodním za nároky třetích osob týkající se tohoto testu.",
         "deep": "U tohoto testu Deep výslovně souhlasím s testy, které mění data. Agenti si mohou na cíli vytvořit vlastní testovací objekty, smějí měnit jen tyto objekty a po skončení musí změny vrátit zpět."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Zatím žádné nálezy. Seznam se plní, jak je roj hlásí.",
         "empty": "Pro tento test nebyly zaznamenány žádné nálezy.",
         "untitled": "Nález bez názvu",
-        "noEndpoint": "koncový bod nezaznamenán"
+        "noEndpoint": "koncový bod nezaznamenán",
+        "locked": "Dodací kód již není platný. Požádejte výše o nový kód, abyste otevřeli zapečetěnou zprávu."
       },
       "updates": {
         "title": "Průběžné zprávy",
@@ -1153,7 +1154,8 @@
       "limited": "Za poslední hodinu jste si vyžádali {limit} nových kódů. Další bude možný po {retry}.",
       "anHour": "hodině",
       "rules": "Doručovací kód vyprší po 48 hodinách. K dešifrování je nutné vaše heslo. Nový kód nahradí současný a jde jen na adresu účtu. Nejvýše {limit} nových kódů za hodinu.",
-      "localCode": "Místní doručovací kód: {code}"
+      "localCode": "Místní doručovací kód: {code}",
+      "retention": "Vaše zapečetěná zpráva zůstává dostupná 90 dní po testu a poté se automaticky smaže. Je zašifrovaná vaším klíčem; nemůžeme ji přečíst."
     },
     "swarm": {
       "warning": "varování",

@@ -101,7 +101,7 @@ export const dataProcessingNl: LegalText = {
       title: "Bewaren en wissen",
       clauses: [
         "De werkbestanden van een Test, zoals de ruwe antwoorden van de Doelwebsite en de werkaantekeningen van de Agents, bewaart Nerd niet langer dan nodig is om het Rapport te maken, te controleren en vragen daarover te beantwoorden, en ten hoogste 90 dagen na het einde van de Test.",
-        "Het Rapport wordt versleuteld met de sleutel van de Klant bewaard. Nerd kan het niet lezen. Het Rapport en de lijst van bevindingen blijven in het Account beschikbaar zolang het Account bestaat, zodat de Klant ze kan raadplegen en een volgende Test erop kan voortbouwen.",
+        "Het Rapport wordt versleuteld met de sleutel van de Klant bewaard. Nerd kan het niet lezen. Het Rapport en de lijst van bevindingen blijven in het Account beschikbaar tot 90 dagen na het einde van de Test, zodat de Klant ze kan raadplegen en er een volgende Test op kan baseren. Daarna wist Nerd ze automatisch.",
         "Vraagt de Klant om een Rapport of de bevindingen van een Test eerder te wissen, dan doet Nerd dat binnen 30 dagen.",
         "Bij verwijdering van het Account wist Nerd de Tests, de bevindingen en de Rapporten. Nerd bewaart daarna alleen wat de Privacyverklaring noemt, zoals het bewijs van de machtiging en de samenvatting van het scanverkeer. Die gegevens bevatten geen Testgegevens.",
         "Een wettelijke bewaarplicht gaat voor op dit artikel.",

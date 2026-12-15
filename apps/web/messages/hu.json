@@ -885,7 +885,7 @@
       "reportLanguage": "A jelentés nyelve",
       "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
       "statement": {
-        "standard": "A kiválasztott domain az enyém, vagy jogosult vagyok a tulajdonosa nevében eljárni. Felhatalmazom a hackmywebsite.ai-t, hogy ezt a biztonsági vizsgálatot az általam választott csomagban elvégezze ezen a domainen és annak www hosztján. Tudomásul veszem, hogy a tesztforgalom a hackmywebsite.ai által közzétett szkennercímekről érkezik, és hogy a csomag ára a vizsgálat sorba állításakor zárolásra kerül: a befejezett vizsgálat ennyibe kerül, az a vizsgálat pedig, amely részeredménnyel idő előtt véget ér, vagy amelyet futás közben megszakítok, az elvégzett munka árába kerül, legfeljebb a csomag áráig. Ezt a vizsgálatot vállalkozás vagy szakma céljára rendelem meg, nem fogyasztóként. Elolvastam és elfogadom a hackmywebsite.ai mögött álló Nerd B.V. alábbi dokumentumainak 1.0 verzióját: Általános szerződési feltételek, Tesztelési felhatalmazás és tesztelési szabályok, Az elfogadható használat szabályai és Adatfeldolgozási megállapodás. Tudomásul veszem, hogy egy biztonsági teszt megzavarhatja egy weboldal működését, hogy ezek a dokumentumok korlátozzák a Nerd B.V. felelősségét, és hogy mentesítem a Nerd B.V.-t harmadik felek e vizsgálattal kapcsolatos követelései alól.",
+        "standard": "A kiválasztott domain az enyém, vagy jogosult vagyok a tulajdonosa nevében eljárni. Felhatalmazom a hackmywebsite.ai-t, hogy ezt a biztonsági vizsgálatot az általam választott csomagban elvégezze ezen a domainen és annak www hosztján. Tudomásul veszem, hogy a tesztforgalom a hackmywebsite.ai által közzétett szkennercímekről érkezik, és hogy a csomag ára a vizsgálat sorba állításakor zárolásra kerül: a befejezett vizsgálat ennyibe kerül, az a vizsgálat pedig, amely részeredménnyel idő előtt véget ér, vagy amelyet futás közben megszakítok, az elvégzett munka árába kerül, legfeljebb a csomag áráig. Ezt a vizsgálatot vállalkozás vagy szakma céljára rendelem meg, nem fogyasztóként. Elolvastam és elfogadom a hackmywebsite.ai mögött álló Nerd B.V. alábbi dokumentumainak 1.1 verzióját: Általános szerződési feltételek, Tesztelési felhatalmazás és tesztelési szabályok, Az elfogadható használat szabályai és Adatfeldolgozási megállapodás. Tudomásul veszem, hogy egy biztonsági teszt megzavarhatja egy weboldal működését, hogy ezek a dokumentumok korlátozzák a Nerd B.V. felelősségét, és hogy mentesítem a Nerd B.V.-t harmadik felek e vizsgálattal kapcsolatos követelései alól.",
         "deep": "Ehhez a Deep vizsgálathoz kifejezetten hozzájárulok az adatokat módosító tesztekhez. Az ügynökök létrehozhatják a saját tesztobjektumaikat a célponton, csak ezeket az objektumokat módosíthatják, és a végén vissza kell vonniuk a módosításokat."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Még nincsenek megállapítások. A lista akkor töltődik fel, amikor a raj jelenti őket.",
         "empty": "Ehhez a futtatáshoz nem rögzítettünk megállapítást.",
         "untitled": "Cím nélküli megállapítás",
-        "noEndpoint": "végpont nincs rögzítve"
+        "noEndpoint": "végpont nincs rögzítve",
+        "locked": "A kézbesítési kód már nem érvényes. Kérjen új kódot fent, hogy megnyissa a lezárt jelentést."
       },
       "updates": {
         "title": "Állapotjelentések",
@@ -1153,7 +1154,8 @@
       "limited": "Az elmúlt órában {limit} új kódot kért. A következő ekkor kérhető: {retry}.",
       "anHour": "egy óra múlva",
       "rules": "Az átadási kód 48 óra után lejár. A visszafejtéshez a jelmondatára van szükség. Egy új kód felváltja a jelenlegit, és csak a fiók címére megy. Óránként legfeljebb {limit} új kód kérhető.",
-      "localCode": "Helyi átadási kód: {code}"
+      "localCode": "Helyi átadási kód: {code}",
+      "retention": "A lezárt jelentése a teszt után 90 napig marad elérhető, utána automatikusan törlődik. Az Ön kulcsával van titkosítva; mi nem tudjuk elolvasni."
     },
     "swarm": {
       "warning": "figyelmeztetés",

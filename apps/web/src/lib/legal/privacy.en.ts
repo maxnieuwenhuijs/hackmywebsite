@@ -50,13 +50,13 @@ export const privacyEn: LegalText = {
                 "Running tests and showing progress",
                 "The address of the tested website, the findings (title, severity, status and location), the progress messages of the agents and a log of the requests our scanner made (time, method, host, path without parameters, status code). That log never holds the content of a request, a cookie or an authorisation header.",
                 "Performance of the contract",
-                "Findings and progress: as long as your account exists. The full request log: 90 days. Its summary: two years.",
+                "Findings and progress: up to 90 days after the end of the test. The full request log: 90 days. Its summary: two years.",
               ],
               [
                 "Delivering the report",
                 "The encrypted report, your public report key and your encrypted private key, and the moments a report was opened, with IP address and type of browser. The report is encrypted with your key: we cannot read it.",
                 "Performance of the contract",
-                "The report: until your account is deleted or until you ask us to delete it. Expired delivery codes: 90 days.",
+                "The report: up to 90 days after the end of the test; after that it is erased automatically. You can have it erased earlier. Expired delivery codes: 90 days.",
               ],
               [
                 "Email and notifications",

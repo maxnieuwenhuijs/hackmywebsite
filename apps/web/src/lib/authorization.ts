@@ -21,7 +21,10 @@ import { createHash } from "node:crypto";
 // 2026-12-11.1: the words are the same, and from this version on the customer reads and accepts them in the language of
 //               the site: messages/<locale>.json, portal.newTest.statement. The English below is the source of those
 //               translations. A record keeps the words the customer read, in that language.
-export const AUTHORIZATION_VERSION = "2026-12-11.1";
+// 2026-12-15.1: the data processing agreement is version 1.1 and says the report and its findings are erased 90 days
+//               after the test. The standard statement names version 1.1 of the agreement; the Deep statement is unchanged.
+//               The 1.0 words stay readable for records accepted under version 2026-12-11.1.
+export const AUTHORIZATION_VERSION = "2026-12-15.1";
 
 /**
  * Accepted for every tier. Its last three sentences tie the order to the agreement of /legal: the four documents
@@ -29,7 +32,7 @@ export const AUTHORIZATION_VERSION = "2026-12-11.1";
  * unit test compares with these words. The order form links each of them next to the box.
  */
 export const STANDARD_AUTHORIZATION =
-  "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price. I order this assessment for a business or a profession, not as a consumer. I have read and I accept version 1.0 of the General terms and conditions, the Testing authorisation and rules of engagement, the Acceptable use policy and the Data processing agreement of Nerd B.V., the company behind hackmywebsite.ai. I understand that a security test can disrupt a website, that these documents limit the liability of Nerd B.V., and that I indemnify Nerd B.V. against claims of third parties about this assessment.";
+  "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price. I order this assessment for a business or a profession, not as a consumer. I have read and I accept version 1.1 of the General terms and conditions, the Testing authorisation and rules of engagement, the Acceptable use policy and the Data processing agreement of Nerd B.V., the company behind hackmywebsite.ai. I understand that a security test can disrupt a website, that these documents limit the liability of Nerd B.V., and that I indemnify Nerd B.V. against claims of third parties about this assessment.";
 
 /** Accepted on top of the standard statement, in its own box, for a Deep run only. */
 export const DEEP_AUTHORIZATION =
@@ -44,7 +47,12 @@ const ENGLISH: StatementWords = { standard: STANDARD_AUTHORIZATION, deep: DEEP_A
  * The English words of every version that customers also accepted in another language. A new version gets a new line,
  * and the words of the version before it stay here, spelled out: staff must be able to read an older record.
  */
-const ENGLISH_BY_VERSION: Record<string, StatementWords> = { "2026-12-11.1": ENGLISH };
+// The 1.0 words stay readable for records accepted under version 2026-12-11.1.
+const STANDARD_AUTHORIZATION_1_0 = STANDARD_AUTHORIZATION.replace("version 1.1 of the", "version 1.0 of the");
+const ENGLISH_BY_VERSION: Record<string, StatementWords> = {
+  "2026-12-11.1": { standard: STANDARD_AUTHORIZATION_1_0, deep: DEEP_AUTHORIZATION },
+  "2026-12-15.1": ENGLISH,
+};
 
 export type AuthorizationStatement = {
   version: string;

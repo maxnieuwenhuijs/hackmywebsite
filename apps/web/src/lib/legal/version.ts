@@ -6,7 +6,7 @@
 // a new number here, the same number in that statement, a new AUTHORIZATION_VERSION, and a new pinned hash.
 //
 // This file imports nothing on purpose: the unit tests load it without the app.
-export const AGREEMENT_VERSION = "1.0";
+export const AGREEMENT_VERSION = "1.1";
 
 /** The day this version took effect, as YYYY-MM-DD. */
-export const AGREEMENT_EFFECTIVE = "2026-12-10";
+export const AGREEMENT_EFFECTIVE = "2026-12-15";

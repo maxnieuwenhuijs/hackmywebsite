@@ -885,7 +885,7 @@
       "reportLanguage": "Ataskaitos kalba",
       "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
       "statement": {
-        "standard": "Pasirinktas domenas priklauso man arba turiu įgaliojimą veikti jo savininko vardu. Įgalioju hackmywebsite.ai atlikti šį saugumo vertinimą tame domene ir jo www serveryje pagal mano pasirinktą paketą. Suprantu, kad testavimo srautas ateina iš skenerio adresų, kuriuos skelbia hackmywebsite.ai, ir kad paketo kaina rezervuojama, kai vertinimas įtraukiamas į eilę: užbaigtas vertinimas kainuoja tą kainą, o vertinimas, kuris baigiasi anksčiau su daliniu rezultatu arba kurį atšaukiu jam vykstant, kainuoja atliktą darbą, bet ne daugiau nei tą kainą. Šį vertinimą užsakau verslui ar profesijai, o ne kaip vartotojas. Perskaičiau ir priimu šių Nerd B.V., įmonės, kuriai priklauso hackmywebsite.ai, dokumentų 1.0 versiją: Bendrosios sąlygos, Testavimo įgaliojimas ir testavimo taisyklės, Priimtino naudojimo taisyklės ir Duomenų tvarkymo sutartis. Suprantu, kad saugumo testas gali sutrikdyti svetainės veikimą, kad šie dokumentai riboja Nerd B.V. atsakomybę ir kad atlyginsiu Nerd B.V. trečiųjų šalių reikalavimus dėl šio vertinimo.",
+        "standard": "Pasirinktas domenas priklauso man arba turiu įgaliojimą veikti jo savininko vardu. Įgalioju hackmywebsite.ai atlikti šį saugumo vertinimą tame domene ir jo www serveryje pagal mano pasirinktą paketą. Suprantu, kad testavimo srautas ateina iš skenerio adresų, kuriuos skelbia hackmywebsite.ai, ir kad paketo kaina rezervuojama, kai vertinimas įtraukiamas į eilę: užbaigtas vertinimas kainuoja tą kainą, o vertinimas, kuris baigiasi anksčiau su daliniu rezultatu arba kurį atšaukiu jam vykstant, kainuoja atliktą darbą, bet ne daugiau nei tą kainą. Šį vertinimą užsakau verslui ar profesijai, o ne kaip vartotojas. Perskaičiau ir priimu šių Nerd B.V., įmonės, kuriai priklauso hackmywebsite.ai, dokumentų 1.1 versiją: Bendrosios sąlygos, Testavimo įgaliojimas ir testavimo taisyklės, Priimtino naudojimo taisyklės ir Duomenų tvarkymo sutartis. Suprantu, kad saugumo testas gali sutrikdyti svetainės veikimą, kad šie dokumentai riboja Nerd B.V. atsakomybę ir kad atlyginsiu Nerd B.V. trečiųjų šalių reikalavimus dėl šio vertinimo.",
         "deep": "Šiam Deep vertinimui aiškiai sutinku su testais, kurie keičia duomenis. Agentai gali taikinyje susikurti savo testinius objektus, gali keisti tik tuos objektus ir baigę privalo pakeitimus atšaukti."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Radinių dar nėra. Sąrašas pildosi, kai spiečius apie juos praneša.",
         "empty": "Šiam testui radinių neužfiksuota.",
         "untitled": "Radinys be pavadinimo",
-        "noEndpoint": "galinis taškas neužfiksuotas"
+        "noEndpoint": "galinis taškas neužfiksuotas",
+        "locked": "Pristatymo kodas nebėra galiojantis. Viršuje paprašykite naujo kodo, kad atidarytumėte užantspauduotą ataskaitą."
       },
       "updates": {
         "title": "Eigos atnaujinimai",
@@ -1153,7 +1154,8 @@
       "limited": "Per pastarąją valandą paprašėte {limit} naujų kodų. Kito galėsite paprašyti po {retry}.",
       "anHour": "valandos",
       "rules": "Pristatymo kodas nustoja galioti po 48 valandų. Iššifruoti reikia jūsų slaptafrazės. Naujas kodas pakeičia dabartinį ir siunčiamas tik paskyros adresu. Ne daugiau kaip {limit} nauji kodai per valandą.",
-      "localCode": "Vietinis pristatymo kodas: {code}"
+      "localCode": "Vietinis pristatymo kodas: {code}",
+      "retention": "Jūsų užantspauduota ataskaita lieka prieinama 90 dienų po testo ir tada automatiškai ištrinama. Ji užšifruota jūsų raktu; mes negalime jos perskaityti."
     },
     "swarm": {
       "warning": "įspėjimas",

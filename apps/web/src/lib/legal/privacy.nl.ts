@@ -55,13 +55,13 @@ export const privacyNl: LegalText = {
                 "Tests uitvoeren en de voortgang tonen",
                 "Het adres van de geteste website, de bevindingen (titel, ernst, status en plaats), de voortgangsberichten van de agents en een logboek van de verzoeken die onze scanner heeft gedaan (tijdstip, methode, host, pad zonder parameters, statuscode). Dat logboek bevat nooit de inhoud van een verzoek, een cookie of een autorisatieheader.",
                 "Uitvoering van de overeenkomst",
-                "Bevindingen en voortgang: zolang je account bestaat. Het volledige verzoeklogboek: 90 dagen. De samenvatting daarvan: twee jaar.",
+                "Bevindingen en voortgang: tot 90 dagen na het einde van de test. Het volledige verzoeklogboek: 90 dagen. De samenvatting daarvan: twee jaar.",
               ],
               [
                 "Het rapport afleveren",
                 "Het versleutelde rapport, je publieke rapportsleutel en je versleutelde privesleutel, en de momenten waarop een rapport is geopend, met IP-adres en type browser. Het rapport is versleuteld met jouw sleutel: wij kunnen het niet lezen.",
                 "Uitvoering van de overeenkomst",
-                "Het rapport: tot je account wordt verwijderd of tot je ons vraagt het te verwijderen. Verlopen aflevercodes: 90 dagen.",
+                "Het rapport: tot 90 dagen na het einde van de test; daarna wordt het automatisch gewist. Je kunt het eerder laten wissen. Verlopen aflevercodes: 90 dagen.",
               ],
               [
                 "E-mail en meldingen",

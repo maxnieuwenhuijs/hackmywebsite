@@ -98,7 +98,7 @@ export const dataProcessingEn: LegalText = {
       title: "Retention and erasure",
       clauses: [
         "Nerd keeps the working files of a Test, such as the raw responses of the Target Website and the working notes of the Agents, no longer than is needed to produce and verify the Report and to answer questions about it, and at most 90 days after the end of the Test.",
-        "The Report is kept encrypted with the Customer's key. Nerd cannot read it. The Report and the list of findings stay available in the Account as long as the Account exists, so that the Customer can consult them and a next Test can build on them.",
+        "The Report is kept encrypted with the Customer's key. Nerd cannot read it. The Report and the list of findings stay available in the Account until 90 days after the end of the Test, so that the Customer can consult them and a next Test can build on them. After that Nerd erases them automatically.",
         "If the Customer asks for a Report or the findings of a Test to be erased earlier, Nerd does so within 30 days.",
         "When the Account is deleted, Nerd erases the Tests, the findings and the Reports. After that Nerd keeps only what the Privacy statement names, such as the proof of the authorisation and the summary of the scan traffic. That data holds no Test Data.",
         "A statutory retention duty takes precedence over this article.",

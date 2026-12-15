@@ -885,7 +885,7 @@
       "reportLanguage": "Jezik izvješća",
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
       "statement": {
-        "standard": "Odabrana domena je moja ili imam ovlaštenje djelovati u ime njezina vlasnika. Ovlašćujem hackmywebsite.ai da provede ovu sigurnosnu procjenu na toj domeni i njezinu www hostu, u odabranom paketu. Razumijem da testni promet dolazi s adresa skenera koje hackmywebsite.ai objavljuje te da se cijena paketa rezervira kad procjena uđe u red: dovršena procjena stoji tu cijenu, a procjena koja završi ranije s djelomičnim rezultatom ili koju otkažem dok traje stoji obavljeni posao, najviše tu cijenu. Ovu procjenu naručujem za poduzeće ili profesiju, a ne kao potrošač. Potvrđujem čitanje i prihvaćanje verzije 1.0 ovih dokumenata društva Nerd B.V., koje stoji iza usluge hackmywebsite.ai: Opći uvjeti, Ovlaštenje za testiranje i pravila testiranja, Pravila prihvatljive uporabe i Ugovor o obradi podataka. Razumijem da sigurnosni test može poremetiti rad web-stranice, da ti dokumenti ograničavaju odgovornost društva Nerd B.V. i da ću društvo Nerd B.V. obeštetiti za zahtjeve trećih osoba u vezi s ovom procjenom.",
+        "standard": "Odabrana domena je moja ili imam ovlaštenje djelovati u ime njezina vlasnika. Ovlašćujem hackmywebsite.ai da provede ovu sigurnosnu procjenu na toj domeni i njezinu www hostu, u odabranom paketu. Razumijem da testni promet dolazi s adresa skenera koje hackmywebsite.ai objavljuje te da se cijena paketa rezervira kad procjena uđe u red: dovršena procjena stoji tu cijenu, a procjena koja završi ranije s djelomičnim rezultatom ili koju otkažem dok traje stoji obavljeni posao, najviše tu cijenu. Ovu procjenu naručujem za poduzeće ili profesiju, a ne kao potrošač. Potvrđujem čitanje i prihvaćanje verzije 1.1 ovih dokumenata društva Nerd B.V., koje stoji iza usluge hackmywebsite.ai: Opći uvjeti, Ovlaštenje za testiranje i pravila testiranja, Pravila prihvatljive uporabe i Ugovor o obradi podataka. Razumijem da sigurnosni test može poremetiti rad web-stranice, da ti dokumenti ograničavaju odgovornost društva Nerd B.V. i da ću društvo Nerd B.V. obeštetiti za zahtjeve trećih osoba u vezi s ovom procjenom.",
         "deep": "Za ovu Deep procjenu izričito pristajem na testove koji mijenjaju podatke. Agenti na cilju smiju izraditi vlastite testne objekte, smiju mijenjati samo te objekte i moraju poništiti promjene kad završe."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Još nema nalaza. Popis se puni kako ih roj prijavljuje.",
         "empty": "Za ovaj test nisu zabilježeni nalazi.",
         "untitled": "Nalaz bez naslova",
-        "noEndpoint": "krajnja točka nije zabilježena"
+        "noEndpoint": "krajnja točka nije zabilježena",
+        "locked": "Kod za dostavu više nije valjan. Zatražite novi kod iznad da biste otvorili zapečaćeno izvješće."
       },
       "updates": {
         "title": "Obavijesti o napretku",
@@ -1153,7 +1154,8 @@
       "limited": "U posljednjem satu zatražili ste {limit} novih kodova. Sljedeći je moguć nakon {retry}.",
       "anHour": "sat vremena",
       "rules": "Kod za preuzimanje istječe nakon 48 sati. Za dešifriranje je potrebna vaša lozinka. Novi kod zamjenjuje trenutačni i šalje se samo na adresu računa. Najviše {limit} novih kodova na sat.",
-      "localCode": "Lokalni kod za preuzimanje: {code}"
+      "localCode": "Lokalni kod za preuzimanje: {code}",
+      "retention": "Vaše zapečaćeno izvješće ostaje dostupno 90 dana nakon testa i zatim se automatski briše. Šifrirano je vašim ključem; ne možemo ga pročitati."
     },
     "swarm": {
       "warning": "upozorenje",

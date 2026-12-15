@@ -189,7 +189,7 @@
       "emptyText": "We will notify you when a run starts or a progress update is ready."
     },
     "reportKey": {
-      "intro": "Every final report is encrypted to this key before the portal stores it, and decrypted only in your browser. The portal keeps the sealed report and your key in locked form. It does not keep your passphrase.",
+      "intro": "Every final report is encrypted to this key before the portal stores it, and decrypted only in your browser. The portal keeps the sealed report and your key in locked form. It does not keep your passphrase. A sealed report stays available for 90 days after the test and is then erased automatically.",
       "explainer": {
         "title": "Why a passphrase, and what it protects",
         "makeTitle": "Your browser makes the key",
@@ -885,7 +885,7 @@
       "reportLanguage": "Report language",
       "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
       "statement": {
-        "standard": "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price. I order this assessment for a business or a profession, not as a consumer. I have read and I accept version 1.0 of the General terms and conditions, the Testing authorisation and rules of engagement, the Acceptable use policy and the Data processing agreement of Nerd B.V., the company behind hackmywebsite.ai. I understand that a security test can disrupt a website, that these documents limit the liability of Nerd B.V., and that I indemnify Nerd B.V. against claims of third parties about this assessment.",
+        "standard": "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price. I order this assessment for a business or a profession, not as a consumer. I have read and I accept version 1.1 of the General terms and conditions, the Testing authorisation and rules of engagement, the Acceptable use policy and the Data processing agreement of Nerd B.V., the company behind hackmywebsite.ai. I understand that a security test can disrupt a website, that these documents limit the liability of Nerd B.V., and that I indemnify Nerd B.V. against claims of third parties about this assessment.",
         "deep": "For this Deep assessment I explicitly consent to tests that change data. The agents may create their own test objects on the target, may change only those objects, and must revert them when they are done."
       },
       "documents": {
@@ -1154,7 +1154,8 @@
       "limited": "You requested {limit} new codes in the last hour. The next one is possible after {retry}.",
       "anHour": "an hour",
       "rules": "The delivery code expires after 48 hours. Your passphrase is required to decrypt. A new code replaces the current one and goes to the account address only. At most {limit} new codes per hour.",
-      "localCode": "Local delivery code: {code}"
+      "localCode": "Local delivery code: {code}",
+      "retention": "Your sealed report stays available for 90 days after the test and is then erased automatically. It is encrypted with your key; we cannot read it."
     },
     "swarm": {
       "warning": "warning",
@@ -1379,7 +1380,7 @@
       },
       "read": {
         "q": "Can you read my report?",
-        "a": "No. The finished report is sealed to your report key, and only your passphrase unlocks that key. Staff and support can download only ciphertext. The run page shows finding titles with their severity and endpoint, and progress, during the run and afterwards. The evidence and the full report are stored only as the sealed bundle."
+        "a": "No. The finished report is sealed to your report key, and only your passphrase unlocks that key. Staff and support can download only ciphertext. The run page shows finding titles with their severity and endpoint, and progress, during the run and while the delivery code is valid. The evidence and the full report are stored only as the sealed bundle. The sealed report stays available for 90 days after the test; after that it is erased automatically."
       },
       "open": {
         "q": "How do I open my report?",
@@ -2664,7 +2665,7 @@
         "faq": {
           "0": {
             "q": "Who can read my report?",
-            "a": "Only you. The finished report is sealed to your report key, and only your passphrase unlocks that key. Our staff can handle the sealed file, not read it. The page of your test does show finding titles with their severity and endpoint, and the progress."
+            "a": "Only you. The finished report is sealed to your report key, and only your passphrase unlocks that key. Our staff can handle the sealed file, not read it. The page of your test does show finding titles with their severity and endpoint, and the progress, while the delivery code is valid. The sealed report stays available for 90 days after the test; after that it is erased automatically."
           },
           "1": {
             "q": "Can I share the report with my developer?",
@@ -4166,7 +4167,8 @@
         "1": "90 days from the date of signature",
         "2": "90 days from the day we confirm it",
         "3": "the period of its article 6, from the day we confirm it"
-      }
+      ,
+        "4": "the period of its article 6, from the day we confirm it"}
     },
     "holdCovers": {
       "run": "Run {runId} ({host}, {email})",

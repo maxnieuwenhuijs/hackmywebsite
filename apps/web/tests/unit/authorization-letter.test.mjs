@@ -39,7 +39,7 @@ const ISSUED = new Date("2026-12-10T14:03:00Z");
 
 // The checksum of version 3 for SUBJECT. It changes with every character of the statement.
 // A new value here needs a new STATEMENT_VERSION (src/lib/verification-core.ts) with it.
-const PINNED = { version: "3", checksum: "ae8cc4089a0f94193bfe12d25ce995734432088f3888acbf5aa8c5ae6c0a8204" };
+const PINNED = { version: "4", checksum: "93c989f441c3abf1b835558bcaae8f9246fe501b382d4c5284668cf8a759b84c" };
 
 const text = statementText();
 const clauseText = (clause) => (typeof clause === "string" ? clause : clause.text);
@@ -239,7 +239,7 @@ test("the checksum is the SHA-256 of the plain text, and belongs to one target, 
 });
 
 test("the text files of versions 1 and 2 had no checksum, and an unknown version has none", () => {
-  for (const version of ["1", "2", "4", ""]) assert.equal(statementChecksum(SUBJECT, version), null, `version "${version}"`);
+  for (const version of ["1", "2", "5", ""]) assert.equal(statementChecksum(SUBJECT, version), null, `version "${version}"`);
 });
 
 // ------------------------------------------------------ the PDF to be signed
@@ -306,7 +306,7 @@ test("the PDF holds the whole statement: every article, clause and list item", (
 const RECORD = {
   ...SUBJECT,
   requestId: "cmb4x9k2p0001qz8h3v7n5t1a",
-  version: "3",
+  version: "4",
   state: "approved",
   signer: { name: "Zoë de Vries", title: "Chief Technology Officer", organisation: "Example Trading B.V.", email: "zoe@example.com", phone: "+31 20 123 4567" },
   document: { fileName: "signed (final).pdf", contentType: "application/pdf", bytes: 482133, sha256: "9b74c9897bac770ffc029102a200c5de1f0d3a2e6a5b4c3d2e1f0a9b8c7d6e5f" },
@@ -328,7 +328,7 @@ test("the record of an approved request holds the signing evidence and the whole
   assert.match(first, /^Record of a signed authorisation$/m);
   assert.match(first, /^Target: example\.com and www\.example\.com$/m);
   assert.match(first, /^Account: owner@example\.com$/m);
-  assert.match(first, /^Statement version: 3$/m);
+  assert.match(first, /^Statement version: 4$/m);
   assert.match(first, new RegExp(`^Text checksum \\(SHA-256\\): ${statementChecksum(SUBJECT)}$`, "m"));
   assert.match(first, /^Request: cmb4x9k2p0001qz8h3v7n5t1a$/m);
   assert.match(first, /^Status: Confirmed with the signer on 2026-12-11 09:14 UTC\. Valid until 2027-03-11\.$/m);

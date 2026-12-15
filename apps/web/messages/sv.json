@@ -885,7 +885,7 @@
       "reportLanguage": "Rapportens språk",
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
       "statement": {
-        "standard": "Jag äger den valda domänen eller har behörighet att företräda dess ägare. Jag ger hackmywebsite.ai behörighet att utföra det här säkerhetstestet mot domänen och dess www-värd, med det paket jag har valt. Jag förstår att testtrafiken kommer från de skanneradresser som hackmywebsite.ai publicerar och att priset för paketet reserveras när testet läggs i kö: ett slutfört test kostar det priset, och ett test som slutar i förtid med ett delresultat eller som jag avbryter medan det pågår kostar det utförda arbetet, högst det priset. Jag beställer det här testet för ett företag eller ett yrke, inte som konsument. Jag har läst och godkänner version 1.0 av de här dokumenten från Nerd B.V., företaget bakom hackmywebsite.ai: Allmänna villkor, Testfullmakt och testregler, Regler för godtagbar användning och Personuppgiftsbiträdesavtal. Jag förstår att ett säkerhetstest kan störa en webbplats, att de här dokumenten begränsar ansvaret för Nerd B.V. och att jag håller Nerd B.V. skadeslöst mot krav från tredje part som gäller det här testet.",
+        "standard": "Jag äger den valda domänen eller har behörighet att företräda dess ägare. Jag ger hackmywebsite.ai behörighet att utföra det här säkerhetstestet mot domänen och dess www-värd, med det paket jag har valt. Jag förstår att testtrafiken kommer från de skanneradresser som hackmywebsite.ai publicerar och att priset för paketet reserveras när testet läggs i kö: ett slutfört test kostar det priset, och ett test som slutar i förtid med ett delresultat eller som jag avbryter medan det pågår kostar det utförda arbetet, högst det priset. Jag beställer det här testet för ett företag eller ett yrke, inte som konsument. Jag har läst och godkänner version 1.1 av de här dokumenten från Nerd B.V., företaget bakom hackmywebsite.ai: Allmänna villkor, Testfullmakt och testregler, Regler för godtagbar användning och Personuppgiftsbiträdesavtal. Jag förstår att ett säkerhetstest kan störa en webbplats, att de här dokumenten begränsar ansvaret för Nerd B.V. och att jag håller Nerd B.V. skadeslöst mot krav från tredje part som gäller det här testet.",
         "deep": "För det här Deep-testet samtycker jag uttryckligen till tester som ändrar data. Agenterna får skapa egna testobjekt på målet, får bara ändra de objekten och måste återställa ändringarna när de är klara."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Inga fynd ännu. Listan fylls på allteftersom svärmen rapporterar dem.",
         "empty": "Inga fynd registrerades för den här körningen.",
         "untitled": "Fynd utan rubrik",
-        "noEndpoint": "slutpunkt inte registrerad"
+        "noEndpoint": "slutpunkt inte registrerad",
+        "locked": "Leveranskoden är inte längre giltig. Begär en ny kod ovan för att öppna den förseglade rapporten."
       },
       "updates": {
         "title": "Lägesrapporter",
@@ -1153,7 +1154,8 @@
       "limited": "Du har begärt {limit} nya koder den senaste timmen. Nästa är möjlig efter {retry}.",
       "anHour": "en timme",
       "rules": "Leveranskoden går ut efter 48 timmar. Din lösenfras krävs för att dekryptera. En ny kod ersätter den nuvarande och skickas bara till kontots adress. Högst {limit} nya koder per timme.",
-      "localCode": "Lokal leveranskod: {code}"
+      "localCode": "Lokal leveranskod: {code}",
+      "retention": "Din förseglade rapport är tillgänglig i 90 dagar efter testet och raderas sedan automatiskt. Den är krypterad med din nyckel; vi kan inte läsa den."
     },
     "swarm": {
       "warning": "varning",

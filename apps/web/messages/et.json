@@ -885,7 +885,7 @@
       "reportLanguage": "Aruande keel",
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
       "statement": {
-        "standard": "Valitud domeen kuulub mulle või mul on õigus tegutseda selle omaniku nimel. Volitan hackmywebsite.ai-d tegema selle turvahindamise sellel domeenil ja selle www-hostil minu valitud paketis. Mõistan, et testiliiklus tuleb skanneri aadressidelt, mille hackmywebsite.ai avaldab, ja et paketi hind broneeritakse, kui hindamine järjekorda pannakse: lõpetatud hindamine maksab selle hinna ning hindamine, mis lõpeb varem osalise tulemusega või mille ma selle ajal tühistan, maksab tehtud töö eest, kuid mitte üle selle hinna. Tellin selle hindamise ettevõtte või kutsetegevuse jaoks, mitte tarbijana. Olen lugenud hackmywebsite.ai taga oleva ettevõtte Nerd B.V. järgmiste dokumentide versiooni 1.0 ja nõustun nendega: Üldtingimused, Testimisvolitus ja testimisreeglid, Lubatud kasutuse reeglid ning Andmetöötlusleping. Mõistan, et turvatest võib veebisaidi tööd häirida, et need dokumendid piiravad Nerd B.V. vastutust ja et hüvitan Nerd B.V.-le kolmandate isikute nõuded seoses selle hindamisega.",
+        "standard": "Valitud domeen kuulub mulle või mul on õigus tegutseda selle omaniku nimel. Volitan hackmywebsite.ai-d tegema selle turvahindamise sellel domeenil ja selle www-hostil minu valitud paketis. Mõistan, et testiliiklus tuleb skanneri aadressidelt, mille hackmywebsite.ai avaldab, ja et paketi hind broneeritakse, kui hindamine järjekorda pannakse: lõpetatud hindamine maksab selle hinna ning hindamine, mis lõpeb varem osalise tulemusega või mille ma selle ajal tühistan, maksab tehtud töö eest, kuid mitte üle selle hinna. Tellin selle hindamise ettevõtte või kutsetegevuse jaoks, mitte tarbijana. Olen lugenud hackmywebsite.ai taga oleva ettevõtte Nerd B.V. järgmiste dokumentide versiooni 1.1 ja nõustun nendega: Üldtingimused, Testimisvolitus ja testimisreeglid, Lubatud kasutuse reeglid ning Andmetöötlusleping. Mõistan, et turvatest võib veebisaidi tööd häirida, et need dokumendid piiravad Nerd B.V. vastutust ja et hüvitan Nerd B.V.-le kolmandate isikute nõuded seoses selle hindamisega.",
         "deep": "Selle Deep hindamise puhul nõustun selgesõnaliselt testidega, mis muudavad andmeid. Agendid võivad luua sihtmärgis oma testobjekte, tohivad muuta ainult neid objekte ja peavad muudatused lõpetamisel tagasi võtma."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Leide veel pole. Nimekiri täitub, kui parv neist teatab.",
         "empty": "Selle käivituse kohta leide ei salvestatud.",
         "untitled": "Pealkirjata leid",
-        "noEndpoint": "lõpp-punkti ei salvestatud"
+        "noEndpoint": "lõpp-punkti ei salvestatud",
+        "locked": "Tarnekood ei kehti enam. Uue koodi küsimiseks vajuta ülal, et avada pitseeritud aruanne."
       },
       "updates": {
         "title": "Edenemise ülevaated",
@@ -1153,7 +1154,8 @@
       "limited": "Küsisite viimase tunni jooksul {limit} uut koodi. Järgmine on võimalik pärast {retry}.",
       "anHour": "tundi",
       "rules": "Üleandmiskood aegub 48 tunni pärast. Dekrüpteerimiseks on vaja teie parooli. Uus kood asendab praeguse ja läheb ainult konto aadressile. Kõige rohkem {limit} uut koodi tunnis.",
-      "localCode": "Kohalik üleandmiskood: {code}"
+      "localCode": "Kohalik üleandmiskood: {code}",
+      "retention": "Sinu pitseeritud aruanne on pärast testi saadaval 90 päeva ja kustutatakse seejärel automaatselt. See on krüpteeritud sinu võtmega; me ei saa seda lugeda."
     },
     "swarm": {
       "warning": "hoiatus",

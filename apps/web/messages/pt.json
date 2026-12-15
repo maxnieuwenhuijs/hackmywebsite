@@ -885,7 +885,7 @@
       "reportLanguage": "Idioma do relatório",
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
       "statement": {
-        "standard": "O domínio selecionado é meu ou tenho autorização para agir em nome do seu proprietário. Autorizo a hackmywebsite.ai a realizar esta avaliação de segurança nesse domínio e no seu host www, com o pacote que escolhi. Compreendo que o tráfego do teste vem dos endereços do scanner que a hackmywebsite.ai publica e que o preço do pacote fica retido quando a avaliação entra na fila: uma avaliação concluída custa esse preço, e uma que termina mais cedo com um resultado parcial ou que cancelo enquanto decorre custa o trabalho feito, até esse preço. Encomendo esta avaliação para uma empresa ou uma profissão, e não como consumidor. Li e aceito a versão 1.0 destes documentos da Nerd B.V., a empresa por trás da hackmywebsite.ai: Condições gerais, Autorização de teste e regras do teste, Política de utilização aceitável e Acordo de tratamento de dados. Compreendo que um teste de segurança pode perturbar um site, que estes documentos limitam a responsabilidade da Nerd B.V. e que indemnizo a Nerd B.V. por reclamações de terceiros sobre esta avaliação.",
+        "standard": "O domínio selecionado é meu ou tenho autorização para agir em nome do seu proprietário. Autorizo a hackmywebsite.ai a realizar esta avaliação de segurança nesse domínio e no seu host www, com o pacote que escolhi. Compreendo que o tráfego do teste vem dos endereços do scanner que a hackmywebsite.ai publica e que o preço do pacote fica retido quando a avaliação entra na fila: uma avaliação concluída custa esse preço, e uma que termina mais cedo com um resultado parcial ou que cancelo enquanto decorre custa o trabalho feito, até esse preço. Encomendo esta avaliação para uma empresa ou uma profissão, e não como consumidor. Li e aceito a versão 1.1 destes documentos da Nerd B.V., a empresa por trás da hackmywebsite.ai: Condições gerais, Autorização de teste e regras do teste, Política de utilização aceitável e Acordo de tratamento de dados. Compreendo que um teste de segurança pode perturbar um site, que estes documentos limitam a responsabilidade da Nerd B.V. e que indemnizo a Nerd B.V. por reclamações de terceiros sobre esta avaliação.",
         "deep": "Para esta avaliação Deep dou o meu consentimento explícito para testes que alteram dados. Os agentes podem criar os seus próprios objetos de teste no alvo, só podem alterar esses objetos e têm de reverter as alterações quando terminarem."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Ainda não há conclusões. A lista vai-se preenchendo à medida que o enxame as comunica.",
         "empty": "Não foram registadas conclusões para esta execução.",
         "untitled": "Conclusão sem título",
-        "noEndpoint": "endpoint não registado"
+        "noEndpoint": "endpoint não registado",
+        "locked": "O código de entrega já não é válido. Peça um novo código acima para abrir o relatório selado."
       },
       "updates": {
         "title": "Atualizações de progresso",
@@ -1153,7 +1154,8 @@
       "limited": "Pediu {limit} novos códigos na última hora. O próximo é possível depois de {retry}.",
       "anHour": "uma hora",
       "rules": "O código de entrega expira ao fim de 48 horas. A sua frase-passe é necessária para desencriptar. Um novo código substitui o atual e segue apenas para o endereço da conta. No máximo {limit} novos códigos por hora.",
-      "localCode": "Código de entrega local: {code}"
+      "localCode": "Código de entrega local: {code}",
+      "retention": "O seu relatório selado fica disponível durante 90 dias após o teste e depois é apagado automaticamente. Está cifrado com a sua chave; não conseguimos lê-lo."
     },
     "swarm": {
       "warning": "aviso",

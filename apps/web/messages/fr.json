@@ -885,7 +885,7 @@
       "reportLanguage": "Langue du rapport",
       "authorizationNote": "Nous conservons une trace de cette autorisation avec chaque test : qui l’a donnée, quand, et pour quel domaine et quelle formule.",
       "statement": {
-        "standard": "Le domaine sélectionné m’appartient ou j’ai le pouvoir d’agir au nom de son propriétaire. J’autorise hackmywebsite.ai à effectuer cette évaluation de sécurité sur ce domaine et son hôte www, dans la formule que j’ai choisie. Je comprends que le trafic du test provient des adresses de scanner que hackmywebsite.ai publie et que le prix de la formule est réservé dès que l’évaluation est mise en file : une évaluation terminée coûte ce prix, et une évaluation qui s’arrête plus tôt avec un résultat partiel, ou que j’annule pendant qu’elle est en cours, coûte le travail effectué, dans la limite de ce prix. Je commande cette évaluation pour une entreprise ou une profession, et non en tant que consommateur. J’ai lu et j’accepte la version 1.0 de ces documents de Nerd B.V., la société derrière hackmywebsite.ai : Conditions générales, Autorisation de test et règles d’engagement, Règles d’utilisation acceptable et Accord de traitement des données. Je comprends qu’un test de sécurité peut perturber un site web, que ces documents limitent la responsabilité de Nerd B.V. et que je garantis Nerd B.V. contre les réclamations de tiers concernant cette évaluation.",
+        "standard": "Le domaine sélectionné m’appartient ou j’ai le pouvoir d’agir au nom de son propriétaire. J’autorise hackmywebsite.ai à effectuer cette évaluation de sécurité sur ce domaine et son hôte www, dans la formule que j’ai choisie. Je comprends que le trafic du test provient des adresses de scanner que hackmywebsite.ai publie et que le prix de la formule est réservé dès que l’évaluation est mise en file : une évaluation terminée coûte ce prix, et une évaluation qui s’arrête plus tôt avec un résultat partiel, ou que j’annule pendant qu’elle est en cours, coûte le travail effectué, dans la limite de ce prix. Je commande cette évaluation pour une entreprise ou une profession, et non en tant que consommateur. J’ai lu et j’accepte la version 1.1 de ces documents de Nerd B.V., la société derrière hackmywebsite.ai : Conditions générales, Autorisation de test et règles d’engagement, Règles d’utilisation acceptable et Accord de traitement des données. Je comprends qu’un test de sécurité peut perturber un site web, que ces documents limitent la responsabilité de Nerd B.V. et que je garantis Nerd B.V. contre les réclamations de tiers concernant cette évaluation.",
         "deep": "Pour cette évaluation Deep, je consens expressément à des tests qui modifient des données. Les agents peuvent créer leurs propres objets de test sur la cible, ne peuvent modifier que ces objets et doivent annuler ces modifications quand ils ont terminé."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Aucun constat pour l’instant. La liste se remplit à mesure que l’essaim les signale.",
         "empty": "Aucun constat n’a été enregistré pour ce test.",
         "untitled": "Constat sans titre",
-        "noEndpoint": "point d’accès non enregistré"
+        "noEndpoint": "point d’accès non enregistré",
+        "locked": "Le code de livraison n'est plus valide. Demandez un nouveau code ci-dessus pour ouvrir le rapport scellé."
       },
       "updates": {
         "title": "Points d’avancement",
@@ -1153,7 +1154,8 @@
       "limited": "Vous avez demandé {limit} nouveaux codes au cours de la dernière heure. Le prochain sera possible après {retry}.",
       "anHour": "une heure",
       "rules": "Le code de remise expire après 48 heures. Votre phrase secrète est nécessaire pour déchiffrer. Un nouveau code remplace le code actuel et est envoyé uniquement à l’adresse du compte. Au maximum {limit} nouveaux codes par heure.",
-      "localCode": "Code de remise local : {code}"
+      "localCode": "Code de remise local : {code}",
+      "retention": "Votre rapport scellé reste disponible pendant 90 jours après le test, puis il est effacé automatiquement. Il est chiffré avec votre clé ; nous ne pouvons pas le lire."
     },
     "swarm": {
       "warning": "avertissement",

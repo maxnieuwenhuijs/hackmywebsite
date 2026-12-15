@@ -885,7 +885,7 @@
       "reportLanguage": "Rapor dili",
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
       "statement": {
-        "standard": "Seçilen alan adı bana ait veya sahibi adına hareket etme yetkim var. hackmywebsite.ai'ye, seçtiğim paketle bu alan adında ve www ana bilgisayarında bu güvenlik testini yapma yetkisi veriyorum. Test trafiğinin hackmywebsite.ai'nin yayımladığı tarayıcı adreslerinden geldiğini ve test sıraya alındığında paket fiyatının bloke edildiğini anlıyorum: tamamlanan bir test bu fiyata mal olur; kısmi sonuçla erken biten veya çalışırken iptal ettiğim bir test ise yapılan iş kadar, en fazla bu fiyat kadar tutar. Bu testi tüketici olarak değil, bir işletme veya meslek için sipariş ediyorum. hackmywebsite.ai'nin arkasındaki şirket olan Nerd B.V. tarafından yayımlanan şu belgelerin 1.0 sürümünü okudum ve kabul ediyorum: Genel hüküm ve koşullar, Test yetkisi ve test kuralları, Kabul edilebilir kullanım politikası ve Veri işleme sözleşmesi. Bir güvenlik testinin bir web sitesini aksatabileceğini, bu belgelerin Nerd B.V. şirketinin sorumluluğunu sınırladığını ve bu testle ilgili üçüncü taraf taleplerine karşı Nerd B.V. şirketini tazmin edeceğimi anlıyorum.",
+        "standard": "Seçilen alan adı bana ait veya sahibi adına hareket etme yetkim var. hackmywebsite.ai'ye, seçtiğim paketle bu alan adında ve www ana bilgisayarında bu güvenlik testini yapma yetkisi veriyorum. Test trafiğinin hackmywebsite.ai'nin yayımladığı tarayıcı adreslerinden geldiğini ve test sıraya alındığında paket fiyatının bloke edildiğini anlıyorum: tamamlanan bir test bu fiyata mal olur; kısmi sonuçla erken biten veya çalışırken iptal ettiğim bir test ise yapılan iş kadar, en fazla bu fiyat kadar tutar. Bu testi tüketici olarak değil, bir işletme veya meslek için sipariş ediyorum. hackmywebsite.ai'nin arkasındaki şirket olan Nerd B.V. tarafından yayımlanan şu belgelerin 1.1 sürümünü okudum ve kabul ediyorum: Genel hüküm ve koşullar, Test yetkisi ve test kuralları, Kabul edilebilir kullanım politikası ve Veri işleme sözleşmesi. Bir güvenlik testinin bir web sitesini aksatabileceğini, bu belgelerin Nerd B.V. şirketinin sorumluluğunu sınırladığını ve bu testle ilgili üçüncü taraf taleplerine karşı Nerd B.V. şirketini tazmin edeceğimi anlıyorum.",
         "deep": "Bu Deep test için veri değiştiren testlere açıkça onay veriyorum. Ajanlar hedefte kendi test nesnelerini oluşturabilir, yalnızca bu nesneleri değiştirebilir ve işleri bitince değişiklikleri geri almak zorundadır."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Henüz bulgu yok. Sürü bulguları bildirdikçe liste dolar.",
         "empty": "Bu çalıştırma için hiçbir bulgu kaydedilmedi.",
         "untitled": "Başlıksız bulgu",
-        "noEndpoint": "uç nokta kaydedilmedi"
+        "noEndpoint": "uç nokta kaydedilmedi",
+        "locked": "Teslimat kodu artık geçerli değil. Mühürlü raporu açmak için yukarıdan yeni bir kod isteyin."
       },
       "updates": {
         "title": "İlerleme güncellemeleri",
@@ -1153,7 +1154,8 @@
       "limited": "Son bir saatte {limit} yeni kod istediniz. Bir sonraki {retry} sonra mümkün.",
       "anHour": "bir saat",
       "rules": "Teslim kodunun süresi 48 saat sonra dolar. Şifreyi çözmek için parolanız gerekir. Yeni bir kod mevcut kodun yerini alır ve yalnızca hesap adresine gönderilir. Saatte en fazla {limit} yeni kod.",
-      "localCode": "Yerel teslim kodu: {code}"
+      "localCode": "Yerel teslim kodu: {code}",
+      "retention": "Mühürlü raporunuz testten sonra 90 gün boyunca kullanılabilir kalır ve ardından otomatik olarak silinir. Sizin anahtarınızla şifrelenmiştir; biz okuyamayız."
     },
     "swarm": {
       "warning": "uyarı",

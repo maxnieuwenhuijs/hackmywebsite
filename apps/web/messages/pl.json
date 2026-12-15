@@ -885,7 +885,7 @@
       "reportLanguage": "Język raportu",
       "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
       "statement": {
-        "standard": "Wybrana domena należy do mnie lub mam upoważnienie do działania w imieniu jej właściciela. Upoważniam hackmywebsite.ai do przeprowadzenia tego testu bezpieczeństwa na tej domenie i jej hoście www, w wybranym przeze mnie pakiecie. Rozumiem, że ruch testowy pochodzi z adresów skanera, które publikuje hackmywebsite.ai, oraz że cena pakietu zostaje zablokowana, gdy test trafia do kolejki: ukończony test kosztuje tę cenę, a test, który kończy się wcześniej z wynikiem częściowym lub który anuluję w trakcie, kosztuje wykonaną pracę, najwyżej tę cenę. Zamawiam ten test w ramach działalności gospodarczej lub zawodowej, a nie jako konsument. Potwierdzam zapoznanie się z wersją 1.0 następujących dokumentów Nerd B.V., firmy stojącej za hackmywebsite.ai, i akceptuję je: Ogólne warunki, Upoważnienie do testów i zasady testu, Zasady dopuszczalnego użytkowania oraz Umowa powierzenia przetwarzania danych. Rozumiem, że test bezpieczeństwa może zakłócić działanie strony, że te dokumenty ograniczają odpowiedzialność Nerd B.V. i że zwalniam Nerd B.V. z odpowiedzialności z tytułu roszczeń osób trzecich dotyczących tego testu.",
+        "standard": "Wybrana domena należy do mnie lub mam upoważnienie do działania w imieniu jej właściciela. Upoważniam hackmywebsite.ai do przeprowadzenia tego testu bezpieczeństwa na tej domenie i jej hoście www, w wybranym przeze mnie pakiecie. Rozumiem, że ruch testowy pochodzi z adresów skanera, które publikuje hackmywebsite.ai, oraz że cena pakietu zostaje zablokowana, gdy test trafia do kolejki: ukończony test kosztuje tę cenę, a test, który kończy się wcześniej z wynikiem częściowym lub który anuluję w trakcie, kosztuje wykonaną pracę, najwyżej tę cenę. Zamawiam ten test w ramach działalności gospodarczej lub zawodowej, a nie jako konsument. Potwierdzam zapoznanie się z wersją 1.1 następujących dokumentów Nerd B.V., firmy stojącej za hackmywebsite.ai, i akceptuję je: Ogólne warunki, Upoważnienie do testów i zasady testu, Zasady dopuszczalnego użytkowania oraz Umowa powierzenia przetwarzania danych. Rozumiem, że test bezpieczeństwa może zakłócić działanie strony, że te dokumenty ograniczają odpowiedzialność Nerd B.V. i że zwalniam Nerd B.V. z odpowiedzialności z tytułu roszczeń osób trzecich dotyczących tego testu.",
         "deep": "W przypadku tego testu Deep wyraźnie zgadzam się na testy zmieniające dane. Agenci mogą tworzyć na testowanej stronie własne obiekty testowe, mogą zmieniać tylko te obiekty i po zakończeniu muszą cofnąć zmiany."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Brak ustaleń. Lista zapełnia się, gdy rój je zgłasza.",
         "empty": "Dla tego testu nie zapisano ustaleń.",
         "untitled": "Ustalenie bez tytułu",
-        "noEndpoint": "punkt końcowy nie został zapisany"
+        "noEndpoint": "punkt końcowy nie został zapisany",
+        "locked": "Kod dostawy nie jest już ważny. Poproś o nowy kod powyżej, aby otworzyć zapieczętowany raport."
       },
       "updates": {
         "title": "Aktualizacje postępu",
@@ -1153,7 +1154,8 @@
       "limited": "W ostatniej godzinie poprosiłeś o {limit} nowe kody. Kolejny będzie możliwy po {retry}.",
       "anHour": "godzinie",
       "rules": "Kod dostarczenia wygasa po 48 godzinach. Do odszyfrowania wymagane jest Twoje hasło. Nowy kod zastępuje obecny i trafia wyłącznie na adres konta. Maksymalnie {limit} nowych kodów na godzinę.",
-      "localCode": "Lokalny kod dostarczenia: {code}"
+      "localCode": "Lokalny kod dostarczenia: {code}",
+      "retention": "Twój zapieczętowany raport pozostaje dostępny przez 90 dni po teście, a potem jest automatycznie usuwany. Jest zaszyfrowany Twoim kluczem; nie możemy go odczytać."
     },
     "swarm": {
       "warning": "ostrzeżenie",

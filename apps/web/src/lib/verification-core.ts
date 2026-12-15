@@ -619,13 +619,15 @@ export function isRejectionChannel(value: string): value is RejectionChannel {
  *   2  "valid for 90 days from the day hackmywebsite.ai confirms it"
  *   3  the same 90 days as version 2. The two sentences became a document of twelve articles
  *      (src/lib/authorization-letter.ts), offered as a PDF with a checksum of its text on every page.
+ *   4  version 3 with the data processing agreement of 90 days reworded; the same 90 days of validity.
  */
-export const STATEMENT_VERSION = "3";
+export const STATEMENT_VERSION = "4";
 
 export const STATEMENT_VALIDITY: Record<string, string> = {
   "1": "90 days from the date of signature",
   "2": "90 days from the day we confirm it",
   "3": "90 days from the day we confirm it",
+  "4": "90 days from the day we confirm it",
 };
 
 /** The version a stored request was signed under. Requests from before versions existed are version 1. */

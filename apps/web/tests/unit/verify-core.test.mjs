@@ -429,10 +429,10 @@ test("an owner has five codes per hour of its own, everybody else shares three p
 
 // ------------------------------------------------------- round C: the statement
 
-test("new statements are version 3 and count the 90 days from the day we confirm them, as version 2 did", () => {
-  assert.equal(STATEMENT_VERSION, "3");
+test("new statements are version 4 and count the 90 days from the day we confirm them, as version 2 did", () => {
+  assert.equal(STATEMENT_VERSION, "4");
   assert.equal(STATEMENT_VALIDITY[STATEMENT_VERSION], "90 days from the day we confirm it");
-  assert.equal(STATEMENT_VALIDITY["2"], STATEMENT_VALIDITY["3"]);
+  assert.equal(STATEMENT_VALIDITY["2"], STATEMENT_VALIDITY["4"]);
 });
 
 test("a check that failed shows its facts and none of the English around them, so it reads the same in every language", () => {
@@ -484,7 +484,7 @@ test("a version 1 statement keeps its own words, and a request without a version
   assert.equal(statementVersionOf("2"), "2");
   assert.equal(statementVersionOf("3"), "3");
   // An unknown version is read with the oldest words, which count from the earliest date.
-  assert.equal(statementVersionOf("4"), "1");
+  assert.equal(statementVersionOf("5"), "1");
   assert.equal(statementVersionOf("toString"), "1");
   assert.equal(statementVersionOf(2), "1", "only the stored text form counts");
 });

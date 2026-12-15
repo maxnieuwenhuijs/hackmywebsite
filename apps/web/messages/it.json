@@ -885,7 +885,7 @@
       "reportLanguage": "Lingua del report",
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
       "statement": {
-        "standard": "Il dominio selezionato è mio o ho l’autorizzazione ad agire per conto del suo proprietario. Autorizzo hackmywebsite.ai a eseguire questa analisi di sicurezza su quel dominio e sul suo host www, con il pacchetto che ho scelto. So che il traffico del test proviene dagli indirizzi dello scanner pubblicati da hackmywebsite.ai e che il prezzo del pacchetto viene bloccato quando l’analisi entra in coda: un’analisi completata costa quel prezzo, e una che finisce prima con un risultato parziale o che annullo mentre è in corso costa il lavoro svolto, fino a quel prezzo. Ordino questa analisi per un’impresa o una professione, non come consumatore. Ho letto e accetto la versione 1.0 di questi documenti di Nerd B.V., la società dietro hackmywebsite.ai: Condizioni generali, Autorizzazione ai test e regole di ingaggio, Norme di uso accettabile e Accordo sul trattamento dei dati. So che un test di sicurezza può disturbare un sito web, che questi documenti limitano la responsabilità di Nerd B.V. e che terrò indenne Nerd B.V. da pretese di terzi relative a questa analisi.",
+        "standard": "Il dominio selezionato è mio o ho l’autorizzazione ad agire per conto del suo proprietario. Autorizzo hackmywebsite.ai a eseguire questa analisi di sicurezza su quel dominio e sul suo host www, con il pacchetto che ho scelto. So che il traffico del test proviene dagli indirizzi dello scanner pubblicati da hackmywebsite.ai e che il prezzo del pacchetto viene bloccato quando l’analisi entra in coda: un’analisi completata costa quel prezzo, e una che finisce prima con un risultato parziale o che annullo mentre è in corso costa il lavoro svolto, fino a quel prezzo. Ordino questa analisi per un’impresa o una professione, non come consumatore. Ho letto e accetto la versione 1.1 di questi documenti di Nerd B.V., la società dietro hackmywebsite.ai: Condizioni generali, Autorizzazione ai test e regole di ingaggio, Norme di uso accettabile e Accordo sul trattamento dei dati. So che un test di sicurezza può disturbare un sito web, che questi documenti limitano la responsabilità di Nerd B.V. e che terrò indenne Nerd B.V. da pretese di terzi relative a questa analisi.",
         "deep": "Per questa analisi Deep do il mio consenso esplicito ai test che modificano dati. Gli agenti possono creare i propri oggetti di test sul bersaglio, possono modificare solo quegli oggetti e devono annullare le modifiche quando hanno finito."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Ancora nessun risultato. L’elenco si riempie man mano che lo sciame li segnala.",
         "empty": "Per questo test non è stato registrato alcun risultato.",
         "untitled": "Risultato senza titolo",
-        "noEndpoint": "endpoint non registrato"
+        "noEndpoint": "endpoint non registrato",
+        "locked": "Il codice di consegna non è più valido. Richiedi un nuovo codice qui sopra per aprire il report sigillato."
       },
       "updates": {
         "title": "Aggiornamenti",
@@ -1153,7 +1154,8 @@
       "limited": "Hai richiesto {limit} nuovi codici nell’ultima ora. Il prossimo sarà possibile dopo {retry}.",
       "anHour": "un’ora",
       "rules": "Il codice di consegna scade dopo 48 ore. Per decifrare serve la tua passphrase. Un nuovo codice sostituisce quello attuale e va solo all’indirizzo dell’account. Al massimo {limit} nuovi codici all’ora.",
-      "localCode": "Codice di consegna locale: {code}"
+      "localCode": "Codice di consegna locale: {code}",
+      "retention": "Il tuo report sigillato resta disponibile per 90 giorni dopo il test e poi viene cancellato automaticamente. È cifrato con la tua chiave; non possiamo leggerlo."
     },
     "swarm": {
       "warning": "avviso",

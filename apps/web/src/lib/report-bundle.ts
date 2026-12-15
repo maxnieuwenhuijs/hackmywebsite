@@ -2,6 +2,7 @@ import { createCipheriv, createHash, createPublicKey, randomBytes, randomUUID, p
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { prisma } from "@/lib/db";
+import { Prisma } from "@prisma/client";
 import { audit, customerActor } from "@/lib/audit";
 import { devFlag, isLocalDeployment } from "@/lib/dev-flags";
 import { SCRUBBED_TEXT } from "@/lib/email-core";
@@ -841,6 +842,12 @@ export async function finalReportState(runId: string, userId: string): Promise<F
 
 export type RetentionResult = {
   purgedCodes: number;
+  /** Sealed reports removed because their run ended more than 90 days ago. */
+  purgedReports: number;
+  /** Ciphertext files that went with those reports. */
+  purgedReportFiles: number;
+  /** Runs, and briefing rows, whose stored findings were cleared after 90 days. */
+  clearedFindings: number;
   fixedNotifications: number;
   /** Files in the storage directory that no bundle row points at. Reported, never deleted. */
   orphanFiles: { count: number; sample: string[] };
@@ -849,18 +856,22 @@ export type RetentionResult = {
 };
 
 const CODE_RETENTION_DAYS = 90;
+// The portal and the data processing agreement say the sealed report and its findings stay 90 days
+// after the test. This is the job that keeps that promise: report, ciphertext and findings go.
+const REPORT_RETENTION_DAYS = 90;
 
 /**
  * The retention job (scheduler name "retention"). Safe to run twice at once: every
  * step is a plain idempotent delete or update.
  *
  * It removes what has no use any more: delivery codes that expired or were locked more
- * than 90 days ago, with their access events, and notification links from before tokens
- * stopped being stored. Mail bodies are scrubbed by the mail module's own job.
+ * than 90 days ago, with their access events, notification links from before tokens
+ * stopped being stored, and the sealed report with its ciphertext and stored findings
+ * 90 days after the run ended (as the portal and the data processing agreement say).
+ * A deletion request removes a report sooner. Mail bodies are scrubbed by the mail
+ * module's own job.
  *
- * It never deletes a report. Ciphertext is removed only when a customer or a deletion
- * request asks for it. Files without a row, and rows without a file, are reported so a
- * person can look.
+ * Files without a row, and rows without a file, are reported so a person can look.
  */
 export async function runRetention(): Promise<RetentionResult> {
   const now = Date.now();
@@ -877,6 +888,44 @@ export async function runRetention(): Promise<RetentionResult> {
     const removed = await prisma.deliveryCode.deleteMany({ where: { id: { in: stale.map((row) => row.id) } } });
     purgedCodes += removed.count;
     if (stale.length < 500) break;
+  }
+
+  // The sealed report, its ciphertext and the stored findings go 90 days after the run ended.
+  let purgedReports = 0;
+  let purgedReportFiles = 0;
+  let clearedFindings = 0;
+  const reportCutoff = new Date(now - REPORT_RETENTION_DAYS * DAY);
+  const bundleRoot = reportStorageRoot();
+  for (let round = 0; round < 20; round++) {
+    const stale = await prisma.reportBundle.findMany({
+      where: { createdAt: { lt: reportCutoff } },
+      select: { id: true, storageKey: true },
+      take: 200,
+    });
+    if (stale.length === 0) break;
+    for (const bundle of stale) {
+      try {
+        await fs.rm(resolveStorageKey(bundle.storageKey, bundleRoot), { force: true });
+        purgedReportFiles += 1;
+      } catch (error) {
+        console.warn(`[retention] could not remove the sealed report file of ${bundle.id}:`, error instanceof Error ? error.message : error);
+      }
+    }
+    const removed = await prisma.reportBundle.deleteMany({ where: { id: { in: stale.map((row) => row.id) } } });
+    purgedReports += removed.count;
+    if (stale.length < 200) break;
+  }
+  const cleared = await prisma.run.updateMany({
+    where: { finishedAt: { lt: reportCutoff }, findings: { not: Prisma.DbNull } },
+    data: { findings: Prisma.DbNull },
+  });
+  clearedFindings += cleared.count;
+  const oldRuns = await prisma.run.findMany({ where: { finishedAt: { lt: reportCutoff } }, select: { id: true } });
+  if (oldRuns.length) {
+    await prisma.runBriefing.updateMany({
+      where: { runId: { in: oldRuns.map((run) => run.id) }, findings: { not: Prisma.DbNull } },
+      data: { findings: Prisma.DbNull },
+    });
   }
 
   // Notifications written before D22 hold the delivery link itself. Point them at the run page.
@@ -938,7 +987,11 @@ export async function runRetention(): Promise<RetentionResult> {
       actor: "system",
       action: "retention.report",
       target: null,
-      meta: { orphanFiles: orphans.length, missingFiles: missing.length, orphanSample: orphans.slice(0, 5), missingSample: missing.slice(0, 5) },
+      meta: {
+        orphanFiles: orphans.length, missingFiles: missing.length,
+        orphanSample: orphans.slice(0, 5), missingSample: missing.slice(0, 5),
+        purgedReports, purgedReportFiles, clearedFindings,
+      },
       ip: null,
       userAgent: null,
     }).catch((error) => console.error("[retention] audit", error));
@@ -946,6 +999,9 @@ export async function runRetention(): Promise<RetentionResult> {
 
   return {
     purgedCodes,
+    purgedReports,
+    purgedReportFiles,
+    clearedFindings,
     fixedNotifications,
     orphanFiles: { count: orphans.length, sample: orphans.slice(0, 20) },
     missingFiles: { count: missing.length, sample: missing.slice(0, 20) },

@@ -885,7 +885,7 @@
       "reportLanguage": "Limba raportului",
       "authorizationNote": "Păstrăm o înregistrare a acestei autorizații pentru fiecare test: cine a dat-o, când și pentru ce domeniu și pachet.",
       "statement": {
-        "standard": "Domeniul selectat îmi aparține sau am autorizarea de a acționa în numele proprietarului său. Autorizez hackmywebsite.ai să efectueze această evaluare de securitate asupra acelui domeniu și a gazdei sale www, în pachetul pe care l-am ales. Înțeleg că traficul de test vine de la adresele scanerului pe care le publică hackmywebsite.ai și că prețul pachetului este rezervat când evaluarea intră în coadă: o evaluare finalizată costă acest preț, iar una care se încheie mai devreme cu un rezultat parțial sau pe care o anulez în timp ce rulează costă munca efectuată, cel mult acest preț. Comand această evaluare pentru o firmă sau o profesie, nu în calitate de consumator. Am citit și accept versiunea 1.0 a acestor documente ale Nerd B.V., compania din spatele hackmywebsite.ai: Termenii și condițiile generale, Autorizarea de testare și regulile testului, Politica de utilizare acceptabilă și Acordul de prelucrare a datelor. Înțeleg că un test de securitate poate perturba un site web, că aceste documente limitează răspunderea Nerd B.V. și că voi despăgubi Nerd B.V. pentru pretențiile terților privind această evaluare.",
+        "standard": "Domeniul selectat îmi aparține sau am autorizarea de a acționa în numele proprietarului său. Autorizez hackmywebsite.ai să efectueze această evaluare de securitate asupra acelui domeniu și a gazdei sale www, în pachetul pe care l-am ales. Înțeleg că traficul de test vine de la adresele scanerului pe care le publică hackmywebsite.ai și că prețul pachetului este rezervat când evaluarea intră în coadă: o evaluare finalizată costă acest preț, iar una care se încheie mai devreme cu un rezultat parțial sau pe care o anulez în timp ce rulează costă munca efectuată, cel mult acest preț. Comand această evaluare pentru o firmă sau o profesie, nu în calitate de consumator. Am citit și accept versiunea 1.1 a acestor documente ale Nerd B.V., compania din spatele hackmywebsite.ai: Termenii și condițiile generale, Autorizarea de testare și regulile testului, Politica de utilizare acceptabilă și Acordul de prelucrare a datelor. Înțeleg că un test de securitate poate perturba un site web, că aceste documente limitează răspunderea Nerd B.V. și că voi despăgubi Nerd B.V. pentru pretențiile terților privind această evaluare.",
         "deep": "Pentru această evaluare Deep îmi dau acordul explicit pentru teste care modifică date. Agenții pot crea propriile obiecte de test pe țintă, pot modifica doar acele obiecte și trebuie să anuleze modificările când termină."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Nicio constatare încă. Lista se completează pe măsură ce echipa de agenți le raportează.",
         "empty": "Nu s-au înregistrat constatări pentru acest test.",
         "untitled": "Constatare fără titlu",
-        "noEndpoint": "endpoint neînregistrat"
+        "noEndpoint": "endpoint neînregistrat",
+        "locked": "Codul de livrare nu mai este valabil. Cere un cod nou mai sus pentru a deschide raportul sigilat."
       },
       "updates": {
         "title": "Actualizări de progres",
@@ -1153,7 +1154,8 @@
       "limited": "Ați cerut {limit} coduri noi în ultima oră. Următorul este posibil după {retry}.",
       "anHour": "o oră",
       "rules": "Codul de livrare expiră după 48 de ore. Parola dvs. este necesară pentru decriptare. Un cod nou îl înlocuiește pe cel actual și ajunge doar la adresa contului. Cel mult {limit} coduri noi pe oră.",
-      "localCode": "Cod de livrare local: {code}"
+      "localCode": "Cod de livrare local: {code}",
+      "retention": "Raportul tău sigilat rămâne disponibil 90 de zile după test și apoi este șters automat. Este criptat cu cheia ta; noi nu îl putem citi."
     },
     "swarm": {
       "warning": "avertisment",

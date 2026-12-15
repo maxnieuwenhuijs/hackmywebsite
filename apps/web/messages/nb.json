@@ -885,7 +885,7 @@
       "reportLanguage": "Rapportens språk",
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
       "statement": {
-        "standard": "Jeg eier det valgte domenet, eller jeg har fullmakt til å handle på vegne av eieren. Jeg gir hackmywebsite.ai fullmakt til å utføre denne sikkerhetsvurderingen på domenet og www-verten til domenet, med pakken jeg har valgt. Jeg forstår at testtrafikken kommer fra skanneradressene som hackmywebsite.ai publiserer, og at prisen på pakken reserveres når vurderingen settes i kø: En fullført vurdering koster den prisen, og en vurdering som slutter før tiden med et delvis resultat, eller som jeg avbryter mens den pågår, koster det utførte arbeidet, høyst den prisen. Jeg bestiller denne vurderingen for en virksomhet eller et yrke, ikke som forbruker. Jeg har lest og godtar versjon 1.0 av disse dokumentene fra Nerd B.V., selskapet bak hackmywebsite.ai: Generelle vilkår, Testfullmakt og testregler, Regler for akseptabel bruk og Databehandleravtale. Jeg forstår at en sikkerhetstest kan forstyrre et nettsted, at disse dokumentene begrenser ansvaret til Nerd B.V., og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne vurderingen.",
+        "standard": "Jeg eier det valgte domenet, eller jeg har fullmakt til å handle på vegne av eieren. Jeg gir hackmywebsite.ai fullmakt til å utføre denne sikkerhetsvurderingen på domenet og www-verten til domenet, med pakken jeg har valgt. Jeg forstår at testtrafikken kommer fra skanneradressene som hackmywebsite.ai publiserer, og at prisen på pakken reserveres når vurderingen settes i kø: En fullført vurdering koster den prisen, og en vurdering som slutter før tiden med et delvis resultat, eller som jeg avbryter mens den pågår, koster det utførte arbeidet, høyst den prisen. Jeg bestiller denne vurderingen for en virksomhet eller et yrke, ikke som forbruker. Jeg har lest og godtar versjon 1.1 av disse dokumentene fra Nerd B.V., selskapet bak hackmywebsite.ai: Generelle vilkår, Testfullmakt og testregler, Regler for akseptabel bruk og Databehandleravtale. Jeg forstår at en sikkerhetstest kan forstyrre et nettsted, at disse dokumentene begrenser ansvaret til Nerd B.V., og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne vurderingen.",
         "deep": "For denne Deep-vurderingen samtykker jeg uttrykkelig til tester som endrer data. Agentene kan opprette egne testobjekter på målet, kan bare endre disse objektene og må tilbakestille endringene når de er ferdige."
       },
       "documents": {
@@ -1059,7 +1059,8 @@
         "emptyOpen": "Ingen funn ennå. Listen fylles etter hvert som svermen rapporterer dem.",
         "empty": "Ingen funn ble registrert for denne kjøringen.",
         "untitled": "Funn uten tittel",
-        "noEndpoint": "endepunkt ikke registrert"
+        "noEndpoint": "endepunkt ikke registrert",
+        "locked": "Leveringskoden er ikke lenger gyldig. Be om en ny kode ovenfor for å åpne den forseglede rapporten."
       },
       "updates": {
         "title": "Statusoppdateringer",
@@ -1153,7 +1154,8 @@
       "limited": "Du har bedt om {limit} nye koder den siste timen. Neste er mulig etter {retry}.",
       "anHour": "en time",
       "rules": "Leveringskoden utløper etter 48 timer. Passfrasen din kreves for å dekryptere. En ny kode erstatter den nåværende og sendes bare til kontoadressen. Høyst {limit} nye koder per time.",
-      "localCode": "Lokal leveringskode: {code}"
+      "localCode": "Lokal leveringskode: {code}",
+      "retention": "Den forseglede rapporten er tilgjengelig i 90 dager etter testen og slettes deretter automatisk. Den er kryptert med nøkkelen din; vi kan ikke lese den."
     },
     "swarm": {
       "warning": "advarsel",
