@@ -10,7 +10,9 @@ import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
   FRAME_PRINT_MESSAGE,
   REPORT_FRAME_SANDBOX,
+  REPORT_PDF_MESSAGE,
   ReportCryptoError,
+  embeddedReportPdf,
   hardenReportHtml,
   stillReportHtml,
   openSealedReport,
@@ -50,6 +52,12 @@ function safeFilename(value: string | undefined) {
   const name = (value || "").replace(/[^A-Za-z0-9._ -]/g, "_").replace(/^\.+/, "").slice(0, 120);
   if (!name) return "hackmywebsite-report.html";
   return /\.html?$/i.test(name) ? name : `${name}.html`;
+}
+
+/** The name of the PDF document of a report about this site (as report-kit/pdf.mjs names it). */
+function pdfFilename(host: string) {
+  const site = host.toLowerCase().replace(/[^a-z0-9.-]+/g, "-").replace(/^[-.]+|[-.]+$/g, "").slice(0, 80);
+  return `hackmywebsite-${site || "report"}.pdf`;
 }
 
 function readable(error: unknown, t: Translate) {
@@ -102,10 +110,14 @@ export function DeliveryUnlock({
   const loads = useRef(0);
   const [still, setStill] = useState(false);
   const [frameKey, setFrameKey] = useState(0);
+  // The PDF document the report carries: the worker's typesetter put it inside the sealed file. The preview shows
+  // the report without it. A report sealed before reports had a document has none, and prints instead.
+  const pdf = useMemo(() => (result ? embeddedReportPdf(result.html) : null), [result]);
   const shown = useMemo(() => {
     if (!result) return "";
-    return still ? stillReportHtml(result.html) : hardenReportHtml(result.html);
-  }, [result, still]);
+    const report = pdf?.html ?? result.html;
+    return still ? stillReportHtml(report) : hardenReportHtml(report);
+  }, [result, pdf, still]);
 
   // An opened report takes the whole window. The page under it does not scroll along and cannot be
   // reached with the keyboard, so the only things in reach are the bar and the report.
@@ -257,6 +269,7 @@ export function DeliveryUnlock({
     const zip = new JSZip();
     const base = result.filename.replace(/\.html?$/i, "") || "hackmywebsite-report";
     zip.file(`${base}.html`, result.bytes);
+    if (pdf) zip.file(pdfFilename(result.host), pdf.bytes);
     zip.file(
       "manifest.json",
       JSON.stringify(
@@ -323,9 +336,34 @@ export function DeliveryUnlock({
         setError(t("printBlocked"));
       }
     });
-    frame.srcdoc = hardenReportHtml(result.html);
+    frame.srcdoc = hardenReportHtml(pdf?.html ?? result.html);
     document.body.appendChild(frame);
   }
+
+  /**
+   * The report as a document: the PDF that travels inside it, set page by page by the worker's typesetter.
+   * A report without one prints, as before.
+   */
+  function savePdf() {
+    if (!result) return;
+    if (!pdf) {
+      printPdf();
+      return;
+    }
+    setError(null);
+    downloadBlob(new Blob([pdf.bytes], { type: "application/pdf" }), pdfFilename(result.host));
+  }
+
+  // The report's own "save as PDF" button sits inside the frame, which may not hand out a file. It asks here
+  // (FRAME_HELPER), with one fixed word. Only the preview is listened to.
+  useEffect(() => {
+    if (!result) return;
+    const asked = (event: MessageEvent) => {
+      if (event.data === REPORT_PDF_MESSAGE && event.source === previewFrame.current?.contentWindow) savePdf();
+    };
+    window.addEventListener("message", asked);
+    return () => window.removeEventListener("message", asked);
+  });
 
   if (result) {
     const used = t("downloadsUsed", { downloads: result.downloads, max: result.maxDownloads, date: f.dateTime(result.expiresAt) });
@@ -345,9 +383,9 @@ export function DeliveryUnlock({
             </p>
             <p className="mt-0.5 hidden truncate ps-3.5 text-xs text-slate-500 sm:block">{used}</p>
           </div>
-          <button type="button" onClick={printPdf} aria-label={t("print")} className={`${BTN_SECONDARY} shrink-0 px-2.5 py-2 text-sm`}>
+          <button type="button" onClick={savePdf} aria-label={pdf ? t("downloadPdf") : t("print")} className={`${BTN_SECONDARY} shrink-0 px-2.5 py-2 text-sm`}>
             <Icon name="picture_as_pdf" size={16} />
-            <span className="hidden sm:inline">{t("print")}</span>
+            <span className="hidden sm:inline">{pdf ? "PDF" : t("print")}</span>
           </button>
           {/* Without the bar and the browser around it. A phone has no room for the button, and little to win. */}
           {typeof document !== "undefined" && document.fullscreenEnabled ? (
@@ -390,6 +428,12 @@ export function DeliveryUnlock({
                   <Icon name="download" size={16} />
                   HTML
                 </button>
+                {pdf ? (
+                  <button type="button" onClick={savePdf} className={`${BTN_SECONDARY} flex-1 px-3 py-2.5 text-sm`}>
+                    <Icon name="picture_as_pdf" size={16} />
+                    PDF
+                  </button>
+                ) : null}
                 <button type="button" onClick={() => void downloadZip()} className={`${BTN_SECONDARY} flex-1 px-3 py-2.5 text-sm`}>
                   <Icon name="folder_zip" size={16} />
                   ZIP

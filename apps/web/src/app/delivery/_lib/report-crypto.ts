@@ -384,8 +384,9 @@ export const REPORT_SCRIPT_HASHES = [
   // the script in the head: 2026-12-10 (657a41f), 2026-12-09 (abc8ec4)
   "sha256-Y2DlndXu2GOYO2S8vY1GfnPyM+O2PAmFf6B+MP7m3gg=",
   "sha256-AimMkkcva0Gf0U3KAmY4Hsx45CkH/+evegvAno1Ja24=",
-  // the report kit: 2026-12-13 (29bab70, with the scroll intro), 2026-12-10 (657a41f), 2026-12-09 (abc8ec4),
-  // 2026-11-13 (d8a8fa4), 2026-11-12 (d243b46)
+  // the report kit: 2026-12-15 (its PDF button hands out the document of the report), 2026-12-13 (29bab70, with the
+  // scroll intro), 2026-12-10 (657a41f), 2026-12-09 (abc8ec4), 2026-11-13 (d8a8fa4), 2026-11-12 (d243b46)
+  "sha256-ZUp7ImsY3to4sJzX79Iq6y6xWz8L9+1cMZTBKTwE1iI=",
   "sha256-a5XzI/9k4mhQkbweM2YKO6JPz0TJjHX5zYI4TpKtMa4=",
   "sha256-fLOfI3Z8nQJMpBx4O655xBlDOvQO2ZePbp3XoON1LxQ=",
   "sha256-CaAmTkj8lYN6Yq6169NE/UDxKtUQi7H0tjj9pZb1/tk=",
@@ -397,7 +398,7 @@ export const REPORT_SCRIPT_HASHES = [
 
 /**
  * Our own script in front of the report. The report has no address of its own in the frame (about:srcdoc), and the
- * page cannot reach into a frame of another origin, so it helps the report with three things.
+ * page cannot reach into a frame of another origin, so it helps the report with four things.
  * FRAME_HELPER_HASH is its sha256.
  */
 export const FRAME_HELPER = [
@@ -408,10 +409,15 @@ export const FRAME_HELPER = [
   'addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');if(!a||e.defaultPrevented)return;e.preventDefault();try{var id=decodeURIComponent(a.getAttribute("href").slice(1)),t=id&&document.getElementById(id);if(t)t.scrollIntoView();else if(!id||id==="top")scrollTo(0,0)}catch(x){}});',
   // The kit writes the open finding in the address bar. A frame without an address of its own refuses that: let it.
   '(function(){var r=history.replaceState;history.replaceState=function(){try{return r.apply(history,arguments)}catch(x){}}})();',
+  // The report's own "save as PDF" button asks the page for the PDF document: a frame like this one may not hand
+  // out a file. It says one fixed word, only after a real click, and nothing of the report goes along.
+  'addEventListener("click",function(e){if(e.isTrusted&&e.target.closest&&e.target.closest("[data-print]")){e.preventDefault();e.stopImmediatePropagation();parent.postMessage("hmw:pdf","*")}},true);',
 ].join("");
-export const FRAME_HELPER_HASH = "sha256-h9nq+TVCyoIkHFwjjlqrRYP0/tgT8+sqX4Di3fteG1c=";
+export const FRAME_HELPER_HASH = "sha256-D1xggZ4tNR2k871fXmSn4SEWv51VNovT5Ru/prgBfhY=";
 /** What the page sends the frame to print it. */
 export const FRAME_PRINT_MESSAGE = "hmw:print";
+/** What the frame sends the page when the report's own "save as PDF" button is clicked. The only word it ever says. */
+export const REPORT_PDF_MESSAGE = "hmw:pdf";
 
 /**
  * A decrypted report is input from a scanned website and is treated as hostile.
@@ -485,4 +491,48 @@ export function stillReportHtml(html: string): string {
     opening.lastIndex = close + 1;
   }
   return out + guarded.slice(done);
+}
+
+// ---------------------------------------------------------- the PDF document
+
+const PDF_BLOCK_OPEN = '<script type="application/pdf" id="hmw-pdf"';
+const PDF_BLOCK_CLOSE = "</script>";
+/** A document larger than this is not handed out. A report with its document inside stays under the upload limit. */
+const MAX_PDF_BYTES = 20 * 1024 * 1024;
+
+/**
+ * The PDF document a report carries, and the report without it.
+ *
+ * The worker's typesetter sets a finished report as an A4 document and puts that at the very end of the file, as a
+ * block of base64 that a browser never runs (report-kit/pdf.mjs). The page hands that file out as the PDF, and shows
+ * the report without the block: the preview has no use for it.
+ *
+ * Null when the report has none: one sealed before reports had a document, or one the typesetter could not set (the
+ * page then prints the report, as before). Only a block at the very end of the file counts, where the typesetter
+ * puts it. A report holds content of the tested website, and a block that a site got into the middle of a report is
+ * never handed out as our document. The name in the block is not used: the page names the file itself.
+ */
+export function embeddedReportPdf(html: string): { bytes: Uint8Array<ArrayBuffer>; html: string } | null {
+  const start = html.lastIndexOf(PDF_BLOCK_OPEN);
+  if (start < 0) return null;
+  const open = html.indexOf(">", start + PDF_BLOCK_OPEN.length);
+  if (open < 0 || open - start > 200 || !/^(?: data-name="[A-Za-z0-9._-]*")?$/.test(html.slice(start + PDF_BLOCK_OPEN.length, open))) return null;
+  const close = html.indexOf(PDF_BLOCK_CLOSE, open);
+  if (close < 0) return null;
+  let end = close + PDF_BLOCK_CLOSE.length;
+  // after the block the page ends, and nothing else follows
+  if (html.length - end > 64 || !/^\s*<\/body>\s*<\/html>\s*$/i.test(html.slice(end))) return null;
+  const data = html.slice(open + 1, close);
+  if (data.length > Math.ceil(MAX_PDF_BYTES / 3) * 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return null;
+  let bytes: Uint8Array<ArrayBuffer>;
+  try {
+    bytes = fromBase64(data);
+  } catch {
+    return null;
+  }
+  // a whole PDF file: it says so at its start and at its end
+  const ascii = (from: number, to: number) => String.fromCharCode(...bytes.subarray(Math.max(0, from), to));
+  if (ascii(0, 5) !== "%PDF-" || !ascii(bytes.length - 1024, bytes.length).includes("%%EOF")) return null;
+  if (html[end] === "\n") end += 1;
+  return { bytes, html: html.slice(0, start) + html.slice(end) };
 }

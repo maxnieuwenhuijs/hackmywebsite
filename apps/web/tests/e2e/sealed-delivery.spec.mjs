@@ -5,6 +5,7 @@
 
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import { expect, test } from "@playwright/test";
 import { signIn, trackPageErrors } from "../support/browser.mjs";
 import { disconnect, prisma } from "../support/db.mjs";
@@ -13,6 +14,10 @@ import { createCustomer, createSealedReport, uniqueEmail } from "../support/fact
 import { appErrors, hydrated, nextButton, openReportDownloads, reportFrame, stepHeading, submitDeliveryForm } from "../support/journey.mjs";
 import { waitForMail } from "../support/mail.mjs";
 import { customerWithReport, deliveryMail, hostileReportHtml, kitFile, kitReportHtml } from "../support/sealed.mjs";
+import { embeddedPdf } from "../../../../report-kit/pdf.mjs";
+
+// jszip is the ZIP library the delivery page itself uses. Loaded the CommonJS way: the test runner cannot import it.
+const JSZip = createRequire(import.meta.url)("jszip");
 
 test.afterAll(async () => {
   await disconnect();
@@ -64,10 +69,13 @@ test.describe("delivery page", () => {
     await expect(page.getByTestId("bundle-sha256")).toHaveText(report.bundle.sha256);
     // Next to the download buttons, one plain sentence: the file on the device is no longer protected (K26).
     await expect(page.getByTestId("download-note")).toHaveText(
-      "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
+      "A downloaded HTML, PDF or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
     );
     await expect(page.getByText("A download is one fetch of the encrypted file with this code.", { exact: false })).toBeVisible();
 
+    // This report was sealed without a PDF document, like every report from before there was one: no PDF button.
+    await expect(page.getByRole("button", { name: "PDF", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Print / PDF" })).toHaveCount(1);
     const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "HTML", exact: true }).click()]);
     expect(fs.readFileSync(await download.path(), "utf8"), "the download is the report exactly as it was sealed").toBe(report.plaintext);
     const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ZIP", exact: true }).click()]);
@@ -289,7 +297,8 @@ test.describe("a report made by the worker", () => {
     await openAll.click();
     await expect(frame.locator("details[data-finding][open]")).toHaveCount(0);
 
-    // Print / PDF on the page: the report prints itself, every finding open. The report's own button prints too.
+    // This report has no PDF document inside. Print / PDF on the page: the report prints itself, every finding open.
+    // The report's own button asks the page, and so prints the same way.
     await inner.evaluate(() => {
       window.print = () => document.documentElement.setAttribute("data-printed", String(document.querySelectorAll("details[data-finding]:not([open])").length));
     });
@@ -297,7 +306,7 @@ test.describe("a report made by the worker", () => {
     await expect(frame.locator("html"), "printed, with every finding open").toHaveAttribute("data-printed", "0");
     await inner.evaluate(() => document.documentElement.removeAttribute("data-printed"));
     await frame.locator("[data-print]").first().click();
-    await expect(frame.locator("html")).toHaveAttribute("data-printed", /\d/);
+    await expect(frame.locator("html"), "with every finding open, too").toHaveAttribute("data-printed", "0");
     await expect(page.locator("iframe[data-report-print]")).toHaveCount(0);
 
     // Full screen: the report fills the screen.
@@ -307,6 +316,62 @@ test.describe("a report made by the worker", () => {
 
     await expect(preview, "nothing made it leave its page").toHaveAttribute("data-report-frame", "live");
     // The report links its web fonts. The preview loads nothing from outside, so it refuses them: that is all.
+    const fonts = (line) => line.includes("the stylesheet 'https://fonts.googleapis.com/");
+    expect(appErrors(errors).filter((line) => !fonts(line))).toEqual([]);
+  });
+});
+
+test.describe("a report with its PDF document", () => {
+  test("hands out the document: from the bar, from the report's own button, from the menu and in the ZIP", async ({ page, context }) => {
+    const plaintext = kitReportHtml({ pdf: true });
+    const pdfFile = Buffer.from(embeddedPdf(plaintext).bytes);
+    const report = await customerWithReport({ prefix: "sealed-pdf", plaintext });
+    await signIn(context, report.user.email);
+    const errors = trackPageErrors(page);
+    await page.goto(`/delivery/${report.token}`);
+    const answer = await submitDeliveryForm(page, { code: report.code, passphrase: report.passphrase });
+    expect(answer.status).toBe(200);
+    const preview = page.locator('iframe[title^="Sealed report for"]');
+    const frame = reportFrame(page);
+    await expect(frame.locator(".matrix__cell"), "the report works as ever").toHaveCount(25, { timeout: 15_000 });
+
+    // The preview shows the report without the document: the frame has no use for it.
+    expect(await preview.getAttribute("srcdoc")).not.toContain('<script type="application/pdf"');
+    const inner = await (await preview.elementHandle()).contentFrame();
+    expect(await inner.evaluate(() => document.querySelectorAll('script[type="application/pdf"]').length)).toBe(0);
+    await inner.evaluate(() => {
+      window.print = () => document.documentElement.setAttribute("data-printed", "1");
+    });
+
+    // The bar: one button, and it gives the document itself, named after the site.
+    const name = `hackmywebsite-${report.domain.hostname}.pdf`;
+    await expect(page.getByRole("button", { name: "Print / PDF" })).toHaveCount(0);
+    const [fromBar] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download PDF" }).click()]);
+    expect(fromBar.suggestedFilename()).toBe(name);
+    const saved = fs.readFileSync(await fromBar.path());
+    expect(saved.subarray(0, 8).toString("latin1")).toBe("%PDF-1.7");
+    expect(saved.equals(pdfFile), "the document the typesetter made, byte for byte").toBe(true);
+
+    // The report's own "save as PDF" button sits in a frame that may not hand out a file: the page does it.
+    const [fromReport] = await Promise.all([page.waitForEvent("download"), frame.locator("[data-print]").first().click()]);
+    expect(fromReport.suggestedFilename()).toBe(name);
+    expect(fs.readFileSync(await fromReport.path()).equals(pdfFile)).toBe(true);
+    // Nothing printed: no dialog in the frame, no print frame on the page.
+    expect(await inner.evaluate(() => document.documentElement.hasAttribute("data-printed"))).toBe(false);
+    await expect(page.locator("iframe[data-report-print]")).toHaveCount(0);
+    await expect(preview, "and the report stayed on its page").toHaveAttribute("data-report-frame", "live");
+
+    // Behind Download: HTML, PDF and ZIP. The HTML is the report as it was sealed, document and all.
+    await openReportDownloads(page);
+    const [fromMenu] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "PDF", exact: true }).click()]);
+    expect(fs.readFileSync(await fromMenu.path()).equals(pdfFile)).toBe(true);
+    const [html] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "HTML", exact: true }).click()]);
+    expect(fs.readFileSync(await html.path(), "utf8")).toBe(plaintext);
+    const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ZIP", exact: true }).click()]);
+    const archive = await JSZip.loadAsync(fs.readFileSync(await zip.path()));
+    expect(Object.keys(archive.files).sort()).toEqual(["hackmywebsite-report.html", name, "manifest.json"].sort());
+    expect(Buffer.from(await archive.file(name).async("uint8array")).equals(pdfFile)).toBe(true);
+
     const fonts = (line) => line.includes("the stylesheet 'https://fonts.googleapis.com/");
     expect(appErrors(errors).filter((line) => !fonts(line))).toEqual([]);
   });

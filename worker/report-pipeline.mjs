@@ -11,6 +11,7 @@
 //   5. node advisor.mjs <scanDir> --lang <lang>                               120 s
 //   6. node report_kit_build.mjs <scanDir> --lang <lang>                       60 s  (refuses without a fresh passing copy audit)
 //   7. node report-kit/bundle.mjs <scanDir>/rapport.<lang>.src.html <scanDir>/rapport.<lang>.html  60 s
+//   8. node report-kit/pdf.mjs --embed <scanDir>/rapport.<lang>.html           60 s  (the typesetter; optional)
 //
 // FAIL CLOSED. The bundled HTML is only returned (html, published: true) when every step
 // exited 0 AND step 4 left <scanDir>/verification.json with copy.publishable === true.
@@ -22,6 +23,15 @@
 // blocks. Nothing is written by this module; the child scripts write only inside
 // scanDir, the bundle output path is derived from the sanitized lang and always lies
 // inside scanDir. No portal, no database.
+//
+// THE TYPESETTER IS THE ONE STEP THAT MAY FAIL. Step 8 sets the finished, gated report as a
+// PDF document and puts it inside the report file (see report-kit/pdf.mjs). It writes no
+// sentence of its own, so it needs no gate, and a report without the document is still a
+// complete report: its PDF button prints the page instead. So when step 8 fails, times out,
+// cannot set this report (exit 3: a language its fonts lack) or leaves a file that is not
+// the gated report plus one document block, the pipeline logs it and returns the report of
+// step 7 unchanged. Only an abort still blocks. Its entry in `steps` carries optional: true
+// and, when it did not make it, skipped: <why>.
 //
 // Dependency-free: node:fs, node:path and node:child_process only.
 //
@@ -44,7 +54,7 @@
 //
 // `timeoutMs` optionally overrides the per-step timeout: a positive number applies to
 // every step, or an object maps step ids (`evidence_build`, `verify_claims`, `report_ai`,
-// `verify_claims_copy`, `advisor`, `report_kit_build`, `bundle`) to a timeout.
+// `verify_claims_copy`, `advisor`, `report_kit_build`, `bundle`, `pdf`) to a timeout.
 //
 // `log(message)` is optional. `env` defaults to process.env and is merged over it, so the
 // DEEPSEEK_API_KEY the worker already has reaches report_ai.mjs and advisor.mjs.
@@ -73,6 +83,11 @@ const STEPS = [
   { id: "bundle", label: "bundle", file: "report-kit/bundle.mjs", timeoutMs: 60_000, args: ({ scanDir, lang, srcFile, outFile }) => [script("report-kit/bundle.mjs"), srcFile, outFile] },
 ];
 const COPY_GATE_STEP = "verify_claims_copy";
+/** The typesetter: runs after the gated steps, on the file they made, and never blocks (see the header). */
+const PDF_STEP = { id: "pdf", label: "pdf", file: "report-kit/pdf.mjs", timeoutMs: 60_000, args: ({ outFile }) => [script("report-kit/pdf.mjs"), "--embed", outFile] };
+/** How the document block the typesetter adds starts and ends (report-kit/pdf.mjs, embedPdf). */
+const PDF_BLOCK_OPEN = '<script type="application/pdf" id="hmw-pdf"';
+const PDF_BLOCK_CLOSE = "</script>";
 
 /** Languages are 1-5 lowercase letters (same rule as server.mjs); anything else cannot escape the scan dir. */
 function sanitizeLang(value) {
@@ -124,6 +139,24 @@ function readCopyGate(scanDir) {
     return { ok: false, reason: `verify_claims --copy: copy.publishable !== true${detail ? ` (${detail})` : ""}` };
   }
   return { ok: true };
+}
+
+/**
+ * True when `after` is the gated report with one document block added and nothing else changed:
+ * taking the block out gives back `before`, character for character. The typesetter is not
+ * gated, so the pipeline itself makes sure it did not touch a word of the report.
+ */
+function isReportWithDocument(before, after) {
+  const start = after.lastIndexOf(PDF_BLOCK_OPEN);
+  if (start < 0) return false;
+  const close = after.indexOf(PDF_BLOCK_CLOSE, start);
+  if (close < 0) return false;
+  // the block holds base64 and nothing else
+  const open = after.indexOf(">", start);
+  if (open < 0 || open > close || !/^[A-Za-z0-9+/=]+$/.test(after.slice(open + 1, close))) return false;
+  let end = close + PDF_BLOCK_CLOSE.length;
+  if (after[end] === "\n") end += 1;
+  return after.slice(0, start) + after.slice(end) === before;
 }
 
 /**
@@ -290,16 +323,69 @@ export async function buildReportHtml({ scanDir, lang = "en", signal, log, env =
     }
   }
 
-  // The last step produced the file the worker encrypts; it must exist and carry content.
+  // The last gated step produced the file the worker encrypts; it must exist and carry content.
+  let html;
   try {
     if (!existsSync(outFile)) return blockedWith(`bundle: output ${path.basename(outFile)} is missing`);
     const stats = statSync(outFile);
     if (!stats.isFile() || stats.size === 0) return blockedWith(`bundle: output ${path.basename(outFile)} is empty`);
-    const html = readFileSync(outFile, "utf8");
+    html = readFileSync(outFile, "utf8");
     if (!html.trim()) return blockedWith(`bundle: output ${path.basename(outFile)} is empty`);
-    emit(`report-pipeline: published ${path.basename(outFile)} (${stats.size} bytes)`);
-    return { html, published: true, blocked: false, reasons: [], steps };
   } catch (error) {
     return blockedWith(`bundle: cannot read ${path.basename(outFile)}: ${errorText(error) || "unknown error"}`);
   }
+
+  // The typesetter. From here on nothing blocks but an abort: `html` is a complete, gated report.
+  if (aborted()) return blockedWith("aborted");
+  const pdfArgs = PDF_STEP.args(context);
+  const pdfTimeout = timeoutFor(PDF_STEP, timeoutMs);
+  const pdfStartedAt = Date.now();
+  emit(`report-pipeline: step ${STEPS.length + 1}/${STEPS.length + 1} ${PDF_STEP.label} (optional)`);
+  let pdfOutcome = null;
+  let skipped = "";
+  try {
+    pdfOutcome = await spawnImpl(process.execPath, pdfArgs, { cwd: REPO_ROOT, env: childEnv, timeout: pdfTimeout, signal });
+  } catch (error) {
+    skipped = errorText(error) || "the child runner threw";
+  }
+  const pdfEntry = {
+    id: PDF_STEP.id,
+    label: PDF_STEP.label,
+    file: PDF_STEP.file,
+    args: pdfArgs,
+    timeoutMs: pdfTimeout,
+    status: pdfOutcome?.status ?? null,
+    ok: false,
+    optional: true,
+    ms: Date.now() - pdfStartedAt,
+  };
+  if (pdfOutcome?.timedOut) pdfEntry.timedOut = true;
+  if (pdfOutcome?.aborted) pdfEntry.aborted = true;
+  if (pdfOutcome?.error) pdfEntry.error = errorText(pdfOutcome.error);
+  steps.push(pdfEntry);
+  if (aborted() || pdfOutcome?.aborted) return blockedWith("aborted");
+
+  let published = html;
+  if (!skipped && isTimeout(pdfOutcome)) skipped = `timeout after ${pdfTimeout}ms`;
+  else if (!skipped && pdfOutcome?.error) skipped = errorText(pdfOutcome.error);
+  else if (!skipped && pdfOutcome?.status !== 0) {
+    skipped = tail(pdfOutcome?.stderr) || tail(pdfOutcome?.stdout) || `exited with status ${pdfOutcome?.status ?? "null"}`;
+  } else if (!skipped) {
+    try {
+      const withDocument = readFileSync(outFile, "utf8");
+      if (isReportWithDocument(html, withDocument)) published = withDocument;
+      else skipped = "the file is not the report plus one document";
+    } catch (error) {
+      skipped = `cannot read ${path.basename(outFile)}: ${errorText(error) || "unknown error"}`;
+    }
+  }
+  if (skipped) {
+    pdfEntry.skipped = skipped;
+    emit(`report-pipeline: no PDF document (${skipped}); the report goes out without it`);
+  } else {
+    pdfEntry.ok = true;
+  }
+
+  emit(`report-pipeline: published ${path.basename(outFile)} (${Buffer.byteLength(published)} bytes${skipped ? "" : ", with its PDF document"})`);
+  return { html: published, published: true, blocked: false, reasons: [], steps };
 }

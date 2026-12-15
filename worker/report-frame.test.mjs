@@ -5,6 +5,10 @@
 // This test builds a report the way the worker does (report_kit_build.mjs, then report-kit/bundle.mjs) and checks
 // that every script in it is on that list. When a change to the report kit makes it fail, add the new hash it prints
 // to the list, and keep the old ones: reports sealed before still carry the old scripts.
+//
+// The last step of the worker, the typesetter, puts the PDF document of the report inside the file. That is a
+// data block and no script: the test checks that it is the only tag with attributes, at the very end, and that
+// the report around it did not change.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -14,6 +18,7 @@ import path from "node:path";
 import test from "node:test";
 
 import { LANGS } from "../i18n.mjs";
+import { PDF_LANGS, withoutPdf } from "../report-kit/pdf.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const POLICY_FILE = path.join(REPO_ROOT, "apps", "web", "src", "app", "delivery", "_lib", "report-crypto.ts");
@@ -77,5 +82,20 @@ test("every script in a report is one the portal's preview lets run, in every la
     // What the preview does not allow, the report does not use: no event handler in the markup, no meta refresh.
     assert.doesNotMatch(html.replace(/<script>[\s\S]*?<\/script>/g, ""), /<[^>]+\son[a-z]+\s*=/i, `${code}: no inline event handler`);
     assert.doesNotMatch(html, /http-equiv/i, `${code}: no http-equiv`);
+
+    // The typesetter adds one data block, and only that: every script of the report is as it was.
+    const set = spawnSync(process.execPath, [path.join(REPO_ROOT, "report-kit", "pdf.mjs"), "--embed", output], { cwd: REPO_ROOT, encoding: "utf8" });
+    const withPdf = fs.readFileSync(output, "utf8");
+    if (!PDF_LANGS.includes(code)) {
+      assert.equal(set.status, 3, `${code}: no document in this language (${set.stderr})`);
+      assert.equal(withPdf, html, `${code}: and the report is left as it was`);
+      continue;
+    }
+    assert.equal(set.status, 0, `${code}: ${set.stderr}`);
+    const tags = withPdf.match(/<script\b[^>]*>/g).filter((tag) => tag !== "<script>");
+    assert.deepEqual(tags, ['<script type="application/pdf" id="hmw-pdf" data-name="hackmywebsite-example.com.pdf">'], `${code}: one data block, which no browser runs`);
+    assert.match(withPdf, /<script type="application\/pdf" id="hmw-pdf" data-name="[^"]*">[A-Za-z0-9+/]+={0,2}<\/script>\r?\n<\/body>\s*<\/html>\s*$/, `${code}: at the very end of the file`);
+    assert.equal(withoutPdf(withPdf), html, `${code}: the report around it is the same, character for character`);
+    assert.deepEqual([...withPdf.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]), scripts, `${code}: with the same scripts`);
   }
 });

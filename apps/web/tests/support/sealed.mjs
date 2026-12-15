@@ -119,8 +119,10 @@ const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..", "..", "..");
 /**
  * A report as the worker makes it: report_kit_build.mjs writes it, report-kit/bundle.mjs puts the kit's style and
  * script inside. Five findings, one of each severity, in Dutch. Built offline, in a folder of its own.
+ * With `pdf` the typesetter runs too, as the last step of the worker does: report-kit/pdf.mjs puts the PDF document
+ * of the report inside the file.
  */
-export function kitReportHtml() {
+export function kitReportHtml({ pdf = false } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "hmw-kit-report-"));
   try {
     fs.cpSync(path.join(REPO_ROOT, "report-kit"), path.join(root, "report-kit"), { recursive: true });
@@ -145,6 +147,10 @@ export function kitReportHtml() {
     const output = path.join(dir, "rapport.nl.html");
     const bundled = spawnSync(process.execPath, [path.join(REPO_ROOT, "report-kit", "bundle.mjs"), path.join(dir, "rapport.nl.src.html"), output], { cwd: REPO_ROOT, encoding: "utf8" });
     if (bundled.status !== 0) throw new Error(`bundle.mjs failed: ${bundled.stderr}`);
+    if (pdf) {
+      const set = spawnSync(process.execPath, [path.join(REPO_ROOT, "report-kit", "pdf.mjs"), "--embed", output], { cwd: REPO_ROOT, encoding: "utf8" });
+      if (set.status !== 0) throw new Error(`pdf.mjs failed: ${set.stderr}`);
+    }
     return fs.readFileSync(output, "utf8");
   } finally {
     fs.rmSync(root, { recursive: true, force: true });

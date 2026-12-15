@@ -1268,11 +1268,12 @@
       "decryptedFor": "Rapport ontsleuteld voor {host}",
       "downloadsUsed": "{downloads} van {max} downloads gebruikt. Code verloopt {date}.",
       "print": "Afdrukken / PDF",
+      "downloadPdf": "PDF downloaden",
       "fullscreen": "Volledig scherm",
       "bundleSha": "SHA-256 van de verzegelde bundel",
       "reportKey": "Rapportsleutel",
       "matched": "De verzegelde bundel kwam overeen met deze hash voordat hij werd geopend. De voorvertoning hieronder voert alleen de eigen code van het rapport uit en laadt niets van buitenaf.",
-      "downloadNote": "Een gedownload HTML- of ZIP-bestand is niet meer beschermd zodra het op je apparaat staat: het is niet versleuteld en de beveiliging van deze voorvertoning geldt er niet voor.",
+      "downloadNote": "Een gedownload HTML-, PDF- of ZIP-bestand is niet meer beschermd zodra het op je apparaat staat: het is niet versleuteld en de beveiliging van deze voorvertoning geldt er niet voor.",
       "frameTitle": "Verzegeld rapport voor {host}",
       "localCode": "Lokale leveringscode: {code}",
       "codeLabel": "Leveringscode (48 uur geldig)",
@@ -2300,7 +2301,7 @@
               },
               "5": {
                 "title": "Open je verzegelde rapport",
-                "text": "Als de test klaar is, mailen we je een link en een code die {codeHours} uur geldig is. Open de link, vul de code en je wachtwoordzin in, en het rapport wordt in je browser ontsleuteld. Je kunt het opslaan als HTML of als ZIP-bestand, of afdrukken naar PDF. [Zo open en lees je je rapport](/guides/read-penetration-test-report) legt uit wat erin staat."
+                "text": "Als de test klaar is, mailen we je een link en een code die {codeHours} uur geldig is. Open de link, vul de code en je wachtwoordzin in, en het rapport wordt in je browser ontsleuteld. Je kunt het opslaan als HTML, als PDF of als ZIP-bestand. [Zo open en lees je je rapport](/guides/read-penetration-test-report) legt uit wat erin staat."
               }
             }
           },
@@ -2595,7 +2596,7 @@
               },
               "3": {
                 "title": "Bewaar een kopie",
-                "text": "Download het rapport als HTML of als ZIP-bestand, of druk het af naar PDF. Bewaar het op een veilige plek: het beschrijft hoe je je site binnenkomt."
+                "text": "Download het rapport als HTML, als PDF of als ZIP-bestand. Bewaar het op een veilige plek: het beschrijft hoe je je site binnenkomt."
               }
             },
             "after": {

@@ -18,7 +18,9 @@
    [data-count="12"]      counts up when visible
    .meter[data-value]     5-step scale (label span + b)
    [data-term="id"]       glossary word, explained from #woord-<id> (dt + dd)
-   [data-print]           prints; every <details> opens first
+   [data-print]           hands out the PDF document of the report (script#hmw-pdf, put in
+                          the file by report-kit/pdf.mjs); without one it prints, and
+                          every <details> opens first
    .code-wrap             gets a copy button
    a[href="#id"]          also opens the closed <details> around its target
    [data-story]           the scroll intro in front of the report (written by story.mjs);
@@ -352,7 +354,36 @@
       reopen.forEach((d) => { d.open = false; });
       reopen = [];
     });
-    $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+    $$('[data-print]').forEach((b) => b.addEventListener('click', () => { if (!savePdf()) window.print(); }));
+  }
+
+  /* ---- the PDF document ---------------------------------------------------
+     A report can carry its own PDF: an A4 document the typesetter set from this
+     report (report-kit/pdf.mjs) and put at the end of the file as data that a
+     browser never runs. The last such block is the one. Returns false when
+     there is none, or when this page may not hand out a file (a frame without
+     an address of its own, like the preview of the portal, which does it itself). */
+  function savePdf() {
+    const block = Array.from(document.querySelectorAll('script#hmw-pdf[type="application/pdf"]')).pop();
+    if (!block || location.protocol === 'about:') return false;
+    try {
+      const data = atob(block.textContent.trim());
+      if (data.slice(0, 5) !== '%PDF-') return false;
+      const bytes = new Uint8Array(data.length);
+      for (let i = 0; i < data.length; i += 1) bytes[i] = data.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = (block.getAttribute('data-name') || '').replace(/[^A-Za-z0-9._-]/g, '-') || 'hackmywebsite-report.pdf';
+      link.hidden = true;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
 
   /* ---- navigation: progress and scrollspy -------------------------------- */

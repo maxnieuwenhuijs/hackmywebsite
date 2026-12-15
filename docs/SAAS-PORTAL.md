@@ -173,7 +173,7 @@ The mock worker is not production behavior. Production uses the Windows worker a
 - Report passphrase setup in the browser. The private key is encrypted client-side; the server stores only the encrypted key and public key.
 - The mock worker builds an HTML report, encrypts it with AES-256-GCM, wraps the file key with RSA-OAEP, stores ciphertext on disk and creates a 48-hour delivery code.
 - The delivery page decrypts in the browser, verifies the plaintext SHA-256 and previews the report in a sandboxed iframe.
-- The customer can download the HTML, generate a ZIP with the report and manifest, or use Print / Save as PDF.
+- The customer can download the HTML, the PDF document that the worker set and sealed inside the report, or a ZIP with the report, the PDF and a manifest. A report without a PDF document has Print / Save as PDF.
 - Rate limits protect top-up, assessment creation, domain verification, report key setup and delivery attempts. The current limiter is in memory and must move to Redis before multi-instance web hosting.
 - The account can download a recovery kit with the encrypted private key and key metadata. It cannot decrypt without the passphrase.
 - The customer can reissue a 48-hour delivery code. Old codes are locked and an audit row is written.

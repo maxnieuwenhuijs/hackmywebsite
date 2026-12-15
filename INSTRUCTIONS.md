@@ -35,7 +35,7 @@ Working locally:
 - encrypted report delivery
 - 48-hour delivery codes and code reissue
 - recovery kit
-- HTML, ZIP and Print / Save PDF report actions
+- HTML, PDF and ZIP report downloads, with a PDF document typeset by the worker
 - budget advice near the top of local scan reports
 - in-run Overseer gate that re-proves high and critical claims before the report
 - mandatory second-opinion verification of report claims before publish
@@ -484,7 +484,7 @@ When the mock worker (or a real worker) completes:
 5. `/delivery/<token>` asks for the delivery code and the report passphrase. A visitor who is not signed in as the owner of the run also loads the recovery kit file, because the locked report key is only given to the owner.
 6. Decryption happens in the browser.
 7. The report preview is sandboxed.
-8. The customer can download HTML, download a ZIP, or print / save as PDF.
+8. The customer can download the HTML, the PDF document of the report, or a ZIP with both. A report without a PDF document inside (the mock worker's test report, a report made before the typesetter existed, or a report in Chinese) offers Print / PDF instead.
 
 The report is only built after the in-run Overseer pass and the second-opinion verification in sections 7.12 and 7.13.
 
@@ -562,7 +562,8 @@ Pipeline:
 6. `advisor.mjs --lang <code>` writes `advice.<code>.json`.
 7. `report_kit_build.mjs --lang <code>` renders the localized page and advice block.
 8. `report-kit/bundle.mjs` writes the self-contained `rapport.<code>.html`.
-9. The PDF route prints that HTML.
+9. `report-kit/pdf.mjs --embed` sets the report as a PDF document and puts it inside `rapport.<code>.html`. A report it cannot set (Chinese: its fonts have no such characters) stays as it is.
+10. The PDF route sets the same document as a file of its own (`report-kit/pdf.mjs <html> <pdf>`). Only for a report the typesetter cannot set does it fall back to a browser print of the HTML.
 
 Manual rebuild:
 
@@ -575,6 +576,7 @@ node verify_claims.mjs $d --copy --lang en
 node advisor.mjs $d --lang en
 node report_kit_build.mjs $d --lang en
 node report-kit/bundle.mjs "$d\rapport.en.src.html" "$d\rapport.en.html"
+node report-kit/pdf.mjs --embed "$d\rapport.en.html"
 ```
 
 Verified:
@@ -602,10 +604,12 @@ Local portal:
 1. Open a completed scan.
 2. Choose the report language.
 3. Click **HTML** to download the complete file.
-4. Click **PDF** to download the printed version.
+4. Click **PDF** to download the PDF document.
 5. Click **RAPPORT** to open the report in the browser.
 
 The HTML download includes the styling, report data and advice in one file. It does not need the scan folder to open. The title font is inside the file. The other webfonts may still load from Google when you are online; the content and layout work without that request.
+
+The PDF is a document of its own, not a print of the web page. The typesetter (`report-kit/pdf.mjs`, with its code under `report-kit/pdf/`) reads the finished report and sets the same words on A4 pages: a cover, a contents page, the overview, the risk map, the plan, every finding with its evidence, the background and the advice. It runs without a browser and without the network, uses only the fonts in `report-kit/fonts/pdf/`, and writes no sentence of its own. Its links lead to pages of the document and nowhere else. The document also sits inside the HTML file, as a data block at the very end, so the "Bewaar als PDF" button of the report hands it out.
 
 ### 7.12 Second-opinion verification
 
@@ -1344,7 +1348,7 @@ docker build -f apps/web/Dockerfile --target runner -t hmw-web:test apps/web
 - [ ] final report decrypts in browser
 - [ ] every published report passes the second-opinion verification (claims and copy phase)
 - [ ] every swarm report shows the Overseer verdict counts and every finding passed the in-run gate
-- [ ] ZIP and Print / Save PDF work
+- [ ] HTML, PDF and ZIP downloads work, and a report without a PDF document prints
 - [ ] reissue code locks the old code
 - [ ] recovery kit downloads
 - [ ] admin cancel releases the hold

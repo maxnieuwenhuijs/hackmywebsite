@@ -78,6 +78,13 @@ runs, in order: `evidence_build`, `verify_claims`, `report_ai`, `verify_claims -
 `advisor`, `report_kit_build`, `report-kit/bundle.mjs`. It **fails closed**: a blocked gate completes
 the run as `INCONCLUSIVE` for staff review and no report leaves the worker; `--force` is never passed.
 
+After those seven the typesetter runs (`report-kit/pdf.mjs --embed`): it sets the report as a PDF
+document on A4 and puts that inside the report file, as a data block at the very end. It is the one
+step that may fail. A report it cannot set (one in Chinese, for which its fonts have no characters), a
+timeout or an error is logged and the report goes out as step seven left it. The pipeline takes the
+result only when the file is the gated report plus that one block, character for character, so the
+typesetter can never change a word of a report. It uses no model and no network.
+
 `probe.mjs` in the repository root appends one request-log row per probe when `HMW_REQUEST_LOG` is set;
 the adapter points it at the run's own log. Commands the agents run that do not go through `probe.mjs`
 (Chrome, nuclei) are not in that log yet.

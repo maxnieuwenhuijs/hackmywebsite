@@ -1268,11 +1268,12 @@
       "decryptedFor": "Report decrypted for {host}",
       "downloadsUsed": "{downloads} of {max} downloads used. Code expires {date}.",
       "print": "Print / PDF",
+      "downloadPdf": "Download PDF",
       "fullscreen": "Full screen",
       "bundleSha": "Sealed bundle SHA-256",
       "reportKey": "Report key",
       "matched": "The sealed bundle matched this hash before it was opened. The preview below runs only the report's own code and loads nothing from outside.",
-      "downloadNote": "A downloaded HTML or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
+      "downloadNote": "A downloaded HTML, PDF or ZIP file is no longer protected once it is on your device: it is not encrypted, and the safeguards of this preview do not apply to it.",
       "frameTitle": "Sealed report for {host}",
       "localCode": "Local delivery code: {code}",
       "codeLabel": "48-hour delivery code",
@@ -2300,7 +2301,7 @@
               },
               "5": {
                 "title": "Open your sealed report",
-                "text": "When the test is done we mail you a link and a code that is valid for {codeHours} hours. Open the link, enter the code and your passphrase, and the report is decrypted in your browser. You can save it as HTML or as a ZIP file, or print it to PDF. [How to open and read your report](/guides/read-penetration-test-report) explains what is in it."
+                "text": "When the test is done we mail you a link and a code that is valid for {codeHours} hours. Open the link, enter the code and your passphrase, and the report is decrypted in your browser. You can save it as HTML, as PDF or as a ZIP file. [How to open and read your report](/guides/read-penetration-test-report) explains what is in it."
               }
             }
           },
@@ -2595,7 +2596,7 @@
               },
               "3": {
                 "title": "Save a copy",
-                "text": "Download the report as HTML or as a ZIP file, or print it to PDF. Keep it somewhere safe: it describes how to get into your site."
+                "text": "Download the report as HTML, as PDF or as a ZIP file. Keep it somewhere safe: it describes how to get into your site."
               }
             },
             "after": {

@@ -4,6 +4,7 @@
 // calls and returns a spawnSync-shaped result ({ status, stdout, stderr }). No network,
 // no DSH, no portal, no real report pipeline. The only files touched are temporary scan
 // directories under the OS temp dir (the fake bundle step writes the HTML there).
+// The typesetter itself (report-kit/pdf.mjs) is tested in worker/report-pdf.test.mjs.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -15,6 +16,11 @@ import { buildReportHtml } from "./report-pipeline.mjs";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const STEP_IDS = ["evidence_build", "verify_claims", "report_ai", "verify_claims_copy", "advisor", "report_kit_build", "bundle"];
 const DEFAULT_TIMEOUTS = [60_000, 120_000, 300_000, 120_000, 120_000, 60_000, 60_000];
+// the typesetter (report-kit/pdf.mjs --embed) runs after the seven gated steps and never blocks
+const PDF_TIMEOUT = 60_000;
+const REPORT = '<!doctype html><html><body><h1>sealed report</h1></body></html>';
+const PDF_BLOCK = '<script type="application/pdf" id="hmw-pdf" data-name="hackmywebsite-example.com.pdf">JVBERi0xLjcK</script>\n';
+const REPORT_WITH_PDF = REPORT.replace("</body>", `${PDF_BLOCK}</body>`);
 const OK = { status: 0, stdout: "", stderr: "" };
 
 /** A throwaway scan directory that is removed when the test ends. */
@@ -63,9 +69,17 @@ function bundleWrites(html) {
   };
 }
 
+/** The seven gated steps pass and write `html`; `typesetter(call)` answers the eighth call. */
+function withTypesetter(html, typesetter) {
+  return (call) => {
+    if (call.index === 6) fs.writeFileSync(call.args[2], html, "utf8");
+    return call.index === 7 ? typesetter(call) : OK;
+  };
+}
+
 const runPipeline = (overrides) => buildReportHtml({ lang: "en", log: () => {}, ...overrides });
 
-test("runs the seven steps in order with the server's args, cwd, env and timeouts", async (t) => {
+test("runs the seven gated steps and the typesetter in order with the server's args, cwd, env and timeouts", async (t) => {
   const scanDir = makeScanDir(t);
   writeVerification(scanDir);
   const controller = new AbortController();
@@ -84,12 +98,16 @@ test("runs the seven steps in order with the server's args, cwd, env and timeout
   assert.equal(result.blocked, false);
   assert.deepEqual(result.reasons, []);
   assert.equal(result.html, '<!doctype html><html><body><h1>sealed report</h1></body></html>');
-  assert.equal(result.steps.length, 7);
-  assert.deepEqual(result.steps.map((step) => step.id), STEP_IDS);
-  assert.ok(result.steps.every((step) => step.ok && step.status === 0 && step.ms >= 0));
-  assert.deepEqual(result.steps.map((step) => step.timeoutMs), DEFAULT_TIMEOUTS);
+  assert.equal(result.steps.length, 8);
+  assert.deepEqual(result.steps.map((step) => step.id), [...STEP_IDS, "pdf"]);
+  assert.ok(result.steps.slice(0, 7).every((step) => step.ok && step.status === 0 && step.ms >= 0 && !step.optional));
+  assert.deepEqual(result.steps.map((step) => step.timeoutMs), [...DEFAULT_TIMEOUTS, PDF_TIMEOUT]);
+  // This fake typesetter exits 0 without touching the file: no document, and the report still goes out.
+  assert.equal(result.steps[7].optional, true);
+  assert.equal(result.steps[7].ok, false);
+  assert.equal(result.steps[7].skipped, "the file is not the report plus one document");
 
-  assert.equal(calls.length, 7);
+  assert.equal(calls.length, 8);
   for (const call of calls) {
     assert.equal(call.command, process.execPath);
     assert.equal(call.options.cwd, REPO_ROOT);
@@ -112,8 +130,99 @@ test("runs the seven steps in order with the server's args, cwd, env and timeout
     path.join(scanDir, "rapport.en.src.html"),
     path.join(scanDir, "rapport.en.html"),
   ]);
-  assert.deepEqual(calls.map((call) => call.options.timeout), DEFAULT_TIMEOUTS);
+  assert.deepEqual(calls[7].args, [path.join(REPO_ROOT, "report-kit", "pdf.mjs"), "--embed", path.join(scanDir, "rapport.en.html")]);
+  assert.deepEqual(calls.map((call) => call.options.timeout), [...DEFAULT_TIMEOUTS, PDF_TIMEOUT]);
   assert.deepEqual(result.steps.map((step) => step.args), calls.map((call) => call.args));
+});
+
+test("the typesetter's document goes out inside the report", async (t) => {
+  const scanDir = makeScanDir(t);
+  writeVerification(scanDir);
+  const messages = [];
+  const { spawnImpl } = fakeSpawn(withTypesetter(REPORT, (call) => {
+    fs.writeFileSync(call.args[2], REPORT_WITH_PDF, "utf8");
+    return OK;
+  }));
+
+  const result = await runPipeline({ scanDir, spawnImpl, log: (message) => messages.push(message) });
+
+  assert.equal(result.published, true);
+  assert.equal(result.blocked, false);
+  assert.equal(result.html, REPORT_WITH_PDF);
+  assert.equal(result.steps[7].ok, true);
+  assert.equal(result.steps[7].optional, true);
+  assert.equal(result.steps[7].skipped, undefined);
+  assert.match(messages.at(-1), /with its PDF document/);
+});
+
+test("a typesetter that fails never blocks: the gated report goes out without a document", async (t) => {
+  const failures = [
+    { name: "cannot set this language", answer: () => ({ status: 3, stdout: "", stderr: 'pdf: a report in "zh" cannot be set' }), skipped: /cannot be set/ },
+    { name: "crashes", answer: () => ({ status: 1, stdout: "", stderr: "pdf: boom" }), skipped: /boom/ },
+    { name: "times out", answer: () => ({ status: null, stdout: "", stderr: "", timedOut: true }), skipped: /^timeout after 60000ms$/ },
+    { name: "cannot start", answer: () => ({ status: null, stdout: "", stderr: "", error: new Error("spawn ENOENT") }), skipped: /ENOENT/ },
+    { name: "throws", answer: () => { throw new Error("runner broke"); }, skipped: /runner broke/ },
+  ];
+  for (const failure of failures) {
+    const scanDir = makeScanDir(t);
+    writeVerification(scanDir);
+    const messages = [];
+    const { spawnImpl, calls } = fakeSpawn(withTypesetter(REPORT, failure.answer));
+
+    const result = await runPipeline({ scanDir, spawnImpl, log: (message) => messages.push(message) });
+
+    assert.equal(result.published, true, failure.name);
+    assert.equal(result.blocked, false, failure.name);
+    assert.deepEqual(result.reasons, [], failure.name);
+    assert.equal(result.html, REPORT, failure.name);
+    assert.equal(calls.length, 8, failure.name);
+    assert.equal(result.steps[7].ok, false, failure.name);
+    assert.match(result.steps[7].skipped, failure.skipped, failure.name);
+    assert.ok(messages.some((message) => /no PDF document/.test(message)), failure.name);
+  }
+});
+
+test("a typesetter that changes the report is ignored: only the gated words go out", async (t) => {
+  const changed = [
+    REPORT_WITH_PDF.replace("sealed report", "another report"),
+    // a second block, or one that holds more than base64, is not the document the kit makes
+    REPORT_WITH_PDF.replace("</body>", `${PDF_BLOCK}</body>`),
+    REPORT.replace("</body>", '<script type="application/pdf" id="hmw-pdf">JVBERi0</script><script>alert(1)</script></body>'),
+    REPORT.replace("</body>", '<script type="application/pdf" id="hmw-pdf">not base64!</script></body>'),
+    "",
+  ];
+  for (const html of changed) {
+    const scanDir = makeScanDir(t);
+    writeVerification(scanDir);
+    const { spawnImpl } = fakeSpawn(withTypesetter(REPORT, (call) => {
+      fs.writeFileSync(call.args[2], html, "utf8");
+      return OK;
+    }));
+
+    const result = await runPipeline({ scanDir, spawnImpl });
+
+    assert.equal(result.published, true);
+    assert.equal(result.html, REPORT);
+    assert.equal(result.steps[7].ok, false);
+    assert.equal(result.steps[7].skipped, "the file is not the report plus one document");
+  }
+});
+
+test("an abort during the typesetter still blocks", async (t) => {
+  const scanDir = makeScanDir(t);
+  writeVerification(scanDir);
+  const controller = new AbortController();
+  const { spawnImpl } = fakeSpawn(withTypesetter(REPORT, () => {
+    controller.abort();
+    return { status: null, stdout: "", stderr: "", aborted: true };
+  }));
+
+  const result = await runPipeline({ scanDir, spawnImpl, signal: controller.signal });
+
+  assert.equal(result.blocked, true);
+  assert.equal(result.published, false);
+  assert.equal(result.html, null);
+  assert.deepEqual(result.reasons, ["aborted"]);
 });
 
 test("a non-zero exit stops the pipeline and propagates the step's stderr tail", async (t) => {
@@ -243,7 +352,17 @@ test("timeoutMs as a number overrides every step", async (t) => {
   const result = await runPipeline({ scanDir, spawnImpl, timeoutMs: 1_000 });
 
   assert.equal(result.published, true);
-  assert.deepEqual(calls.map((call) => call.options.timeout), DEFAULT_TIMEOUTS.map(() => 1_000));
+  assert.deepEqual(calls.map((call) => call.options.timeout), [...DEFAULT_TIMEOUTS, PDF_TIMEOUT].map(() => 1_000));
+});
+
+test("timeoutMs can set the typesetter's own timeout", async (t) => {
+  const scanDir = makeScanDir(t);
+  writeVerification(scanDir);
+  const { spawnImpl, calls } = fakeSpawn(bundleWrites("<html>ok</html>"));
+
+  await runPipeline({ scanDir, spawnImpl, timeoutMs: { pdf: 5_000 } });
+
+  assert.deepEqual(calls.map((call) => call.options.timeout), [...DEFAULT_TIMEOUTS, 5_000]);
 });
 
 test("an aborted run kills the child and returns blocked with reason 'aborted'", async (t) => {

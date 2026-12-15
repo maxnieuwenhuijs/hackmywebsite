@@ -14,11 +14,13 @@ import {
   KDF_ITERATIONS,
   REPORT_CSP,
   REPORT_FRAME_SANDBOX,
+  REPORT_PDF_MESSAGE,
   REPORT_SCRIPT_HASHES,
   RSA_MODULUS_BITS,
   ReportCryptoError,
   buildRecoveryKit,
   createReportKeyMaterial,
+  embeddedReportPdf,
   hardenReportHtml,
   openSealedReport,
   parseRecoveryKit,
@@ -28,6 +30,7 @@ import {
   unlockPrivateKey,
 } from "../../src/app/delivery/_lib/report-crypto.ts";
 import * as mirror from "../support/crypto.mjs";
+import { embedPdf, makePdf } from "../../../../report-kit/pdf.mjs";
 
 const PASSPHRASE = "four unrelated words here 2026";
 const REPORT = "<!doctype html><html><body><h1>Report éñ ✓</h1><p>Evidence for the unit test.</p></body></html>";
@@ -318,13 +321,69 @@ test("the content policy allows the report's own scripts, inline styles and embe
   assert.equal(new Set(REPORT_SCRIPT_HASHES).size, REPORT_SCRIPT_HASHES.length);
 });
 
-test("our own script in front of a report is the one the policy names, and only prints when the page asks", () => {
+test("our own script in front of a report is the one the policy names, only prints when the page asks, and says one word", () => {
   assert.equal(FRAME_HELPER_HASH, `sha256-${createHash("sha256").update(FRAME_HELPER, "utf8").digest("base64")}`);
   assert.ok(FRAME_HELPER.includes("e.source===parent"), "a message from anywhere else is ignored");
   assert.ok(FRAME_HELPER.includes(`"${FRAME_PRINT_MESSAGE}"`));
-  assert.doesNotMatch(FRAME_HELPER, /fetch|XMLHttpRequest|postMessage|location|cookie|storage|open\(/i);
+  // The one thing it ever tells the page: the report's own PDF button was clicked. A fixed word, after a real
+  // click, and before the report's own code gets the click. Nothing of the report goes along.
+  const says = `parent.postMessage("${REPORT_PDF_MESSAGE}","*")`;
+  assert.equal(FRAME_HELPER.split(says).length, 2, "exactly once");
+  assert.ok(FRAME_HELPER.includes(`function(e){if(e.isTrusted&&e.target.closest&&e.target.closest("[data-print]")){e.preventDefault();e.stopImmediatePropagation();${says}}},true)`));
+  assert.doesNotMatch(FRAME_HELPER.replace(says, ""), /fetch|XMLHttpRequest|postMessage|location|cookie|storage|open\(/i);
   const hardened = hardenReportHtml("<!doctype html><html><head><script>x()</script></head><body>x</body></html>");
   assert.ok(hardened.startsWith(`<!doctype html><meta http-equiv="Content-Security-Policy" content="${REPORT_CSP}"><meta name="referrer" content="no-referrer"><script>${FRAME_HELPER}</script><html data-theme="light">`));
+});
+
+test("the PDF document of a report is taken from the very end of the file, and from nowhere else", () => {
+  // A real report with its real document: the example of the report kit, set by the typesetter.
+  const report = fs.readFileSync(new URL("../../../../report-kit/voorbeeld.html", import.meta.url), "utf8");
+  const made = makePdf(report, { date: new Date(Date.UTC(2027, 0, 1)) });
+  const sealed = embedPdf(report, made.bytes, "hackmywebsite-webshop.example.pdf");
+  const found = embeddedReportPdf(sealed);
+  assert.ok(found && Buffer.from(found.bytes).equals(Buffer.from(made.bytes)), "the document comes out byte for byte");
+  assert.equal(found.html, report, "and the preview gets the report without it, word for word");
+  assert.equal(embeddedReportPdf(report), null, "a report without a document: the page prints it, as before");
+  assert.equal(embeddedReportPdf(""), null);
+
+  // A report holds content of the tested website. A block that a site got into the report is never our document.
+  const block = sealed.slice(sealed.lastIndexOf('<script type="application/pdf" id="hmw-pdf"'), sealed.lastIndexOf("</script>") + "</script>".length);
+  assert.ok(block.length > 10_000 && report.includes('<section class="hero"'));
+  const planted = (extra) => report.replace('<section class="hero"', `${extra}<section class="hero"`);
+  assert.equal(embeddedReportPdf(planted(block)), null, "a block in the middle of a report");
+  assert.equal(embeddedReportPdf(planted(`${block}\n</body>\n</html>\n`)), null, "also when it pretends the page ends there");
+  const other = embedPdf(report, Buffer.from("%PDF-1.7\nplanted\n%%EOF\n"), "x.pdf");
+  const cleaned = embeddedReportPdf(embedPdf(planted(other.slice(other.lastIndexOf('<script type="application/pdf"'), other.lastIndexOf("</script>") + 9)), made.bytes, "x.pdf"));
+  assert.ok(cleaned && Buffer.from(cleaned.bytes).equals(Buffer.from(made.bytes)) && cleaned.html === report, "the typesetter takes every such block out before it adds its own");
+
+  // Only a whole PDF, as plain base64 in a block without anything else on it.
+  const end = (inner, attributes = "") => `<!doctype html><html><body><p>report</p><script type="application/pdf" id="hmw-pdf"${attributes}>${inner}</script>\n</body>\n</html>\n`;
+  const b64 = (text) => Buffer.from(text, "latin1").toString("base64");
+  const whole = "%PDF-1.7\n1 0 obj\n<< >>\nendobj\n%%EOF\n";
+  assert.equal(Buffer.from(embeddedReportPdf(end(b64(whole))).bytes).toString("latin1"), whole);
+  assert.equal(embeddedReportPdf(end(b64(whole), ' data-name="hackmywebsite-example.com.pdf"')).html, "<!doctype html><html><body><p>report</p></body>\n</html>\n");
+  for (const [why, html] of [
+    ["not a PDF", end(b64("<html>not a pdf</html>"))],
+    ["a PDF without its end", end(b64("%PDF-1.7\n1 0 obj\n<< >>\nendobj\n"))],
+    ["not base64", end("%PDF-1.7 %%EOF")],
+    ["nothing in it", end("")],
+    ["another attribute", end(b64(whole), ' src="https://example.com/x.pdf"')],
+    ["a name that is no plain file name", end(b64(whole), ' data-name="a b"')],
+    ["a script after it", end(b64(whole)).replace("\n</body>", "<script>alert(1)</script>\n</body>")],
+    ["text after the page", `${end(b64(whole))}<p>more</p>`],
+    ["never closed", end(b64(whole)).replace("</script>", "")],
+    ["larger than a document may be", end("A".repeat(Math.ceil((20 * 1024 * 1024) / 3) * 4 + 4))],
+  ]) {
+    assert.equal(embeddedReportPdf(html), null, why);
+  }
+
+  // a report shaped to make the search slow costs no more time than its length
+  const opening = '<script type="application/pdf" id="hmw-pdf"';
+  for (const slow of [opening.repeat(200_000), `${opening} `.repeat(200_000), `${opening}>${"A".repeat(4_000_000)}`, `${end(b64(whole))}${" ".repeat(4_000_000)}`, `${opening}>${"A".repeat(2_000_000)}</script>${" ".repeat(2_000_000)}x`]) {
+    const started = performance.now();
+    assert.equal(embeddedReportPdf(slow), null);
+    assert.ok(performance.now() - started < 3_000, `searched ${slow.length} characters in ${Math.round(performance.now() - started)} ms`);
+  }
 });
 
 test("the preview frame runs scripts in an origin of its own, and may not open, submit or move anything", () => {

@@ -98,7 +98,7 @@ const server = http.createServer(async (req, res) => {
     const sub = m[2];
 
     // client-facing report in the chosen language: write content, build the kit page, bundle it
-    // PDF printed from the SAME html, so both artefacts share one design
+    // PDF set from the SAME html by the typesetter (report-kit/pdf.mjs), so both artefacts say the same
     if (sub === '/rapport.pdf') {
       const scan = readScan(id);
       if (!scan) return json(res, 404, { error: 'unknown scan' });
@@ -120,10 +120,15 @@ const server = http.createServer(async (req, res) => {
           run([path.join(HERE, 'advisor.mjs'), dir, '--lang', lang], 120000);
           run([path.join(HERE, 'report_kit_build.mjs'), dir, '--lang', lang], 60000);
           run([path.join(HERE, 'report-kit', 'bundle.mjs'), path.join(dir, 'rapport.' + lang + '.src.html'), html], 60000);
+          // the typesetter puts the PDF document inside the report; one it cannot set stays as it is
+          spawnSync(process.execPath, [path.join(HERE, 'report-kit', 'pdf.mjs'), '--embed', html], { encoding: 'utf8', timeout: 60000, cwd: HERE });
         }
         if (!fs.existsSync(pdf) || fs.statSync(pdf).mtimeMs < fs.statSync(html).mtimeMs) {
           if (fs.existsSync(pdf)) fs.rmSync(pdf, { force: true });
-          const r = spawnSync(CHROME_EXE, [
+          // The typesetter sets the report as a document of its own. A report it cannot set (one in a
+          // language its fonts lack) is printed by a browser, as every report was before.
+          const set = spawnSync(process.execPath, [path.join(HERE, 'report-kit', 'pdf.mjs'), html, pdf], { encoding: 'utf8', timeout: 60000, cwd: HERE });
+          const r = set.status === 0 && fs.existsSync(pdf) ? set : spawnSync(CHROME_EXE, [
             '--headless=new', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',
             '--virtual-time-budget=8000',
             '--print-to-pdf=' + pdf,
@@ -173,6 +178,9 @@ const server = http.createServer(async (req, res) => {
           run([path.join(HERE, 'advisor.mjs'), dir, '--lang', lang], 120000);
           run([path.join(HERE, 'report_kit_build.mjs'), dir, '--lang', lang], 60000);
           run([path.join(HERE, 'report-kit', 'bundle.mjs'), src, out], 60000);
+          // the typesetter puts the PDF document inside the report (its own "save as PDF" button hands it
+          // out); a report it cannot set stays as it is, and that button prints
+          spawnSync(process.execPath, [path.join(HERE, 'report-kit', 'pdf.mjs'), '--embed', out], { encoding: 'utf8', timeout: 60000, cwd: HERE });
         }
         const body = fs.readFileSync(out);
         const headers = { 'content-type': 'text/html; charset=utf-8', 'content-length': body.length, 'cache-control': 'no-store' };

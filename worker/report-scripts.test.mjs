@@ -12,6 +12,7 @@ import test from "node:test";
 
 import { LANGS, translateHtml } from "../i18n.mjs";
 import { findOverclaim, withoutOverclaims } from "../no-overclaims.mjs";
+import { embeddedPdf } from "../report-kit/pdf.mjs";
 import { buildReportHtml } from "./report-pipeline.mjs";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
@@ -101,6 +102,11 @@ test("a scan by one agent becomes a report: with its proof, without empty boxes,
   assert.match(html, /<span data-story-count="2">2<\/span>/, "with the number of points of the report under it");
   assert.deepEqual([...html.matchAll(/class="story__scene" data-scene="([a-z]+)"/g)].map((match) => match[1]), ["intro", "count", "verdict", "spotlight", "plan", "outro"], "no scene for repelled attacks: this scan has none");
   assert.ok(html.includes("@keyframes story-progress") && html.includes("function initStory"), "and its styles and script are inside the file");
+
+  // The typesetter ran last (report-kit/pdf.mjs): the report carries its PDF document, named after the site.
+  const pdf = embeddedPdf(html);
+  assert.equal(pdf?.name, "hackmywebsite-example.com.pdf");
+  assert.equal(Buffer.from(pdf.bytes.subarray(0, 5)).toString("latin1"), "%PDF-");
 });
 
 // --------------------------------------------------------------- the languages

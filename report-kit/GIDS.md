@@ -11,7 +11,9 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 | `voorbeeld.html` | Compleet werkend rapport met verzonnen gegevens. **Dit is het sjabloon** |
 | `story.mjs` | De intro waarmee elk rapport opent: leest de feiten uit het rapport en kiest de scènes |
 | `bundle.mjs` | Voegt CSS, JS en het lettertype samen tot één deelbaar HTML-bestand en zet de intro ervoor |
+| `pdf.mjs` en `pdf/` | De zetter: maakt van het rapport een opgemaakt PDF-document op A4 en zet dat in het rapportbestand |
 | `fonts/` | Het lettertype van de titels (Fraunces, dat van de site), met zijn licentie. Gaat mee in elk rapport |
+| `fonts/pdf/` | De lettertypen van het PDF-document (Inter, Fraunces en Geist Mono), met hun licenties |
 | `GIDS.md` | Dit bestand: werkwijze, schrijfregels en de prompt |
 
 ## Werkwijze in vier stappen
@@ -21,14 +23,15 @@ Deze gids zorgt dat elk scanrapport dezelfde vorm krijgt: rustig, kort en in gew
 3. **Bundelen.**
    ```bash
    node report-kit/bundle.mjs scans/<scan-id>/rapport.src.html scans/<scan-id>/rapport.html
+   node report-kit/pdf.mjs --embed scans/<scan-id>/rapport.html
    ```
-   De bundel maakt ook de intro, uit het rapport zoals het er dan staat.
+   De bundel maakt ook de intro, uit het rapport zoals het er dan staat. De tweede regel zet het PDF-document in het rapport, zie "Het PDF-document".
 4. **Controleren** met de lijst onderaan. Pas daarna delen.
 
 ## De opbouw (vast, in deze volgorde)
 
 0. **Intro:** een korte samenvatting in beeld die meebeweegt met het scrollen. Wordt automatisch gemaakt, zie hieronder.
-1. **Bovenbalk:** merk, navigatie en afdrukken.
+1. **Bovenbalk:** merk, navigatie en bewaren als PDF.
 2. **Kop:** het eindoordeel in maximaal acht woorden, drie korte zinnen uitleg en twee knoppen.
 3. **Overzicht:** één rode melding (alleen bij kritiek of hoog), drie cijfers en een ernstbalk.
 4. **Risicokaart:** wordt automatisch gebouwd uit de bevindingen.
@@ -81,6 +84,25 @@ Hoeveel ringen er zijn en hoe snel ze gaan, hangt af van het aantal punten met d
 - In een andere browser stuurt het script van de kit hetzelfde getal aan. Ook in het portaal: daar draait de eigen code van het rapport.
 - Kan geen van beide, of wil de lezer minder beweging, dan staan de scènes stil onder elkaar als samenvatting.
 - Bij afdrukken valt de intro weg.
+
+## Het PDF-document
+
+Bij elk rapport hoort een PDF: een eigen document op A4, geen afdruk van de webpagina. De zetter (`pdf.mjs`) leest het klare rapport en zet dezelfde woorden opnieuw: een omslag, een inhoudsopgave, hoofdstukken die op een nieuwe pagina beginnen, elke bevinding met zijn nummer in de marge, de risicokaart als figuur, kopregels en paginanummers.
+
+- **Geen eigen woorden.** De zetter schrijft geen zin zelf. Alleen de paar woorden die een document nodig heeft en een webpagina niet (Inhoud, Pagina, Vertrouwelijk) staan in `pdf/compose.mjs` onder `COPY`.
+- **Vaste regels.** Wat er bij hoeveel bevindingen gebeurt staat op één plek: `RULES` in `pdf/compose.mjs`. Een kort rapport toont meer bewijs per punt, een lang rapport minder, en zegt er dan bij dat het volledige bewijs in het interactieve rapport staat.
+- **Zonder browser en zonder internet.** Alleen de lettertypen uit `fonts/pdf/` worden gebruikt. Hetzelfde rapport geeft op dezelfde datum hetzelfde bestand.
+- **Links blijven binnen het document.** Een link gaat naar een pagina van het document of nergens heen.
+- **Talen.** Nederlands, Engels, Duits, Frans, Spaans, Portugees en Italiaans. Voor Chinees hebben de lettertypen geen tekens: dat rapport krijgt geen document en wordt afgedrukt door de browser, zoals voorheen.
+- **Controle.** Na het zetten wordt het document nagelopen: elke bevinding staat erin, niets valt buiten de pagina en de lettertypen kunnen de tekst tonen. Een document dat niet klopt wordt niet uitgegeven. Het rapport gaat dan zonder PDF de deur uit, nooit met een kapotte.
+
+Het document reist mee in het rapportbestand zelf, als gegevensblok helemaal aan het eind (`<script type="application/pdf" id="hmw-pdf">`). Een browser voert zo'n blok niet uit. De knop "Bewaar als PDF" in het rapport geeft dat document. Zit er geen in, dan drukt de knop af.
+
+Los een PDF maken kan ook:
+
+```bash
+node report-kit/pdf.mjs scans/<scan-id>/rapport.html rapport.pdf
+```
 
 ## Schrijven in gewone taal
 
@@ -168,7 +190,7 @@ De **titel** is een uitkomst in gewone taal ("De verzendlijst van je nieuwsbrief
 | `[data-count]` | Getal dat optelt |
 | `.meter[data-value]` | Schaal van vijf blokjes |
 | `[data-term]` met `#woord-<id>` | Vakterm met tooltip uit de woordenlijst |
-| `[data-print]` | Afdrukken. Alle inklapblokken gaan eerst open |
+| `[data-print]` | Geeft het PDF-document dat in het rapport zit. Zit er geen in, dan afdrukken: alle inklapblokken gaan eerst open |
 | `.code-wrap > pre.code` | Bewijs met kopieerknop. Kleuren: `c-bad`, `c-ok`, `c-key`, `c-mute` |
 | `section.story[data-story]` | De intro. `data-tone` is de zwaarste ernst, `data-level` de sterkte (1 tot 3). Gemaakt door `story.mjs`, niet met de hand |
 | `.story__scene[data-scene][data-variant]` | Eén scène van de intro en de gekozen variant |
@@ -235,3 +257,4 @@ Geef daarna een lijst van wat je hebt samengevoegd of weggelaten, en waarom.
 - [ ] Elke `.ref` en elke `data-open` wijst naar een bestaand punt.
 - [ ] Geopend op een telefoon: niets schuift horizontaal.
 - [ ] Afdrukvoorbeeld: alles klapt open, de bovenbalk en de intro verdwijnen.
+- [ ] Het PDF-document geopend: omslag, inhoud en elke bevinding staan erin, en niets is afgesneden.
