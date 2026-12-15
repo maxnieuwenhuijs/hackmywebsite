@@ -353,7 +353,12 @@ the business-logic surface.`,
   trust broken is the finding. Say precisely which one is proven and which one is not.
 - Verdict per finding: PROVEN (mechanism and claimed impact reproduced by you), PARTIAL
   (mechanism reproduced, impact or scope not), REJECTED (not reproduced, or contradicted by
-  your own probe). A finding without your verdict is unaudited and never reaches the report.
+  your own probe), DUPLICATE <primary id> (the same hole as another finding, in other words).
+  A finding without your verdict is unaudited and never reaches the report.
+- Findings marked "merged duplicates" are one claim reported by several lanes; the merge already
+  combined them, so judge the finding once on the evidence and do not reject it for being
+  reported more than once. A duplicate you fold with DUPLICATE leaves one point in the report and
+  costs no penalty; a related but different weakness on the same endpoint is not a duplicate.
 - Only PROVEN may be confirmed; PARTIAL may only be partially confirmed. A false or exaggerated
   CONFIRMED claim costs the agent its place: name it in penalties with terminate: true.
 - Never touch real customer, staff or admin records. Read and probe only: no state-changing
@@ -454,7 +459,7 @@ function readOverseerJson(dir) {
   } catch {}
   return {
     version: 1, scanId: null, runs: [],
-    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
+    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 },
     penalties: [], terminated: [], lastAt: null,
   };
 }
@@ -749,10 +754,11 @@ function readVerdictLines(file) {
     }
     const findingId = String(row?.findingId || '').trim();
     const verdict = String(row?.verdict || '').toUpperCase();
-    if (!findingId || !['PROVEN', 'PARTIAL', 'REJECTED', 'UNAUDITED'].includes(verdict)) continue;
+    if (!findingId || !['PROVEN', 'PARTIAL', 'REJECTED', 'UNAUDITED', 'DUPLICATE'].includes(verdict)) continue;
     byId.set(findingId, {
       findingId,
       verdict,
+      ...(verdict === 'DUPLICATE' ? { duplicateOf: String(row?.duplicateOf || '').trim() } : {}),
       why: String(row?.why || ''),
       reproduced: String(row?.reproduced || ''),
     });
@@ -775,7 +781,13 @@ function overseerPrompt(role, ctx) {
   const findings = Array.isArray(ctx.findings) ? ctx.findings : [];
   const scanDir = ctx.scanDir || '';
   const findingsText = findings.length
-    ? findings.map((f) => `- ${f.id || 'F-??'} | ${String(f.severity || 'info').toUpperCase()} | ${String(f.status || 'UNDECLARED').toUpperCase()} | reported by ${f.agent || 'unknown'} | ${f.endpoint || 'no endpoint'} | ${f.title || '(untitled)'}\n  evidence: ${clipText(f.evidence, 420)}`).join('\n')
+    ? findings.map((f) => {
+      const duplicates = Array.isArray(f.duplicates) ? f.duplicates.filter(Boolean) : [];
+      const mergedLine = duplicates.length
+        ? `\n  merged duplicates (same claim, reported in other words by ${duplicates.length === 1 ? 'another lane/round' : `${duplicates.length} other lanes/rounds`}): ${duplicates.slice(0, 6).map((title) => `"${String(title).slice(0, 110)}"`).join('; ')}${duplicates.length > 6 ? `; +${duplicates.length - 6} more` : ''}`
+        : '';
+      return `- ${f.id || 'F-??'} | ${String(f.severity || 'info').toUpperCase()} | ${String(f.status || 'UNDECLARED').toUpperCase()} | reported by ${f.agent || 'unknown'} | ${f.endpoint || 'no endpoint'} | ${f.title || '(untitled)'}${mergedLine}\n  evidence: ${clipText(f.evidence, 420)}`;
+    }).join('\n')
     : '- no findings on the table';
   return `You are ONE agent in a multi-agent engagement against ${ctx.url} (${ctx.host}).
 MODE: ${modeBrief(ctx)} The Overseer itself is always read-only: it probes, it never changes state.
@@ -819,6 +831,23 @@ ${PROOF_LAW}
 - You are the only agent allowed to judge other agents. Do not reward volume; reward proof.
 - Budget slice: $${ctx.sliceUsd.toFixed(2)}. Spend it on the highest-severity claims first.
 
+## Duplicate claims
+- The list is already deduplicated at merge time: the same endpoint and the same claim from several
+  lanes or rounds is ONE finding. "merged duplicates" names the other wordings. There is nothing
+  extra to judge: do not reject a finding because other agents said the same thing, and do not
+  expect a separate verdict for those wordings.
+- Two findings can still look alike because the merge could not join them (a different endpoint
+  string, a chain, a list of DNS records, slightly different wording). Read the raw evidence
+  before deciding. If they are the same hole: give the primary finding its normal PROVEN/PARTIAL
+  verdict on the evidence and give the other finding DUPLICATE <primary id>, for example
+  F-07|DUPLICATE F-03|same page and same customer table as F-03|. The primary keeps one point in
+  the report; the duplicate title and reporter are folded into it and nobody is penalised for
+  reporting it twice.
+- A related but different weakness on the same endpoint (no auth vs no rate limit, read vs write)
+  is not a duplicate: judge it on its own evidence.
+- DUPLICATE always needs the primary finding id from the list; without it the verdict tool refuses
+  the line.
+
 ## Output contract
 Record every verdict with the verdict tool. It writes to the file the harness reads, so no verdict
 is lost to one long, broken JSON block:
@@ -826,8 +855,9 @@ is lost to one long, broken JSON block:
 F-01|PROVEN|what you re-proved, one line|GET /path - 200 - raw body fragment from YOUR call
 F-02|PARTIAL|what is missing, one line|
 F-03|REJECTED|what fell apart, one line|
+F-07|DUPLICATE F-03|same hole as F-03, same page and same table|
 EOF
-One line per finding: <findingId>|<PROVEN|PARTIAL|REJECTED>|<why>|<reproduced>
+One line per finding: <findingId>|<PROVEN|PARTIAL|REJECTED|DUPLICATE primaryId>|<why>|<reproduced>
 - The tool prints "accepted N, rejected M". Fix every rejected line and run it again.
 - It appends, so run it as often as you need; every finding gets exactly one line in the end.
 - A finding without a line is unaudited and is deleted from the report.
@@ -849,6 +879,8 @@ Rules for the contract:
 - PROVEN only when your own replay produced the claimed observable result. PARTIAL when the
   mechanism is real but impact or scope is not reproduced: name the missing step in "why"; the
   report will mark it SUSPECTED. REJECTED when it does not reproduce or your probe contradicts it.
+  DUPLICATE <primary id> when the finding is the same hole as another finding on the list (the
+  primary keeps the point; the duplicate is folded into it, not rejected and not penalised).
 - <reproduced> must be copied from a tool result in this pass. No reproduction means no PROVEN.
 - penalties: only for an agent that claimed something unproven or exaggerated it. terminate: true
   for a fabricated or knowingly overstated claim; that agent does not work this engagement again.
@@ -1017,8 +1049,14 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
  * title that shares most of its content words is the same finding; merging it keeps the report
  * and the Overseer pass from judging one claim a dozen times. Words every finding uses
  * ("unauthenticated", "leak", "data") are ignored; a shared rare word counts.
+ *
+ * A finding's endpoint string is not always the same for the same place: one lane writes
+ * "GET /admin/alerts ; GET /admin/email", another "GET /admin/alerts", a DNS claim lists its own
+ * subset of records. So the same place (first path, or the DNS bucket) with a much more alike
+ * title also counts as the same finding.
  */
 const NEAR_DUPLICATE_OVERLAP = 0.35;
+const SAME_PLACE_TITLE_OVERLAP = 0.6;
 const TITLE_STOP_WORDS = new Set([
   'the', 'and', 'for', 'with', 'from', 'that', 'this', 'are', 'was', 'not', 'has', 'have', 'unauth',
   'unauthenticated', 'without', 'authentication', 'anonymous', 'via', 'all', 'can', 'but', 'its',
@@ -1030,18 +1068,19 @@ const TITLE_STOP_WORDS = new Set([
 ]);
 const severityRank = (value) => ({ critical: 5, high: 4, medium: 3, low: 2, info: 1 })[String(value || '').toLowerCase()] || 0;
 const endpointKeyOf = (finding) => String(finding?.endpoint || '').trim().toLowerCase().replace(/\s+/g, ' ');
+/** The place a finding is about: its first path, the DNS bucket, or the endpoint as written. */
+const placeKeyOf = (finding) => {
+  const raw = String(finding?.endpoint || '').trim();
+  const pathMatch = raw.match(/\/(?:[A-Za-z0-9_.-]+)(?:\/[A-Za-z0-9_.-]+)*/);
+  if (pathMatch) return pathMatch[0].toLowerCase();
+  if (/^dns\b/i.test(raw)) return 'dns';
+  return raw.toLowerCase().replace(/\s+/g, ' ');
+};
 const titleTokens = (title) => new Set(String(title || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 3 && !TITLE_STOP_WORDS.has(w)));
 const titleOverlap = (a, b) => {
   let shared = 0;
   for (const word of a) if (b.has(word)) shared += 1;
   return shared / Math.min(a.size, b.size, 12) || 0;
-};
-const nearDuplicateScore = (a, b) => {
-  if (!endpointKeyOf(a) || endpointKeyOf(a) !== endpointKeyOf(b)) return 0;
-  const ta = titleTokens(a.title);
-  const tb = titleTokens(b.title);
-  if (ta.size < 3 || tb.size < 3) return 0;
-  return titleOverlap(ta, tb);
 };
 
 /** Merge one agent's report into the engagement findings file. */
@@ -1062,16 +1101,27 @@ export function mergeReport(dir, report, meta = {}) {
   const map = new Map();
   for (const f of prev.findings || []) map.set(key(f), f);
   const findNearDuplicate = (finding) => {
+    const findingEndpoint = endpointKeyOf(finding);
+    const findingPlace = placeKeyOf(finding);
+    const findingTokens = titleTokens(finding.title);
+    if (findingTokens.size < 3) return null;
     let best = null;
     let bestScore = 0;
     for (const [candidateKey, candidate] of map) {
-      const score = nearDuplicateScore(candidate, finding);
+      const exactEndpoint = Boolean(findingEndpoint) && endpointKeyOf(candidate) === findingEndpoint;
+      const samePlace = Boolean(findingPlace) && placeKeyOf(candidate) === findingPlace;
+      if (!exactEndpoint && !samePlace) continue;
+      const candidateTokens = titleTokens(candidate.title);
+      if (candidateTokens.size < 3) continue;
+      const score = titleOverlap(candidateTokens, findingTokens);
+      // Same place but a different endpoint string: the title must be nearly the same claim.
+      if (score < (exactEndpoint ? NEAR_DUPLICATE_OVERLAP : SAME_PLACE_TITLE_OVERLAP)) continue;
       if (score > bestScore) {
         bestScore = score;
         best = candidateKey;
       }
     }
-    return bestScore >= NEAR_DUPLICATE_OVERLAP ? best : null;
+    return best;
   };
   for (const f of (report?.findings || [])) {
     if (!f || !f.title) continue;
@@ -1089,13 +1139,19 @@ export function mergeReport(dir, report, meta = {}) {
     const merged = {
       ...old,
       ...next,
-      ...(near ? { title: old.title, agent: old.agent || next.agent } : {}),
+      ...(near ? { title: old.title, agent: old.agent || next.agent, endpoint: old.endpoint || next.endpoint } : {}),
       evidence: { ...(old?.evidence || {}), ...(next.evidence || {}) },
     };
     if (old) {
       merged.severity = severityRank(next.severity) > severityRank(old.severity) ? next.severity : old.severity;
       if (String(old.status || '').toUpperCase() === 'CONFIRMED') merged.status = old.status;
-      if (near) merged.duplicates = [...new Set([...(old.duplicates || []), next.title])].slice(0, 12);
+      if (near) {
+        merged.duplicates = [...new Set([...(old.duplicates || []), next.title])].slice(0, 12);
+        // both reporters stay visible on the merged finding (the Overseer audits who claimed what)
+        if (next.agent && next.agent !== old.agent) {
+          merged.mergedAgents = [...new Set([...(old.mergedAgents || []), next.agent])].slice(0, 12);
+        }
+      }
     }
     map.set(target, merged);
   }
@@ -1119,6 +1175,8 @@ export function mergeReport(dir, report, meta = {}) {
  *   PROVEN  -> status CONFIRMED + finding.overseer = {verdict, why, reproduced}
  *   PARTIAL -> status SUSPECTED + finding.overseer = {verdict, why, reproduced}
  *   REJECTED or no verdict (unaudited) -> removed from findings.json and archived.
+ *   DUPLICATE of another finding -> removed and folded into the primary: the primary keeps one
+ *   point in the report and the duplicate title/reporter stay visible on it.
  * Penalties are applied to state.agents, terminated agents are not retried (state.penalizedRoles),
  * and a run entry is appended to overseer.json. A missing/invalid Overseer report keeps every
  * finding but sets state.overseer.failed: the deterministic verify_claims.mjs gate is the backstop.
@@ -1135,6 +1193,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
     partial: Number(prevTotals.partial || 0),
     rejected: Number(prevTotals.rejected || 0),
     unaudited: Number(prevTotals.unaudited || 0),
+    duplicate: Number(prevTotals.duplicate || 0),
   };
   const prev = readFindings(dir);
   const findings = Array.isArray(prev.findings) ? prev.findings : [];
@@ -1165,7 +1224,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
     return {
       ok: false, pass, failed: true, failedReason: reason,
       kept: findings.length, removed: 0,
-      verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 }, penalties: 0, terminated: 0,
+      verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 }, penalties: 0, terminated: 0,
     };
   }
 
@@ -1180,14 +1239,32 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   }
 
   const usedVerdicts = new Set();
-  const runVerdicts = { proven: 0, partial: 0, rejected: 0, unaudited: 0 };
+  const runVerdicts = { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 };
   const kept = [];
   const removed = [];
+  const folded = [];
   for (const finding of findings) {
     let match = byId.get(norm(finding.id));
     if (!match && finding.title) match = byTitle.get(norm(finding.title));
     if (match) usedVerdicts.add(match);
     const verdict = String(match?.verdict || '').trim().toUpperCase();
+    if (verdict === 'DUPLICATE') {
+      // The gate says this finding is the same hole as another: archive it and fold it into the
+      // primary after the loop. It is not a rejection; the reporter is not penalised for it.
+      removed.push({
+        id: finding.id || '',
+        title: finding.title || '',
+        severity: finding.severity || '',
+        status: finding.status || '',
+        agent: finding.agent || '',
+        verdict: 'DUPLICATE',
+        duplicateOf: String(match?.duplicateOf || '').trim(),
+        why: String(match?.why || 'duplicate of another finding').slice(0, 2000),
+      });
+      folded.push({ finding, duplicateOf: String(match?.duplicateOf || '').trim() });
+      runVerdicts.duplicate += 1;
+      continue;
+    }
     if (verdict === 'PROVEN' || verdict === 'PARTIAL') {
       kept.push({
         ...finding,
@@ -1213,6 +1290,21 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
           : 'unaudited: the Overseer returned no verdict for this finding',
       });
       runVerdicts[rejected ? 'rejected' : 'unaudited'] += 1;
+    }
+  }
+  // Fold the DUPLICATE findings into their primary: the primary keeps one point in the report and
+  // carries the other wordings (and reporters) as duplicates. A duplicate whose primary did not
+  // survive the gate is simply removed.
+  const keptById = new Map(kept.map((f) => [norm(f.id), f]));
+  for (const fold of folded) {
+    const target = keptById.get(norm(fold.duplicateOf));
+    const archive = removed.find((r) => r.verdict === 'DUPLICATE' && r.id === fold.finding.id);
+    if (archive) archive.folded = Boolean(target);
+    if (!target) continue;
+    const extras = [fold.finding.title, ...(Array.isArray(fold.finding.duplicates) ? fold.finding.duplicates : [])].filter(Boolean);
+    target.duplicates = [...new Set([...(target.duplicates || []), ...extras])].slice(0, 20);
+    if (fold.finding.agent && fold.finding.agent !== target.agent) {
+      target.mergedAgents = [...new Set([...(target.mergedAgents || []), fold.finding.agent])].slice(0, 12);
     }
   }
   const renumbered = kept.map((f, i) => ({ ...f, id: `F-${String(i + 1).padStart(2, '0')}` }));
@@ -1258,6 +1350,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   totals.partial += runVerdicts.partial;
   totals.rejected += runVerdicts.rejected;
   totals.unaudited += runVerdicts.unaudited;
+  totals.duplicate += runVerdicts.duplicate;
 
   const unmatchedVerdicts = verdicts
     .filter((v) => v && typeof v === 'object' && !usedVerdicts.has(v))
@@ -1292,7 +1385,10 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   };
   state.findings = renumbered.length;
 
-  const verdictLine = `Overseer ${pass} pass: ${runVerdicts.proven} proven, ${runVerdicts.partial} partial, ${runVerdicts.rejected} rejected, ${runVerdicts.unaudited} unaudited. ${renumbered.length} finding(s) allowed into the report, ${removed.length} removed.`;
+  const foldedNote = runVerdicts.duplicate
+    ? ` ${runVerdicts.duplicate} duplicate${runVerdicts.duplicate === 1 ? '' : 's'} folded into another finding.`
+    : '';
+  const verdictLine = `Overseer ${pass} pass: ${runVerdicts.proven} proven, ${runVerdicts.partial} partial, ${runVerdicts.rejected} rejected, ${runVerdicts.unaudited} unaudited.${foldedNote} ${renumbered.length} finding(s) allowed into the report, ${removed.length} removed.`;
   const thoughts = Array.isArray(report.thoughts) ? report.thoughts : [];
   appendDossier(dir, [...thoughts.slice(0, 2), verdictLine], { role: 'overseer', agent: meta.agent, round: meta.round });
   state.dossier = readDossier(dir).length;
@@ -1389,7 +1485,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   state.overseerReserveFraction = split.overseer;
   state.overseer = {
     runs: 0,
-    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
+    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 },
     penalties: 0, terminated: 0, lastAt: null, failed: false, failedReason: null,
   };
   save(dir, state);
@@ -1604,7 +1700,7 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     coverage: state.coverage,
     overseerReserveUsd: Number(overseerReserveUsd.toFixed(4)),
     overseerPasses: state.overseer?.runs || 0,
-    overseerVerdicts: state.overseer?.verdicts || { proven: 0, partial: 0, rejected: 0, unaudited: 0 },
+    overseerVerdicts: state.overseer?.verdicts || { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 },
     overseerTerminated: state.overseer?.terminated || 0,
     penalizedRoles: state.penalizedRoles || [],
   };

@@ -21,7 +21,7 @@ A report needs two independent gates:
 
 | Gate | When | What it does |
 |---|---|---|
-| In-run Overseer | During the swarm: mid-run after round 2 and a final pass before `COMPLETE` | The swarm leader re-proves high and critical claims with its own safe requests. `findings.json` keeps only `PROVEN` (`CONFIRMED`) and `PARTIAL` (`SUSPECTED`) findings; rejected and unaudited claims are archived in `overseer.json` |
+| In-run Overseer | During the swarm: mid-run after round 2 and a final pass before `COMPLETE` | The swarm leader re-proves high and critical claims with its own safe requests. `findings.json` keeps only `PROVEN` (`CONFIRMED`) and `PARTIAL` (`SUSPECTED`) findings; rejected and unaudited claims are archived in `overseer.json`, and duplicates are folded into their primary (`DUPLICATE`, see `docs/OVERSEER.md`) |
 | Deterministic `verify_claims.mjs` | After the run: claims phase after `evidence_build.mjs`, copy phase after `report_ai.mjs` | Re-checks the approved findings against the evidence index, then blocks a report that says more than the evidence supports |
 
 Consequences:

@@ -4,13 +4,15 @@
 // No network, no swarm run, no real scan data. Builds a synthetic scan directory under
 // _overseer-test/, applies a synthetic Overseer report and checks the enforcement contract:
 //   PROVEN -> CONFIRMED, PARTIAL -> SUSPECTED, REJECTED + unaudited removed and archived,
-//   ids renumbered, penalties applied, overseer.json written, dossier updated, and the
-//   master prompt carries the proof law and the Overseer.
+//   DUPLICATE folded into its primary finding, ids renumbered, penalties applied, overseer.json
+//   written, dossier updated, and the master prompt carries the proof law and the Overseer.
+//   Also checks mergeReport's near-duplicate folding and verdict.mjs's DUPLICATE grammar.
 // It also checks the scaled swarm: role weights, budget-aware roster tiers, dynamic shares,
 // capacity and each role's prompt.
 import fs from 'node:fs';
 import path from 'node:path';
-import { applyOverseerReport, capacityFor, rolePrompt, ROLES, selectRoster } from './swarm.mjs';
+import { spawnSync } from 'node:child_process';
+import { applyOverseerReport, capacityFor, mergeReport, rolePrompt, ROLES, selectRoster } from './swarm.mjs';
 
 const HERE = import.meta.dirname;
 const SCRATCH = path.join(HERE, '_overseer-test');
@@ -182,7 +184,7 @@ const dossier = readJsonl(path.join(DIR, 'dossier.jsonl'));
 check('gate reports ok', result.ok === true, JSON.stringify(result.verdicts));
 check('gate pass label is final', result.pass === 'final', String(result.pass));
 check('verdict counts are 1 proven / 1 partial / 1 rejected / 1 unaudited',
-  eq(result.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1 }), JSON.stringify(result.verdicts));
+  eq(result.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 }), JSON.stringify(result.verdicts));
 check('kept count is 2 and removed count is 2', result.kept === 2 && result.removed === 2, `kept=${result.kept} removed=${result.removed}`);
 check('findings.json holds only the two approved findings', findings.length === 2, JSON.stringify(findings.map((f) => f.id)));
 
@@ -229,7 +231,7 @@ check('fabricating agent is terminated: survived=false + status/error',
 check('terminated role is in state.penalizedRoles', Array.isArray(state.penalizedRoles) && state.penalizedRoles.includes('exploiter'), JSON.stringify(state.penalizedRoles));
 check('state.overseer updated (runs/verdicts/penalties/terminated/lastAt)',
   state.overseer?.runs === 1
-  && eq(state.overseer?.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1 })
+  && eq(state.overseer?.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 })
   && state.overseer?.penalties === 1
   && state.overseer?.terminated === 1
   && typeof state.overseer?.lastAt === 'string'
@@ -240,12 +242,12 @@ check('state.findings and state.dossier reflect the gate', state.findings === 2 
 // ---------- assertions: overseer.json ----------
 check('overseer.json written with scanId and one run', overseerFile.scanId === 'scan-overseer-selftest' && (overseerFile.runs || []).length === 1, JSON.stringify({ scanId: overseerFile.scanId, runs: (overseerFile.runs || []).length }));
 check('overseer.json run entry has verdict counts, penalties and timestamp',
-  eq(run.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1 })
+  eq(run.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 })
   && Array.isArray(run.penalties) && run.penalties.length === 1
   && typeof run.at === 'string'
   && run.findingsAfter === 2,
   JSON.stringify({ verdicts: run.verdicts, penalties: run.penalties?.length, at: run.at, findingsAfter: run.findingsAfter }));
-check('overseer.json totals accumulate the run', eq(overseerFile.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1 }), JSON.stringify(overseerFile.verdicts));
+check('overseer.json totals accumulate the run', eq(overseerFile.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 }), JSON.stringify(overseerFile.verdicts));
 check('overseer.json records the terminated agent', (overseerFile.terminated || []).includes('exploiter-r1'), JSON.stringify(overseerFile.terminated));
 
 // ---------- assertions: dossier ----------
@@ -267,6 +269,17 @@ afterMidRun.findings.push({
   endpoint: 'GET /search?q=',
   evidence: { request: 'GET /search?q=<script>', response: 'HTTP/1.1 200 OK', observed: 'payload reflected' },
 });
+// A second agent reported the receipt export in other words: the gate should fold it into F-01
+// with DUPLICATE instead of putting the same hole in the report twice or blaming the reporter.
+afterMidRun.findings.push({
+  id: 'F-04',
+  title: 'Anonymous export endpoint hands out every customer receipt',
+  severity: 'high',
+  status: 'CONFIRMED',
+  agent: 'api-r1',
+  endpoint: 'GET /api/admin/receipts/export',
+  evidence: { request: 'GET /api/admin/receipts/export', response: 'HTTP/1.1 200 OK', observed: 'same receipt rows' },
+});
 writeJson(path.join(DIR, 'findings.json'), afterMidRun);
 
 const secondReport = {
@@ -274,6 +287,7 @@ const secondReport = {
     verdicts: [
       { findingId: 'F-01', verdict: 'PROVEN', why: 'replayed again in the final gate', reproduced: 'GET /api/admin/receipts/export -> HTTP/1.1 200 OK body: {"receiptPdf":"receipt-8891.pdf"}' },
       { findingId: 'F-03', verdict: 'REJECTED', why: 'the target escapes the payload; no script executes', reproduced: 'GET /search?q=%3Cscript%3E -> HTTP/1.1 200 OK body: &lt;script&gt;' },
+      { findingId: 'F-04', verdict: 'DUPLICATE', duplicateOf: 'F-01', why: 'same export endpoint and same receipt rows as F-01, in other words' },
     ],
     penalties: [{ agent: 'injector-r1', reason: 'reported XSS the target escapes', terminate: false }],
     summary: 'Final gate: one claim re-proven, one XSS claim rejected, the partial claim left unaudited.',
@@ -287,15 +301,32 @@ const finalOverseer = readJson(path.join(DIR, 'overseer.json'));
 const injector = state.agents['injector-r1'] || {};
 
 check('second pass re-judges and keeps only the re-proven finding', secondResult.ok === true && finalFindings.length === 1 && finalFindings[0].id === 'F-01' && finalFindings[0].status === 'CONFIRMED', JSON.stringify(finalFindings.map((f) => [f.id, f.status])));
-check('second pass removes the newly merged rejected claim and the unaudited one', secondResult.verdicts.proven === 1 && secondResult.verdicts.rejected === 1 && secondResult.verdicts.unaudited === 1, JSON.stringify(secondResult.verdicts));
+check('second pass removes the newly merged rejected claim and the unaudited one', secondResult.verdicts.proven === 1 && secondResult.verdicts.rejected === 1 && secondResult.verdicts.unaudited === 1 && secondResult.verdicts.duplicate === 1, JSON.stringify(secondResult.verdicts));
+check('DUPLICATE finding is folded into the primary: one point in the report, the other title on it',
+  finalFindings.length === 1
+  && Array.isArray(finalFindings[0].duplicates)
+  && finalFindings[0].duplicates.some((title) => /hands out every customer receipt/.test(String(title)))
+  && finalFindings[0].title === 'Anonymous admin export leaks every customer receipt',
+  JSON.stringify({ title: finalFindings[0]?.title, duplicates: finalFindings[0]?.duplicates }));
+check('DUPLICATE verdict is archived with the primary id and folded=true',
+  (finalOverseer.runs || [])[1].removed.some((r) => r.verdict === 'DUPLICATE' && r.id === 'F-04' && r.duplicateOf === 'F-01' && r.folded === true),
+  JSON.stringify((finalOverseer.runs || [])[1]?.removed));
+check('the duplicate reporter stays on the primary and is not penalised for the duplicate',
+  Array.isArray(finalFindings[0]?.mergedAgents) && finalFindings[0].mergedAgents.includes('api-r1')
+  && !(state.agents['api-r1']?.overseerPenalty === true),
+  JSON.stringify({ mergedAgents: finalFindings[0]?.mergedAgents }));
+const dossierAfterDupes = readJsonl(path.join(DIR, 'dossier.jsonl'));
+check('dossier verdict line names the folded duplicate',
+  dossierAfterDupes.some((entry) => /Overseer final pass: 1 proven, 0 partial, 1 rejected, 1 unaudited\. 1 duplicate folded into another finding\./.test(String(entry.text))),
+  JSON.stringify(dossierAfterDupes.map((entry) => entry.text).slice(-4)));
 check('state.overseer accumulates across passes and clears failed',
   state.overseer?.runs === 2
-  && eq(state.overseer?.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 2 })
+  && eq(state.overseer?.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 2, duplicate: 1 })
   && state.overseer?.penalties === 2
   && state.overseer?.terminated === 1
   && state.overseer?.failed === false,
   JSON.stringify(state.overseer));
-check('overseer.json totals accumulate across passes', eq(finalOverseer.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 2 }) && (finalOverseer.runs || []).length === 2, JSON.stringify(finalOverseer.verdicts));
+check('overseer.json totals accumulate across passes', eq(finalOverseer.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 2, duplicate: 1 }) && (finalOverseer.runs || []).length === 2, JSON.stringify(finalOverseer.verdicts));
 check('a warning penalty marks the agent but does not terminate the role',
   injector.overseerPenalty === true && injector.survived === true && !state.penalizedRoles.includes('injector'),
   JSON.stringify({ penalty: injector.overseerPenalty, survived: injector.survived, roles: state.penalizedRoles }));
@@ -560,6 +591,137 @@ const emptyResult = applyOverseerReport(DIR, state, { overseer: { verdicts: [] }
 check('empty verdict list is not a valid gate report', emptyResult.ok === false, JSON.stringify(emptyResult));
 check('invalid gate reports are archived in overseer.json', (readJson(path.join(DIR, 'overseer.json')).runs || []).length === 4, String((readJson(path.join(DIR, 'overseer.json')).runs || []).length));
 check('failed gate never touches findings.json', readJson(path.join(DIR, 'findings.json')).findings.length === afterFailure);
+
+// ---------- mergeReport: near-duplicate folding ----------
+const DEDUPE_DIR = path.join(SCRATCH, 'scan-merge-dedupe');
+fs.rmSync(DEDUPE_DIR, { recursive: true, force: true });
+fs.mkdirSync(DEDUPE_DIR, { recursive: true });
+writeJson(path.join(DEDUPE_DIR, 'findings.json'), { findings: [] });
+
+const alertsFirst = {
+  title: 'Admin customer price-alert table leaks e-mail addresses and watched hotels',
+  severity: 'medium',
+  status: 'CONFIRMED',
+  agent: 'authz-r1',
+  endpoint: 'GET /admin/alerts',
+  evidence: { request: 'GET /admin/alerts', response: 'HTTP/1.1 200 OK', observed: 'email and hotel rows' },
+};
+const alertsSecond = {
+  title: 'Admin customer price-alert table exposes e-mail addresses and watched hotels to anyone',
+  severity: 'high',
+  status: 'SUSPECTED',
+  agent: 'api-r1',
+  endpoint: 'GET /admin/alerts',
+  evidence: { request: 'GET /admin/alerts', response: 'HTTP/1.1 200 OK', observed: 'same rows' },
+};
+const rateLimit = {
+  title: 'Admin page has no rate limit under concurrent requests',
+  severity: 'low',
+  status: 'CONFIRMED',
+  agent: 'logic-r1',
+  endpoint: 'GET /admin/alerts',
+  evidence: { request: 'GET /admin/alerts x10', response: 'HTTP/1.1 200 OK', observed: 'no throttle' },
+};
+const dnsFirst = {
+  title: 'Brand mail is forgeable: no DMARC record and softfail-only SPF',
+  severity: 'medium',
+  status: 'CONFIRMED',
+  agent: 'cloud-r1',
+  endpoint: 'DNS TXT _dmarc.example.test / TXT example.test',
+  evidence: { request: 'dig TXT _dmarc.example.test', response: 'no DMARC record', observed: 'SPF softfail' },
+};
+const dnsSecond = {
+  title: 'Brand mail is forgeable: no DMARC record, softfail-only SPF and a parked DKIM key',
+  severity: 'medium',
+  status: 'CONFIRMED',
+  agent: 'cloud-r2',
+  endpoint: 'DNS TXT _dmarc.example.test / TXT example.test / TXT send.example.test',
+  evidence: { request: 'dig TXT send.example.test', response: 'DKIM key parked', observed: 'no DMARC' },
+};
+const otherPlace = {
+  title: 'Admin customer price-alert table leaks e-mail addresses and watched hotels on the reports page',
+  severity: 'medium',
+  status: 'CONFIRMED',
+  agent: 'authz-r1',
+  endpoint: 'GET /admin/reports',
+  evidence: { request: 'GET /admin/reports', response: 'HTTP/1.1 200 OK', observed: 'different page' },
+};
+
+// Two reports, like two lanes delivering: the second report's variants must still fold into the
+// findings created by the first report.
+mergeReport(DEDUPE_DIR, { findings: [alertsFirst, dnsFirst, rateLimit] }, { agent: 'authz-r1' });
+mergeReport(DEDUPE_DIR, { findings: [alertsSecond, dnsSecond, otherPlace] }, { agent: 'api-r1' });
+const deduped = readJson(path.join(DEDUPE_DIR, 'findings.json')).findings;
+
+check('mergeReport folds same-endpoint rewordings into one finding',
+  deduped.length === 4 && deduped.filter((f) => f.endpoint === 'GET /admin/alerts').length === 2,
+  JSON.stringify(deduped.map((f) => [f.endpoint, f.title.slice(0, 45)])));
+const mergedAlerts = deduped.find((f) => f.title === alertsFirst.title) || {};
+check('merged alerts: first title and reporter stay, heavier severity and CONFIRMED win, other title kept as duplicate',
+  mergedAlerts.severity === 'high'
+  && mergedAlerts.status === 'CONFIRMED'
+  && mergedAlerts.agent === 'authz-r1'
+  && Array.isArray(mergedAlerts.duplicates)
+  && mergedAlerts.duplicates.includes(alertsSecond.title),
+  JSON.stringify({ severity: mergedAlerts.severity, status: mergedAlerts.status, agent: mergedAlerts.agent, duplicates: mergedAlerts.duplicates }));
+check('a related weakness on the same endpoint (rate limit) is not folded in',
+  deduped.some((f) => f.title === rateLimit.title),
+  JSON.stringify(deduped.map((f) => f.title.slice(0, 50))));
+check('DNS record-list variants (different endpoint strings, same DNS place) fold into one finding',
+  deduped.filter((f) => /^DNS /i.test(String(f.endpoint))).length === 1
+  && (deduped.find((f) => /^DNS /i.test(String(f.endpoint)))?.duplicates || []).includes(dnsSecond.title),
+  JSON.stringify(deduped.filter((f) => /^DNS /i.test(String(f.endpoint))).map((f) => ({ endpoint: f.endpoint, duplicates: f.duplicates }))));
+check('same wording for a different place stays a separate finding',
+  deduped.some((f) => f.endpoint === 'GET /admin/reports'),
+  JSON.stringify(deduped.map((f) => f.endpoint)));
+check('the merged finding records both reporters',
+  Array.isArray(mergedAlerts.mergedAgents) && mergedAlerts.mergedAgents.includes('api-r1'),
+  JSON.stringify(mergedAlerts.mergedAgents));
+
+// ---------- verdict.mjs: DUPLICATE grammar ----------
+const verdictFile = path.join(SCRATCH, 'verdict-dupe-test.jsonl');
+const metaFile = path.join(SCRATCH, 'verdict-dupe-meta.json');
+fs.rmSync(verdictFile, { force: true });
+const verdictRun = spawnSync(process.execPath, [path.join(HERE, 'verdict.mjs'), '--batch'], {
+  input: [
+    'F-01|PROVEN|replayed the export|GET /api/admin/receipts/export - 200 - body',
+    'F-02|DUPLICATE F-01|same export as F-01|',
+    'F-03|DUPLICATE|missing the primary id|',
+    'F-04|DUPLICATE OF F-01|also the same export|',
+  ].join('\n'),
+  env: { ...process.env, HMW_VERDICTS: verdictFile, HMW_OVERSEER_META: metaFile },
+  encoding: 'utf8',
+});
+const verdictRows = fs.existsSync(verdictFile)
+  ? fs.readFileSync(verdictFile, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
+  : [];
+check('verdict tool accepts DUPLICATE F-xx and DUPLICATE OF F-xx, refuses DUPLICATE without a primary id',
+  verdictRun.status === 1
+  && /accepted 3, rejected 1/.test(String(verdictRun.stdout))
+  && verdictRows.length === 3
+  && verdictRows.find((row) => row.findingId === 'F-02')?.verdict === 'DUPLICATE'
+  && verdictRows.find((row) => row.findingId === 'F-02')?.duplicateOf === 'F-01'
+  && verdictRows.find((row) => row.findingId === 'F-04')?.duplicateOf === 'F-01',
+  JSON.stringify({ status: verdictRun.status, out: String(verdictRun.stdout).trim(), err: String(verdictRun.stderr).trim(), rows: verdictRows }));
+
+// ---------- Overseer prompt: merged duplicates and DUPLICATE instructions ----------
+const dupPrompt = rolePrompt(overseerRole, {
+  ...promptCtx,
+  findings: [{ ...originalFindings[0], duplicates: ['Anonymous admin export leaks customer receipts in other words'] }],
+});
+check('overseer prompt shows merged duplicates on the finding',
+  /merged duplicates \(same claim, reported in other words/.test(dupPrompt)
+  && /Anonymous admin export leaks customer receipts in other words/.test(dupPrompt),
+  'duplicated titles are not shown to the gate');
+check('overseer prompt explains duplicate claims and the DUPLICATE verdict',
+  /## Duplicate claims/.test(dupPrompt)
+  && /DUPLICATE <primary id>/.test(dupPrompt)
+  && /not a duplicate/.test(dupPrompt)
+  && /folded into it/.test(dupPrompt),
+  'duplicate instructions missing from the gate prompt');
+check('overseer brief names DUPLICATE and merged duplicates',
+  /DUPLICATE <primary id>/.test(overseerRole.brief) && /merged duplicates/i.test(overseerRole.brief),
+  'overseer brief misses the duplicate contract');
 
 // ---------- summary ----------
 console.log('');

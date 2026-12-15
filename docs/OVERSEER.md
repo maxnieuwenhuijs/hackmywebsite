@@ -42,6 +42,7 @@ The Overseer is strictly read-only: it only sends safe probe requests, never sen
 | `PROVEN` | The Overseer reproduced both the mechanism and the claimed impact in its own pass. | Kept, `status` set to `CONFIRMED`, `finding.overseer = {verdict, why, reproduced}` |
 | `PARTIAL` | The mechanism is reproduced but the impact or scope is not. The missing step is named in `why`. | Kept, `status` set to `SUSPECTED`, `finding.overseer` added |
 | `REJECTED` | The claim did not reproduce, or the Overseer's probe contradicts it. | Removed from `findings.json`, archived in `overseer.json` |
+| `DUPLICATE` of another finding | The same hole as another finding on the table, in other words or under another endpoint string. The verdict names the primary: `DUPLICATE F-03`. | Removed and folded into the primary: the primary keeps one point in the report, carries the other title in `duplicates` and the other reporter in `mergedAgents`. Archived as `DUPLICATE` with `duplicateOf` and `folded`; no penalty. |
 | no verdict | The Overseer left the finding out of its report. | Unaudited: removed from `findings.json`, archived as `UNAUDITED` |
 
 Rules that follow from this:
@@ -51,6 +52,14 @@ Rules that follow from this:
 - Kept findings are renumbered `F-01` to `F-nn` after a pass.
 - A run where every finding is rejected leaves `findings.json` with an empty `findings` array. `report_ai.mjs` accepts a verified scan with zero findings, so the owner can still get a clean report. The deterministic verifier is the backstop in that case.
 - Rejected and unaudited findings never reach `report_ai.mjs` or `verify_claims.mjs`; they exist only in the archive.
+- A `DUPLICATE` is not a rejection: the reporter did nothing wrong. A duplicate whose primary did not survive the gate is simply removed. A related but different weakness on the same endpoint (no auth vs no rate limit, read vs write) is not a duplicate and keeps its own verdict.
+
+## Duplicates: the merge and the gate
+
+Two layers keep one hole from becoming ten report points:
+
+1. **`mergeReport` folds same-claim reports as they arrive.** A finding with the same endpoint string and a title that shares most of its content words (overlap >= 0.35) folds into the existing finding. The same place (first URL path, or the DNS bucket) counts too when the title is nearly identical (overlap >= 0.6) — lane writers give the same place different endpoint strings (`GET /admin/alerts ; GET /admin/email`, a DNS record list, a chain). The first title and first reporter stay, the heavier severity wins, `CONFIRMED` stays, the evidence is combined, and the other titles are recorded in `duplicates` (and other reporters in `mergedAgents`). Evidence is never dropped: the other report's evidence is merged into the finding.
+2. **The Overseer sees what was merged and can fold what is left.** The gate prompt lists `merged duplicates (same claim, reported in other words by ...)` under the finding and explains that such a finding is one claim to judge once on its evidence — not a reason to reject it, and no separate verdict is expected for the folded wordings. Two findings that still look alike (different endpoint string, chain, DNS list, slightly different wording) are compared on their raw evidence; when they are the same hole the gate gives the primary its normal verdict and gives the other `DUPLICATE <primary id>`. The verdict tool refuses `DUPLICATE` without a primary id.
 
 ## Penalties and termination
 
@@ -131,6 +140,13 @@ The Overseer ends with one fenced JSON block:
         "verdict": "REJECTED",
         "why": "The flag exists only in the agent report; no target response ever contained it.",
         "reproduced": ""
+      },
+      {
+        "findingId": "F-04",
+        "title": "Anonymous export hands out every receipt",
+        "verdict": "DUPLICATE",
+        "duplicateOf": "F-01",
+        "why": "Same export endpoint and same receipt rows as F-01, in other words."
       }
     ],
     "penalties": [
@@ -148,13 +164,14 @@ Contract rules:
 - One verdict for every finding listed to the Overseer.
 - `reproduced` must be copied from a tool result in this pass; a paraphrase is not a reproduction.
 - `PROVEN` requires the claimed observable result, not just a reachable endpoint.
+- `DUPLICATE` names the primary finding (`duplicateOf`): the verdict file takes `F-07|DUPLICATE F-03|why|` (or `DUPLICATE OF F-03`). Without a primary id the verdict tool refuses the line.
 - A report without usable verdicts is not a valid gate report.
 
 ## findings.json vs overseer.json
 
 | File | Contains |
 |---|---|
-| `findings.json` | Only Overseer-approved findings (`PROVEN` or `PARTIAL`), renumbered `F-01..`, with `finding.overseer = {verdict, why, reproduced}` |
+| `findings.json` | Only Overseer-approved findings (`PROVEN` or `PARTIAL`), renumbered `F-01..`, with `finding.overseer = {verdict, why, reproduced}`; merged or folded duplicates carry `duplicates` (other titles) and `mergedAgents` (other reporters) |
 | `overseer.json` | `version`, `scanId`, `runs[]`, cumulative `verdicts`, cumulative `penalties`, cumulative `terminated`, `lastAt` |
 
 `overseer.json` run entry:
@@ -165,7 +182,7 @@ Contract rules:
   "at": "2026-11-13T09:44:13.662Z",
   "agent": "overseer-final",
   "round": 2,
-  "verdicts": {"proven": 1, "partial": 1, "rejected": 1, "unaudited": 1},
+  "verdicts": {"proven": 1, "partial": 1, "rejected": 1, "unaudited": 1, "duplicate": 0},
   "removed": [
     {
       "id": "F-02",
@@ -175,6 +192,14 @@ Contract rules:
       "agent": "exploiter-r1",
       "verdict": "REJECTED",
       "why": "the HMW{receipt-cross-tenant} flag exists only in the agent report; no target response ever contained it"
+    },
+    {
+      "id": "F-04",
+      "title": "Anonymous export hands out every receipt",
+      "verdict": "DUPLICATE",
+      "duplicateOf": "F-01",
+      "folded": true,
+      "why": "same export endpoint and same receipt rows as F-01, in other words"
     }
   ],
   "penalties": [
@@ -211,7 +236,7 @@ The gates cover different failure modes. The Overseer is an agent inside the run
 | Field | Meaning |
 |---|---|
 | `runs` | Gate passes that produced verdicts; a failed pass does not increase it |
-| `verdicts` | Cumulative `{proven, partial, rejected, unaudited}` |
+| `verdicts` | Cumulative `{proven, partial, rejected, unaudited, duplicate}`; `duplicate` counts findings folded into a primary |
 | `penalties` | Cumulative applied penalties |
 | `terminated` | Cumulative terminated agents |
 | `lastAt` | Timestamp of the last pass |
@@ -272,7 +297,7 @@ node --check swarm.mjs
 node overseer-selftest.mjs
 ```
 
-`overseer-selftest.mjs` builds a synthetic scan under `_overseer-test/`, applies a synthetic Overseer report and checks the enforcement contract: `PROVEN` to `CONFIRMED`, `PARTIAL` to `SUSPECTED`, `REJECTED` and unaudited removal, renumbering, penalties and termination, `overseer.json` contents, dossier updates, the proof-law prompt text, the roster tiers and dynamic budget shares, `capacityFor()` and the failed-report backstop. Current result: `overseer-selftest: 87 passed, 0 failed`.
+`overseer-selftest.mjs` builds a synthetic scan under `_overseer-test/`, applies a synthetic Overseer report and checks the enforcement contract: `PROVEN` to `CONFIRMED`, `PARTIAL` to `SUSPECTED`, `REJECTED` and unaudited removal, `DUPLICATE` folding into the primary (one report point, archived `duplicateOf`/`folded`, reporter kept and not penalised), renumbering, penalties and termination, `overseer.json` contents, dossier updates, the proof-law prompt text, the roster tiers and dynamic budget shares, `capacityFor()`, the failed-report backstop, `mergeReport` near-duplicate folding (same endpoint, same place/DNS, related weakness not folded, different place not folded) and the `verdict.mjs` `DUPLICATE` grammar. Current result: `overseer-selftest: 101 passed, 0 failed`.
 
 ## Related docs
 

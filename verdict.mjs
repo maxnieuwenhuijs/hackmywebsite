@@ -3,7 +3,7 @@ import path from 'node:path';
 
 // The gate's structured output, validated here and nowhere else: a broken block is refused at
 // write time and retried by the agent, so the harness only ever reads valid JSON.
-const VALID = new Set(['PROVEN', 'PARTIAL', 'REJECTED', 'UNAUDITED']);
+const VALID = new Set(['PROVEN', 'PARTIAL', 'REJECTED', 'UNAUDITED', 'DUPLICATE']);
 const verdictFile = process.env.HMW_VERDICTS || path.join(process.cwd(), 'overseer-verdicts.jsonl');
 const metaFile = process.env.HMW_OVERSEER_META || path.join(process.cwd(), 'overseer-meta.json');
 
@@ -11,10 +11,18 @@ function parseLine(line) {
   const parts = String(line).split('|').map((part) => part.trim());
   if (parts.length < 3) return { error: 'expected <findingId>|<verdict>|<why>' };
   const [findingId, verdictRaw, why, ...reproduced] = parts;
-  const verdict = String(verdictRaw || '').toUpperCase();
   if (!findingId) return { error: 'missing finding id' };
-  if (!VALID.has(verdict)) return { error: `unknown verdict ${verdictRaw}` };
-  return { findingId, verdict, why: why || '', reproduced: reproduced.join(' | ') };
+  const raw = String(verdictRaw || '').trim().toUpperCase();
+  // DUPLICATE names the primary finding it is folded into: "DUPLICATE F-03", "DUPLICATE OF F-03"
+  // or "DUPLICATE:F-03". Without a primary id the line is refused; a duplicate always has one.
+  const duplicate = raw.match(/^DUPLICATE(?:\s*(?:OF\s+|:\s*)?(F-\d+))?$/);
+  if (duplicate) {
+    const duplicateOf = duplicate[1] || '';
+    if (!duplicateOf) return { error: 'DUPLICATE needs the primary finding id, e.g. DUPLICATE F-03' };
+    return { findingId, verdict: 'DUPLICATE', duplicateOf, why: why || '', reproduced: reproduced.join(' | ') };
+  }
+  if (!VALID.has(raw)) return { error: `unknown verdict ${verdictRaw}` };
+  return { findingId, verdict: raw, why: why || '', reproduced: reproduced.join(' | ') };
 }
 
 function append(rows) {
@@ -96,7 +104,7 @@ if (argv.includes('--batch')) {
   if (parsed.error) errors.push(`${argv.join(' ').slice(0, 80)} -> ${parsed.error}`);
   else rows.push(parsed);
 } else {
-  console.error('usage: node verdict.mjs --batch   (id|verdict|why|reproduced, one per line)');
+  console.error('usage: node verdict.mjs --batch   (id|verdict|why|reproduced, one per line; verdict: PROVEN|PARTIAL|REJECTED|DUPLICATE F-xx)');
   console.error('       node verdict.mjs --meta    (the JSON summary block on stdin)');
   console.error('       node verdict.mjs F-01 PROVEN "why"');
   process.exit(2);
