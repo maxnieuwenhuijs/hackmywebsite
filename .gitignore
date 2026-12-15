@@ -49,3 +49,4 @@ apps/web/public/agent101-report.*
 
 # Python bytecode the mitmproxy addon writes on first import
 __pycache__/
+_overseer-test/
