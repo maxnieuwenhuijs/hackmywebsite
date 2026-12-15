@@ -76,7 +76,8 @@ const script = (file) => path.join(REPO_ROOT, file);
 const STEPS = [
   { id: "evidence_build", label: "evidence_build", file: "evidence_build.mjs", timeoutMs: 60_000, args: ({ scanDir }) => [script("evidence_build.mjs"), scanDir] },
   { id: "verify_claims", label: "verify_claims", file: "verify_claims.mjs", timeoutMs: 120_000, args: ({ scanDir }) => [script("verify_claims.mjs"), scanDir] },
-  { id: "report_ai", label: "report_ai", file: "report_ai.mjs", timeoutMs: 300_000, args: ({ scanDir, lang }) => [script("report_ai.mjs"), scanDir, "--lang", lang] },
+  // One model call per batch of findings plus the summary: a 200-finding report is ~11 calls.
+  { id: "report_ai", label: "report_ai", file: "report_ai.mjs", timeoutMs: 1_200_000, args: ({ scanDir, lang }) => [script("report_ai.mjs"), scanDir, "--lang", lang] },
   { id: "verify_claims_copy", label: "verify_claims --copy", file: "verify_claims.mjs", timeoutMs: 120_000, args: ({ scanDir, lang }) => [script("verify_claims.mjs"), scanDir, "--copy", "--lang", lang] },
   { id: "advisor", label: "advisor", file: "advisor.mjs", timeoutMs: 120_000, args: ({ scanDir, lang }) => [script("advisor.mjs"), scanDir, "--lang", lang] },
   { id: "report_kit_build", label: "report_kit_build", file: "report_kit_build.mjs", timeoutMs: 60_000, args: ({ scanDir, lang }) => [script("report_kit_build.mjs"), scanDir, "--lang", lang] },

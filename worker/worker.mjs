@@ -495,6 +495,8 @@ async function processRun(claim) {
   const complete = (body) => post(`/api/worker/runs/${run.id}/complete`, body);
   // The real scan's own directory (repo scans/<run.id>): removed after the report is sealed.
   let scanDir = null;
+  // A report the gate blocks keeps its artifacts: staff can rebuild the report without scanning again.
+  let keepScanDir = false;
 
   try {
     let first = await beat();
@@ -560,15 +562,16 @@ async function processRun(claim) {
       // It fails closed: a blocked gate means no report leaves this worker and staff decide.
       const built = await buildRealReportHtml({ scanDir, lang: reportLangFor(run), signal: abort.signal, log });
       if (!built.published) {
+        keepScanDir = Boolean(scanDir);
         await uploadRequestLog();
         const answer = await complete({
           status: "INCONCLUSIVE",
           internalCostCents: state.internalCostCents,
           coverage: result.coverage,
           findings: result.findings,
-          error: `report gate: ${built.reasons.join(" | ")}`.slice(0, 4_000),
+          error: `report gate: ${built.reasons.join(" | ")}${scanDir ? ` (scan kept at ${scanDir})` : ""}`.slice(0, 4_000),
         });
-        log("report blocked for review", { run: run.id, status: answer?.status, reasons: built.reasons.slice(0, 3) });
+        log("report blocked for review", { run: run.id, status: answer?.status, reasons: built.reasons.slice(0, 3), scanDir });
         return;
       }
       html = built.html;
@@ -618,7 +621,7 @@ async function processRun(claim) {
     await stopEgressProxy(egressProxy);
     // The real scan's artifacts (evidence, dossier, verification) are not kept on the worker:
     // they go to the customer sealed, or they stay for staff review through the portal.
-    if (scanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
+    if (scanDir && !keepScanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(path.dirname(requestLogFileFor(run.id)), { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(runDir, { recursive: true, force: true }).catch(() => undefined);
   }
