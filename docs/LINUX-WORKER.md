@@ -225,9 +225,11 @@ The worker chooses the model **per claimed run**, from what the portal puts in t
 
 | Claim | Model | Pricing | DSH overlay |
 |---|---|---|---|
-| normal run | Orca Flash `orca/orcacyber-flash-1.0` | `pricing.orca-flash.json` | `worker/model-orca-flash.patch.yml` |
+| normal run | Orca Flash 1214 `orca/orcacyber-flash-1214` | `pricing.orca-flash.json` | `worker/model-orca-flash.patch.yml` |
 | Elite run (`run.premium === true` / `run.requestedModel` contains `ultra`) | Orca Ultra `orca/orcacyber-ultra-1.0` | `pricing.orca-ultra.json` | `worker/model-orca-ultra.patch.yml` |
 | no OrcaRouter key | `HMW_SCAN_MODEL` / `HMW_SCAN_PROVIDER` fallback (DeepSeek) | `DSH_PRICING_FILE` | none |
+
+The normal-run Flash model is the 14 December 2026 build (`orca/orcacyber-flash-1214`, DeepSeek V4.1 Flash 1214). Its list prices are twice the old Flash 1.0 rates: $1.60 input, $3.20 output, $0.30 cache read per 1M (checked 2026-12-16), so the same internal budget buys about half the tokens of a Flash 1.0 run. `pricing.orca-flash.json` carries those rates and `worker/scan-adapter.mjs` reports the model; the portal's `ai-costs.ts` has both Flash 1214 (current) and Flash 1.0 (historic runs).
 
 The two overlays are in the checkout and are passed with `dsh --patch <file>` for the run:
 `scan-adapter.mjs` sets `DSH_EXTRA_PATCHES` to the chosen absolute path before `startScan`, and

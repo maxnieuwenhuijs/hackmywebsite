@@ -17,15 +17,25 @@ Status: 2026-12-09. The admin page is `/admin/costs`; a run's own cost is also o
 - **Per-package table**: median API cost of the runs with token data, the current price, the resulting factor, and the
   price the same median would need at 10x / 12.5x. That is the input for a price change.
 
-## Current provider rates (OrcaRouter Ultra)
+## Current provider rates (OrcaRouter)
 
-From <https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0> (checked 2026-12-09):
+From <https://www.orcarouter.ai/models/orca/orcacyber-flash-1214> and <https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0> (checked 2026-12-16 and 2026-12-09):
 
 | Model | Input | Output | Cache read | Context |
 |---|---:|---:|---:|---:|
-| `orca/orcacyber-ultra-1.0` | $5.00 / 1M | $10.00 / 1M | not published | 1M |
-| `orca/orcacyber-flash-1.0` (reference) | $0.80 / 1M | $1.60 / 1M | $0.15 / 1M | 1M |
-| `deepseek-flash` (reference) | $0.30 / 1M | $1.20 / 1M | $0.006 / 1M | — |
+| `orca/orcacyber-flash-1214` (normal runs since 2026-12-16) | $1.60 / 1M | $3.20 / 1M | $0.30 / 1M | 1M |
+| `orca/orcacyber-ultra-1.0` (Elite gate) | $5.00 / 1M | $10.00 / 1M | $0.75 / 1M | 1M |
+| `orca/orcacyber-flash-1.0` (before 2026-12-16; kept for existing runs) | $0.80 / 1M | $1.60 / 1M | $0.15 / 1M | 1M |
+| `deepseek-flash` (reference) | $0.30 / 1M | $1.20 / 1M | $0.006 / 1M | - |
+
+The normal-run Flash model changed from Flash 1.0 to Flash 1214 on 2026-12-16. Both list prices doubled
+($0.80/$1.60/$0.15 to $1.60/$3.20/$0.30 per 1M), so a run with the same token volume costs about twice as
+much: the internal budget cap (the package price divided by 12.5) buys about half the tokens and steps of a
+Flash 1.0 run. Provider cost and tokens are frozen per run when the worker reports them, and
+`pricing.orca-flash.json` carries the current rates; runs from before the switch keep the numbers they ran
+with (`orca/orcacyber-flash-1.0` stays in `ai-costs.ts` for their label and prices). Re-measure the cost per
+step with the first Flash 1214 runs: the calibration in the pricing files is from Flash 1.0, scaled for the
+new rates.
 
 When a provider publishes no cache-read price, the estimate bills cache reads at the input rate. That is the
 conservative choice; it cannot make a run look cheaper than it is. The rates live in `apps/web/src/lib/ai-costs.ts`.

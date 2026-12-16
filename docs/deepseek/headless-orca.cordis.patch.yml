@@ -14,10 +14,10 @@
         compat:
           thinkingFormat: openrouter
         models:
-          - id: orca/orcacyber-flash-1.0
-            name: OrcaCyber Flash 1.0 (DeepSeek V4.1)
+          - id: orca/orcacyber-flash-1214
+            name: OrcaCyber Flash 1214 (DeepSeek V4.1 Flash 1214)
             contextWindow: 1048576
-            maxTokens: 65536
+            maxTokens: 393216
             input:
               - text
               - image
@@ -57,5 +57,5 @@
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
     provider: orcarouter
-    model: orca/orcacyber-flash-1.0
+    model: orca/orcacyber-flash-1214
     reasoningEffort: high

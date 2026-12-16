@@ -9,6 +9,9 @@
 // OrcaRouter Ultra prices (checked 2026-12-09):
 //   https://www.orcarouter.ai/nl/models/orca/orcacyber-ultra-1.0
 //   input $5.00 / 1M, output $10.00 / 1M, context 1M.
+// OrcaRouter Flash 1214 prices (checked 2026-12-16; the normal-run model since that day):
+//   https://www.orcarouter.ai/models/orca/orcacyber-flash-1214
+//   input $1.60 / 1M, output $3.20 / 1M, cache read $0.30 / 1M, context 1M, up to 393,216 output.
 // OrcaRouter does not publish a separate cache-read price. When a model has no cache rate,
 // cache-read tokens are billed at the input rate in this estimate. That is the conservative
 // choice: it never makes a run look cheaper than it can be.
@@ -45,6 +48,17 @@ export const AI_MODELS: AiModel[] = [
     note: "The model these prices are built on. Cache-read is $0.75 per million, as the worker's pricing.orca-ultra.json records.",
   },
   {
+    id: "orca/orcacyber-flash-1214",
+    label: "OrcaCyber Flash 1214",
+    provider: "OrcaRouter",
+    inputUsdPerMillion: 1.6,
+    outputUsdPerMillion: 3.2,
+    cacheReadUsdPerMillion: 0.3,
+    contextTokens: 1_048_576,
+    sourceUrl: "https://www.orcarouter.ai/models/orca/orcacyber-flash-1214",
+    note: "The agent model of a normal run since 2026-12-16 (DeepSeek V4.1 Flash, 14 December 2026 build). $1.60/M in, $3.20/M out, $0.30/M cache read; 1M context, up to 393,216 output tokens.",
+  },
+  {
     id: "orca/orcacyber-flash-1.0",
     label: "OrcaCyber Flash 1.0",
     provider: "OrcaRouter",
@@ -52,7 +66,7 @@ export const AI_MODELS: AiModel[] = [
     outputUsdPerMillion: 1.6,
     cacheReadUsdPerMillion: 0.15,
     contextTokens: 1_048_576,
-    note: "The agent model used before Ultra; kept for comparison with existing runs.",
+    note: "The Flash model used before 2026-12-16; kept so runs from before the switch keep their label and prices.",
   },
   {
     id: "deepseek-flash",
@@ -67,7 +81,7 @@ export const AI_MODELS: AiModel[] = [
 ];
 
 /** The model the calculator starts on: the one the owner is evaluating. */
-export const DEFAULT_CALC_MODEL_ID = "orca/orcacyber-flash-1.0";
+export const DEFAULT_CALC_MODEL_ID = "orca/orcacyber-flash-1214";
 
 /** The markup range the owner wants to protect: cheaper than 10x is too thin, above 12.5x is above the current rule. */
 export const TARGET_FACTOR_MIN = 10;

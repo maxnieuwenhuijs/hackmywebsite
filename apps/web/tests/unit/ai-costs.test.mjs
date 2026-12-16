@@ -25,7 +25,8 @@ import {
 } from "../../src/lib/ai-costs.ts";
 
 const ultra = modelFor("orca/orcacyber-ultra-1.0");
-const flash = modelFor("orca/orcacyber-flash-1.0");
+const flash = modelFor("orca/orcacyber-flash-1214");
+const flashBefore = modelFor("orca/orcacyber-flash-1.0");
 
 // ------------------------------------------------------------------- models
 
@@ -36,7 +37,16 @@ test("the Orca Ultra rates are the published 5/10 USD per million, and 0.75 for 
   assert.equal(ultra.cacheReadUsdPerMillion, 0.75);
   assert.equal(ultra.contextTokens, 1_000_000);
   assert.match(ultra.sourceUrl ?? "", /orcarouter\.ai/);
-  assert.ok(AI_MODELS.some((model) => model.id === "orca/orcacyber-flash-1.0"));
+  assert.ok(AI_MODELS.some((model) => model.id === "orca/orcacyber-flash-1214"));
+  assert.ok(flash);
+  assert.equal(flash.inputUsdPerMillion, 1.6);
+  assert.equal(flash.outputUsdPerMillion, 3.2);
+  assert.equal(flash.cacheReadUsdPerMillion, 0.3);
+  assert.equal(flash.contextTokens, 1_048_576);
+  assert.match(flash.sourceUrl ?? "", /orcarouter\.ai\/models\/orca\/orcacyber-flash-1214/);
+  // The Flash model before 2026-12-16 stays known: runs from before the switch keep their label and prices.
+  assert.ok(flashBefore);
+  assert.equal(flashBefore.cacheReadUsdPerMillion, 0.15);
   assert.equal(modelFor("does-not-exist"), null);
   assert.equal(modelFor(null), null);
 });
@@ -46,7 +56,8 @@ test("a model costs here what the worker's own pricing file says", () => {
   // is wrong for every run: Ultra's cache read once stood at the input rate here, nearly seven times too high.
   for (const [file, id] of [
     ["pricing.orca-ultra.json", "orca/orcacyber-ultra-1.0"],
-    ["pricing.orca-flash.json", "orca/orcacyber-flash-1.0"],
+    ["pricing.orca-flash.json", "orca/orcacyber-flash-1214"],
+    ["pricing.json", "orca/orcacyber-flash-1214"],
     ["pricing.deepseek.json", "deepseek-flash"],
   ]) {
     const pricing = JSON.parse(fs.readFileSync(new URL(`../../../../${file}`, import.meta.url), "utf8"));
@@ -72,7 +83,8 @@ test("token cost is input and output at their own rates", () => {
 
 test("cache read costs its own rate, and the input rate only when the provider publishes none", () => {
   assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, ultra), 0.75);
-  assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, flash), 0.15);
+  assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, flash), 0.3);
+  assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, flashBefore), 0.15);
   assert.equal(tokenCostUsd({ input: 0, output: 0, cacheRead: 1_000_000 }, { ...ultra, cacheReadUsdPerMillion: null }), 5);
 });
 

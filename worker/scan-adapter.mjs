@@ -74,8 +74,10 @@ const DEFAULT_PROVIDER = 'deepseek';
 
 // The production models of a scan run. The adapter switches DSH's agent-default-model per run
 // with a --patch layer and switches the runner's cost meter with the matching pricing file.
+// Flash is the 14 December 2026 build (orca/orcacyber-flash-1214); its list prices are in
+// pricing.orca-flash.json (twice the old Flash 1.0 rates).
 // HMW_SCAN_MODEL / HMW_SCAN_PROVIDER are only the fallback when no OrcaRouter key is configured.
-const FLASH_MODEL = 'orca/orcacyber-flash-1.0';
+const FLASH_MODEL = 'orca/orcacyber-flash-1214';
 const ULTRA_MODEL = 'orca/orcacyber-ultra-1.0';
 const ORCA_PROVIDER = 'orca';
 const FLASH_PATCH = path.join(REPO_ROOT, 'worker', 'model-orca-flash.patch.yml');

@@ -9,6 +9,7 @@ import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import path from 'node:path';
+import fs from 'node:fs';
 import { runSwarmScan } from './scan-adapter.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
@@ -411,10 +412,21 @@ test('a normal claim with an OrcaRouter key runs on Orca Flash', async () => {
   await started(h);
   const result = await finish(h);
 
-  assert.equal(result.model, 'orca/orcacyber-flash-1.0');
+  assert.equal(result.model, 'orca/orcacyber-flash-1214');
   assert.equal(result.provider, 'orca');
   assert.deepEqual(h.calls.startExtraPatches, [FLASH_PATCH]);
   assert.deepEqual(h.calls.setPricing, [FLASH_PRICING]);
+  // The overlay and the price table name the same model as the one reported: a run on Flash 1214
+  // is metered at the Flash 1214 list prices ($1.60/$3.20/$0.30 per million).
+  const flashPricing = JSON.parse(fs.readFileSync(FLASH_PRICING, 'utf8'));
+  assert.equal(flashPricing.model, 'orca/orcacyber-flash-1214');
+  assert.deepEqual(flashPricing.ratesPerMillion, { input: 1.6, output: 3.2, cacheRead: 0.3 });
+  const flashOverlay = fs.readFileSync(FLASH_PATCH, 'utf8');
+  assert.match(flashOverlay, /- id: orca\/orcacyber-flash-1214/);
+  assert.match(flashOverlay, /model: orca\/orcacyber-flash-1214\n/);
+  // The Ultra overlay carries the same provider catalogue, so the lanes of an Elite run can still
+  // be Flash while only the gate is Ultra.
+  assert.match(fs.readFileSync(ULTRA_PATCH, 'utf8'), /- id: orca\/orcacyber-flash-1214/);
 });
 
 test('a normal claim without an OrcaRouter key keeps the DeepSeek fallback and no patch', async () => {

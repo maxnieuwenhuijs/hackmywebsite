@@ -85,7 +85,7 @@ customer data. No live customer targets.
 
 | Arm | Model | Pricing file | Typical run budget |
 |---|---|---|---:|
-| Flash | `orca/orcacyber-flash-1.0` | `pricing.orca-flash.json` | about $8 for a standard run |
+| Flash | `orca/orcacyber-flash-1214` | `pricing.orca-flash.json` | about $16 for a standard run at the 1214 rates ($1.60/$3.20/$0.30 per 1M; was about $8 at Flash 1.0) |
 | Elite | `orca/orcacyber-ultra-1.0` | `pricing.orca-ultra.json` (cache read $0.75/M) | about $34 for the same token volume |
 
 Keep the scope, roster tier, lane count and aggressiveness identical. Use the server benchmark scripts
@@ -156,7 +156,7 @@ git pull --ff-only
 bash /tmp/orca-benchmark-profile-flash.sh
 HMW_BENCH_TARGET=https://clean-small.example \
 HMW_BENCH_BUDGET=8 \
-HMW_BENCH_MODEL=orca/orcacyber-flash-1.0 \
+HMW_BENCH_MODEL=orca/orcacyber-flash-1214 \
 DSH_PRICING_FILE=/opt/hackmywebsite/pricing.orca-flash.json \
   bash /tmp/orca-benchmark-run.sh
 

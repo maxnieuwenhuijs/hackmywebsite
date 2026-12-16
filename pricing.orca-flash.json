@@ -1,17 +1,18 @@
 {
-  "model": "orca/orcacyber-flash-1.0",
+  "model": "orca/orcacyber-flash-1214",
   "currency": "USD",
   "ratesPerMillion": {
-    "input": 0.8,
-    "output": 1.6,
-    "cacheRead": 0.15
+    "input": 1.6,
+    "output": 3.2,
+    "cacheRead": 0.3
   },
-  "note": "OrcaRouter Flash list prices used before Ultra. Kept for the benchmark comparison (DSH_PRICING_FILE) and for existing runs.",
+  "note": "OrcaRouter OrcaCyber Flash 1214 list prices (checked on the model page and /v1/models, 2026-12-16): $1.60 input, $3.20 output, $0.30 cache read per 1M; 1,048,576 context, up to 393,216 output tokens. https://www.orcarouter.ai/models/orca/orcacyber-flash-1214",
   "measured": {
-    "note": "Same calibration as pricing.json.",
+    "note": "The calibration below was measured on OrcaCyber Flash 1.0 (2026-11-03) at the old list prices ($0.80/$1.60/$0.15). Flash 1214 has the same token profile but costs exactly twice as much per token ($1.60/$3.20/$0.30): the same token volume is about $0.023 per step. Re-measure after the first Flash 1214 runs.",
     "calibrationRunSteps": 9,
     "calibrationRunUsd": 0.102,
-    "usdPerStep": 0.0113
+    "usdPerStep": 0.0113,
+    "measuredAt": "2026-11-03"
   },
   "presets": []
 }

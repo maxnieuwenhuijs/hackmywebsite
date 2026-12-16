@@ -5,7 +5,7 @@
 //   HMW_BENCH_TARGET   https URL of the authorized target
 //   HMW_BENCH_ID       scan id (default: derived from model + timestamp)
 //   HMW_BENCH_BUDGET   budget in USD for this arm
-//   HMW_BENCH_MODEL    orca/orcacyber-ultra-1.0 or orca/orcacyber-flash-1.0 (label only)
+//   HMW_BENCH_MODEL    orca/orcacyber-ultra-1.0 or orca/orcacyber-flash-1214 (label only)
 //   DSH_PRICING_FILE   pricing.orca-ultra.json / pricing.orca-flash.json
 //   DSH_LLM_PROVIDER   orca (label in the launcher)
 //

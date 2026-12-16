@@ -1,39 +1,39 @@
 {
-    "model":  "orca/orcacyber-flash-1.0",
-    "currency":  "USD",
-    "ratesPerMillion":  {
-                            "input":  0.8,
-                            "output":  1.6,
-                            "cacheRead":  0.15
-                        },
-    "measured":  {
-                     "note":  "Measured against the real scan prompt, not a trivial task. Scan steps are pricier because the prompt and tool outputs are larger and the transcript is re-read as cache.",
-                     "calibrationRunSteps":  9,
-                     "calibrationRunUsd":  0.102,
-                     "usdPerStep":  0.0113,
-                     "trivialTaskUsdPerStep":  0.0055,
-                     "measuredAt":  "2026-11-03"
-                 },
-    "presets":  [
-                    {
-                        "label":  "RECON SWARM",
-                        "usd":  1,
-                        "steps":  88
-                    },
-                    {
-                        "label":  "PENTEST SWARM",
-                        "usd":  5,
-                        "steps":  442
-                    },
-                    {
-                        "label":  "SWARM MAX",
-                        "usd":  12,
-                        "steps":  1060
-                    },
-                    {
-                        "label":  "SINGLE CHEAP",
-                        "usd":  0.5,
-                        "steps":  44
-                    }
-                ]
+    "model": "orca/orcacyber-flash-1214",
+    "currency": "USD",
+    "ratesPerMillion": {
+        "input": 1.6,
+        "output": 3.2,
+        "cacheRead": 0.3
+    },
+    "measured": {
+        "note": "Measured on OrcaCyber Flash 1.0 on 2026-11-03 against the real scan prompt, not a trivial task. Flash 1214 costs twice as much per token ($1.60/$3.20/$0.30), so the same token volume costs twice as much; the per-step figures and preset step estimates below are scaled x2 from that calibration. Re-measure after the first Flash 1214 runs.",
+        "calibrationRunSteps": 9,
+        "calibrationRunUsd": 0.204,
+        "usdPerStep": 0.0226,
+        "trivialTaskUsdPerStep": 0.011,
+        "measuredAt": "2026-11-03"
+    },
+    "presets": [
+        {
+            "label": "RECON SWARM",
+            "usd": 1,
+            "steps": 44
+        },
+        {
+            "label": "PENTEST SWARM",
+            "usd": 5,
+            "steps": 221
+        },
+        {
+            "label": "SWARM MAX",
+            "usd": 12,
+            "steps": 530
+        },
+        {
+            "label": "SINGLE CHEAP",
+            "usd": 0.5,
+            "steps": 22
+        }
+    ]
 }
