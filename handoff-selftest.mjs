@@ -303,6 +303,18 @@ check("the lane prompt shows fresh cells and tried-before cells (go deeper) sepa
       && !prompt.includes("Untested surface for your lens");
   })(),
   "lane prompt misses the fresh/tried split");
+check("seedPriorCoverage skips noisy 'routes' from the previous run (e.g. a whole sentence)",
+  (() => {
+    const dir = path.join(SCANS, "coverage-noise-test");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "coverage.jsonl"), "");
+    const n = seedPriorCoverage(dir, { coverage: { routes: ["/schoon", "/vies (90-route wordlist sweep: a, b, c)", "/ook-schoon"], done: [{ route: "/schoon", classes: ["idor"] }, { route: "/vies (90-route wordlist sweep: a, b, c)", classes: ["idor"] }] } });
+    const rows = fs.readFileSync(path.join(dir, "coverage.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    fs.rmSync(dir, { recursive: true, force: true });
+    return n === 3 && rows.filter((row) => row.op === "route").length === 2 && rows.filter((row) => row.op === "prior").length === 1
+      && rows.every((row) => !/\s/.test(row.route));
+  })(),
+  "noisy route entries were seeded into the map");
 check("laneGaps keeps tried-before cells in the list even when there are many fresh cells",
   (() => {
     // The previous run knew many routes: fresh cells would fill any plain top-N. The split has to

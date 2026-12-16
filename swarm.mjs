@@ -513,13 +513,18 @@ export function seedPriorCoverage(dir, prior) {
   const coverage = prior?.coverage;
   if (!coverage) return 0;
   const at = new Date().toISOString();
+  // Only real paths: the previous run's agents sometimes registered a whole sentence as a "route"
+  // (a wordlist sweep). Such an entry would only crowd the gap list.
+  const cleanRoute = (route) => typeof route === 'string' && route.startsWith('/') && route.length <= 100 && !/\s/.test(route);
   const rows = [];
   for (const route of Array.isArray(coverage.routes) ? coverage.routes : []) {
-    if (typeof route === 'string' && route.startsWith('/')) rows.push({ op: 'route', route: route.slice(0, 180), agent: 'previous-run', at });
+    if (cleanRoute(route)) rows.push({ op: 'route', route, agent: 'previous-run', at });
   }
   for (const cell of Array.isArray(coverage.done) ? coverage.done : []) {
+    const route = String(cell.route || '');
+    if (!cleanRoute(route)) continue;
     for (const klass of Array.isArray(cell.classes) ? cell.classes : []) {
-      rows.push({ op: 'prior', route: String(cell.route || '').slice(0, 180), class: String(klass || '').toLowerCase(), agent: 'previous-run', at });
+      rows.push({ op: 'prior', route, class: String(klass || '').toLowerCase(), agent: 'previous-run', at });
     }
   }
   if (!rows.length) return 0;
