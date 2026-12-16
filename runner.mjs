@@ -272,7 +272,7 @@ export function startScan({ id, url, budgetUsd, mode = 'recon', aggressive = fal
       : (allowWrite ? 'ON (this is a local/private target)' : 'OFF (public host: read-only)'))
     .replaceAll('{{BUDGET_USD}}', budgetUsd.toFixed(2));
 
-  const history = priorContext(host, id);
+  const history = priorContext(host, id, undefined, { mode: String(mode || '').toLowerCase() === 'pentest' ? 'pentest' : 'recon', aggressive: !!aggressive });
   const promptWithHistory = history
     ? `${prompt}\n\n${history}`
     : prompt;

@@ -23,7 +23,7 @@ chasing) but for **new surface**: cells nobody had claimed before.
 ## 3. The agent commands
 
 ```bash
-node coverage.mjs gaps --limit 8      # untested cells for this role's lens
+node coverage.mjs gaps --limit 8      # cells for this role's lens: untested first, then tried-before
 node coverage.mjs route /admin/users  # register a route the map did not know
 node coverage.mjs claim /admin/users idor
 node coverage.mjs done /admin/users idor --evidence "GET /admin/users 200 with forged session"
@@ -45,18 +45,44 @@ other roles consume the gaps. Add a role or a class by editing that one table.
 
 ## 5. What the lane sees
 
-Each lane prompt carries the eight most valuable untested cells for its lens (admin and API first):
+Each lane prompt carries up to eight fresh cells for its lens (admin and API first) and up to four
+cells a previous run tried once:
 
 ```
-## Untested surface for your lens
-Nobody has tested these cells yet. Claim one before you probe it, work it, then mark it done ...
+## Surface for your lens
+Cells nobody has tested yet. Claim one before you probe it, work it, then mark it done ...
 - /admin/users - idor
 - /api/orders - authz-bypass (claimed by authz-r1)
+
+Cells the previous run tried once: do not skip them and do not repeat the same probe. Test them
+better: another method, payload, parameter or role, or a second-order effect. They count as done
+again only when you mark them done with your own evidence.
+- /admin/alerts - idor (tried before; go deeper)
 ```
 
-If the list runs out, the lane registers what it finds, so the map grows during the run.
+If the lists run out, the lane registers what it finds, so the map grows during the run.
 
-## 6. The rival team
+## 6. A rerun: the same map, one pass deeper
+
+A previous run's "done" means **one pass at that run's depth**, never "clean enough". So a rerun
+does not skip those cells:
+
+- `seedPriorCoverage()` (in `swarm.mjs`, called at the start of a run when the previous run's
+  context is on) writes the previous run's routes into `<scan>/coverage.jsonl` as `route` rows and
+  its tested cells as **`prior`** rows. A `prior` cell is `triedBefore`, not `done`: `gapsFor()`
+  keeps it in the list, after the fresh cells, with `triedBefore: true`.
+- The lane prompt then splits the two: fresh cells first ("nobody has tested these yet"), then the
+  tried-before cells ("do not skip them and do not repeat the same probe ... test them better").
+  The cell only leaves the gaps when this run marks it `done` with its own evidence.
+- The context block (`handoff.mjs`, `priorContext`) tells every lane and the Overseer how deep the
+  previous pass was (`mode recon (read-only)` / `pentest (active)` / `active, with write actions`)
+  and that a clean first pass is not proof that the area is clean. When the previous run was a
+  read-only Quick scan and the current run is a Pentest, it says so explicitly: those cells were
+  only probed GET/HEAD/OPTIONS and should be tested deeper first.
+- **Novelty** is not awarded for a tried-before cell: going deeper is work, not new surface.
+- The run summary counts `triedBefore` separately from `claimed` and `done`.
+
+## 7. The rival team
 
 A second discovery team with its own lens, enabled per worker:
 
@@ -103,7 +129,7 @@ HMW_RIVAL_TEAM=auto
 The calibration comes from the two Quick scan benchmarks: the API-rich target scored 0.67x (kept),
 the content site 0.34x (dropped).
 
-## 7. Reading the telemetry
+## 8. Reading the telemetry
 
 `scan.json` ends with:
 
@@ -112,27 +138,33 @@ the content site 0.34x (dropped).
   "routes": 41,
   "cells": 57,
   "done": 22,
-  "claimed": 35,
+  "claimed": 12,
+  "triedBefore": 39,
   "novelty": { "authz-r1": 9, "rival-api-r1": 6, "injector-r2": 4 }
 }
 ```
 
-- **novelty** — cells first claimed by that agent: the scoreboard for new surface.
-- **done / claimed** — finished versus still open; a high claimed/low done ratio means lanes claim
-  more than they finish (too many lanes, or a slice too small).
+- **novelty** — cells first claimed by that agent: the scoreboard for new surface. A tried-before
+  cell from the previous run does not count as new surface.
+- **done / claimed** — finished versus still open in this run; a high claimed/low done ratio means
+  lanes claim more than they finish (too many lanes, or a slice too small).
+- **triedBefore** — cells the previous run tested once and this run has not finished yet: the
+  "go deeper" backlog. A high number at the end means the lanes stayed on fresh surface; it is not
+  a failure, but those cells were not tested a second time.
 - Compare novelty per team: if the rival's share of novelty is far below its 30% budget, it is
   duplicating or the lenses are too close.
 
-## 8. Testing it
+## 9. Testing it
 
 1. Unit: `node coverage.mjs route /x && node coverage.mjs claim /x idor && node coverage.mjs gaps`
-   with `HMW_COVERAGE` set to a temp file.
+   with `HMW_COVERAGE` set to a temp file. The prior-run seeding and the tried-before gaps are
+   covered by `node handoff-selftest.mjs`.
 2. Swarm smoke test with a fake dsh (`DSH_BIN=/tmp/fake.sh`) at budget $6: verify `state.coverage`,
    `state.rivalTeam`, and that later-round prompts carry the gap section.
 3. Real run at a small budget, with `HMW_RIVAL_TEAM` off first; then on. Compare novelty, findings
    and cost per proven finding.
 
-## 9. Not done yet (deliberately)
+## 10. Not done yet (deliberately)
 
 - **Budget market**: slices are still weight-based, not novelty-based. Measure first, then let
   novelty steer the retry slices.

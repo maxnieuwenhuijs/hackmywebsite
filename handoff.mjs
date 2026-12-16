@@ -144,8 +144,8 @@ function coverageOf(dir) {
       byRoute.set(cell.route, list);
     }
     return {
-      routes: [...state.routes.keys()].slice(0, 120),
-      done: [...byRoute.entries()].slice(0, 120).map(([route, classes]) => ({ route, classes: classes.slice(0, 12) })),
+      routes: [...state.routes.keys()].slice(0, 400),
+      done: [...byRoute.entries()].slice(0, 400).map(([route, classes]) => ({ route, classes: classes.slice(0, 12) })),
       cellsDone: done.length,
       cellsTotal: state.cells.size,
     };
@@ -176,6 +176,9 @@ export function writeHandoff(scanDir, meta = {}) {
       host: scan.host,
       status: scan.status || "",
       mode: scan.mode || "",
+      // A read-only Quick scan is a shallower pass than an active Pentest or Deep test; the next run
+      // is told which depth its "tested before" cells had.
+      aggressive: Boolean(scan.aggressive),
       budgetUsd: Number(scan.budgetUsd || 0),
       spentUsd: Number(scan.spentUsd || 0),
       startedAt: epoch(scan.startedAt),
@@ -290,6 +293,8 @@ export function priorPayload(host, excludeId) {
       budgetUsd: h.budgetUsd,
       spentUsd: h.spentUsd,
       status: h.status,
+      mode: h.mode || "",
+      aggressive: Boolean(h.aggressive),
       endedAt: h.endedAt,
       expiresAt: usableUntil(h),
       findings,
@@ -311,6 +316,8 @@ export function priorPayload(host, excludeId) {
     budgetUsd: scan.budgetUsd,
     spentUsd: scan.spentUsd,
     status: scan.status,
+    mode: scan.mode || "",
+    aggressive: Boolean(scan.aggressive),
     endedAt: epoch(scan.endedAt),
     expiresAt: usableUntil(scan),
     findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
@@ -332,7 +339,7 @@ export function priorPayload(host, excludeId) {
  * to use it to avoid repeating work and never to treat it as proof. The budget is split so every
  * section gets room: the findings list cannot squeeze the tested areas out.
  */
-export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
+export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS, current = {}) {
   const prior = priorPayload(host, excludeId);
   if (!prior) return "";
 
@@ -341,14 +348,22 @@ export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
   const age = endedAt
     ? `, ended ${daysAgo} day${daysAgo === 1 ? "" : "s"} ago (context is kept for ${CONTEXT_RETENTION_DAYS} days after a run)`
     : "";
+  const priorMode = String(prior.mode || "").toLowerCase();
+  const priorDepth = priorMode === "recon" ? " (read-only)" : (prior.aggressive ? " (active, with write actions)" : " (active)");
+  const currentMode = String(current?.mode || "").toLowerCase();
   const lines = [
     "## Previous engagement on this same target",
-    `A previous authorized run exists: scan ${prior.scanId} on ${prior.host}, budget $${Number(prior.budgetUsd || 0).toFixed(0)}, status ${prior.status}${age}.`,
-    "Use this context to avoid repeating work. Re-test only where the evidence is weak or the previous run stopped early.",
+    `A previous authorized run exists: scan ${prior.scanId} on ${prior.host}, budget $${Number(prior.budgetUsd || 0).toFixed(0)}, status ${prior.status}, mode ${priorMode || "unknown"}${priorDepth}${age}.`,
+    "Use this context to go further than the previous run, not to skip areas. It is a map of what that run already found and tried.",
+    "- Known findings: confirm they still exist with your own proof (the new report needs fresh evidence), then push beyond them: impact, other roles or accounts, chains, and write actions where your lane and authorisation allow.",
+    "- Previously tested areas: that run was one pass at its depth. Test those cells better, not again: another method, payload, parameter or role, or a second-order effect. Do not just repeat the probe that came back clean; a clean first pass is not proof that the area is clean.",
   ];
+  if (priorMode === "recon" && currentMode && currentMode !== "recon") {
+    lines.push("- The previous run was a read-only Quick scan: its tested areas were only probed GET/HEAD/OPTIONS. This run may go further; test those cells deeper first.");
+  }
   const tail = [
     "These are leads from the previous run, not proof: every new finding still needs its own raw request and response in this run.",
-    "Do not claim a previous finding is fixed unless you verify it. Do not repeat a dead end unless the new budget enables a materially different test.",
+    "Do not claim a previous finding is fixed unless you verify it. A clean result in the previous run is one pass, not a guarantee: deepen that cell instead of skipping it.",
   ];
   const limit = Math.max(2000, Number(maxChars) || PROMPT_MAX_CHARS);
   const usable = Math.max(1200, limit - tail.join("\n").length - lines.join("\n").length - 20);

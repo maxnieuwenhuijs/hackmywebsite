@@ -4,11 +4,16 @@
 // and nothing is lost. The swarm reads the same log to see who found new surface. Every line is
 // one small write, which is atomic enough for concurrent appends.
 //
-//   node coverage.mjs gaps [--limit 8]        untested cells for this agent's role
+//   node coverage.mjs gaps [--limit 8]        cells for this agent's role: untested first, then the
+//                                             ones a previous run tried once (go deeper on those)
 //   node coverage.mjs route <path> [--status 200]
 //   node coverage.mjs claim <route> <class>
 //   node coverage.mjs done <route> <class> [--evidence "..."]
 //   node coverage.mjs summary
+//
+// A rerun seeds the map with the previous run's surface: its routes as `route` rows and the cells
+// it tested as `prior` rows. Such a cell is "tried once", not done: it stays in gaps as a cell to
+// test deeper (another method, payload, role or parameter), never an area to skip.
 //
 // Environment: HMW_COVERAGE (the log file), HMW_ROLE (the lens), HMW_AGENT (who is writing).
 import fs from 'node:fs';
@@ -63,7 +68,7 @@ export function readCoverageLog(file) {
   return rows;
 }
 
-/** The map: routes, the first claim of each cell, and what is done. */
+/** The map: routes, the first claim of each cell, what a previous run tried and what is done. */
 export function coverageState(rows) {
   const routes = new Map();
   const cells = new Map();
@@ -75,9 +80,19 @@ export function coverageState(rows) {
       continue;
     }
     const klass = String(row.class || '').toLowerCase();
-    if (!CLASSES.has(klass) && row.op !== 'done') continue;
+    if (!CLASSES.has(klass) && row.op !== 'done' && row.op !== 'prior') continue;
     const key = `${route}#${klass}`;
     const cell = cells.get(key) || { key, route, class: klass, firstBy: '', by: '', state: 'claimed', evidence: '', at: null };
+    // A cell the previous run tried: it stays a gap ("tried before, go deeper") until this run marks
+    // it done with its own evidence. It is not "claimed" by anyone in this run and not counted done.
+    if (row.op === 'prior') {
+      cell.triedBefore = true;
+      cell.triedBy = row.agent || cell.triedBy || 'previous-run';
+      cell.triedAt = row.at || cell.triedAt || null;
+      if (cell.state !== 'done') cell.state = 'prior';
+      cells.set(key, cell);
+      continue;
+    }
     if (!cell.firstBy) cell.firstBy = row.agent || '';
     cell.by = row.agent || cell.by;
     cell.at = row.at || cell.at;
@@ -90,7 +105,9 @@ export function coverageState(rows) {
   return { routes, cells };
 }
 
-/** Untested cells for a role: every known route crossed with the role's lens classes. */
+/** Cells for a role: every known route crossed with the role's lens classes.
+ * Untested cells come first; cells a previous run tried once ("triedBefore") follow as gaps to
+ * test deeper. A cell is only excluded when this run has marked it done with its own evidence. */
 export function gapsFor(state, roleId, limit = 8) {
   const classes = LENS[roleId] || [];
   if (!classes.length) return [];
@@ -100,22 +117,32 @@ export function gapsFor(state, roleId, limit = 8) {
       const cell = state.cells.get(`${route.route}#${klass}`);
       if (cell && cell.state === 'done') continue;
       // Admin and API surface first, then the rest; the mapper's routes are ordered by discovery.
-      const weight = /admin|api|internal|private/i.test(route.route) ? 0 : 1;
+      const surface = /admin|api|internal|private/i.test(route.route) ? 0 : 1;
+      // A cell a previous run tried is still work: it was one pass and belongs in the list, after
+      // the fresh cells, with the instruction to go deeper instead of repeating the same probe.
+      const triedBefore = Boolean(cell && (cell.triedBefore || cell.state === 'prior'));
+      const weight = surface + (triedBefore ? 2 : 0);
       // A claim is advisory: it says who is on it, not that the cell is finished. A stale claim
       // must never hide surface from the team.
-      scored.push({ weight, route: route.route, class: klass, claimedBy: cell && cell.by ? cell.by : '' });
+      scored.push({ weight, route: route.route, class: klass, claimedBy: cell && cell.by ? cell.by : '', triedBefore });
     }
   }
   scored.sort((a, b) => a.weight - b.weight || a.route.localeCompare(b.route) || a.class.localeCompare(b.class));
   return scored.slice(0, limit);
 }
 
-/** First claim per cell, per agent: the scoreboard for "who found new surface". */
+/** First claim per cell, per agent: the scoreboard for "who found new surface". Cells a previous
+ * run already tried are not new surface: going deeper on them is not novelty. */
 export function noveltyByAgent(rows) {
+  const triedBefore = new Set();
+  for (const row of rows) {
+    if (row.op === 'prior') triedBefore.add(`${String(row.route || '')}#${String(row.class || '').toLowerCase()}`);
+  }
   const first = new Map();
   for (const row of rows) {
     if (row.op !== 'claim' && row.op !== 'done') continue;
     const key = `${String(row.route || '')}#${String(row.class || '').toLowerCase()}`;
+    if (triedBefore.has(key)) continue;
     if (!first.has(key) && row.agent) first.set(key, row.agent);
   }
   const counts = {};
@@ -171,15 +198,19 @@ function main() {
       console.log('no known gaps for this lens: register routes with "node coverage.mjs route /path"');
       return;
     }
-    for (const gap of gaps) console.log(`${gap.route} - ${gap.class}${gap.claimedBy ? ` (claimed by ${gap.claimedBy})` : ''}`);
+    for (const gap of gaps) {
+      console.log(`${gap.route} - ${gap.class}${gap.claimedBy ? ` (claimed by ${gap.claimedBy})` : ''}${gap.triedBefore ? ' (tried before; go deeper)' : ''}`);
+    }
     return;
   }
 
   if (command === 'summary') {
-    const done = [...state.cells.values()].filter((cell) => cell.state === 'done').length;
-    const claimed = [...state.cells.values()].filter((cell) => cell.state !== 'done').length;
+    const cells = [...state.cells.values()];
+    const done = cells.filter((cell) => cell.state === 'done').length;
+    const claimed = cells.filter((cell) => cell.state === 'claimed').length;
+    const triedBefore = cells.filter((cell) => cell.triedBefore && cell.state !== 'done').length;
     const novelty = noveltyByAgent(readCoverageLog(logFile()));
-    console.log(JSON.stringify({ routes: state.routes.size, done, claimed, novelty }, null, 2));
+    console.log(JSON.stringify({ routes: state.routes.size, done, claimed, triedBefore, novelty }, null, 2));
     return;
   }
 

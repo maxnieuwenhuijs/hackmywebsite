@@ -345,6 +345,14 @@ leads, not proof. Benchmarks (`bench-*`), demo scans and `scan.demo` directories
 customer run and are skipped; timestamps are compared as dates (epoch or ISO). Test:
 `node handoff-selftest.mjs` (36 passed, 0 failed).
 
+The context is there to **go deeper**, not to skip areas. A previous run's "done" is one pass at
+its depth, so a rerun seeds the coverage map with the previous run's routes and its tested cells as
+`prior` cells ("tried before", not done): the lanes get fresh cells first, then tried-before cells
+with the instruction to test them better (other method, payload, role, parameter or a second-order
+effect); a tried-before cell leaves the gaps only when this run marks it done with its own
+evidence, and it is not counted as novelty. The prompt states the previous run's depth (read-only
+Quick scan versus active Pentest/Deep; see `docs/coverage-map.md` section 6).
+
 The new-test form offers the choice when the selected domain has an earlier test in the last
 90 days: a checkbox "Include context from earlier tests" / "Neem context van eerdere tests mee",
 ticked by default, with a line that the context is usable for 90 days after a run. It

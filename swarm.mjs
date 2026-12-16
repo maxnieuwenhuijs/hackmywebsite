@@ -489,13 +489,36 @@ function teamYield(dir, state) {
   };
 }
 
-/** The untested cells for this role's lens, most valuable first. */
-function laneGaps(dir, roleId, limit = 8) {
+/** The cells for this role's lens: untested first, then the ones a previous run tried once. */
+function laneGaps(dir, roleId, limit = 24) {
   try {
     return gapsFor(readCoverage(dir).state, roleId, limit);
   } catch {
     return [];
   }
+}
+
+/**
+ * Put the previous run's tested surface into this run's map: its routes, and its tested cells as
+ * `prior` cells ("tried once", not done). The lanes then start from the same map and find those
+ * cells in their gaps as work to do deeper, instead of an area to skip.
+ */
+export function seedPriorCoverage(dir, prior) {
+  const coverage = prior?.coverage;
+  if (!coverage) return 0;
+  const at = new Date().toISOString();
+  const rows = [];
+  for (const route of Array.isArray(coverage.routes) ? coverage.routes : []) {
+    if (typeof route === 'string' && route.startsWith('/')) rows.push({ op: 'route', route: route.slice(0, 180), agent: 'previous-run', at });
+  }
+  for (const cell of Array.isArray(coverage.done) ? coverage.done : []) {
+    for (const klass of Array.isArray(cell.classes) ? cell.classes : []) {
+      rows.push({ op: 'prior', route: String(cell.route || '').slice(0, 180), class: String(klass || '').toLowerCase(), agent: 'previous-run', at });
+    }
+  }
+  if (!rows.length) return 0;
+  fs.appendFileSync(coveragePath(dir), rows.map((row) => JSON.stringify(row)).join('\n') + '\n', 'utf8');
+  return rows.length;
 }
 /** Routes a lane proved it touched become part of the map for everyone else. */
 function ingestRoutes(dir, report, agentId) {
@@ -658,6 +681,24 @@ not trust you and it does not trust any summary. The Overseer is watching.
 
 export function rolePrompt(role, ctx) {
   if (role.id === 'overseer') return overseerPrompt(role, ctx);
+  // Gaps split into what nobody has tried yet and what a previous run tried once: the latter is
+  // work to do deeper, not an area to skip.
+  const laneGapList = Array.isArray(ctx.gaps) ? ctx.gaps : [];
+  const freshGaps = laneGapList.filter((gap) => !gap.triedBefore).slice(0, 8);
+  const triedGaps = laneGapList.filter((gap) => gap.triedBefore).slice(0, 4);
+  const gapLine = (gap, note = '') => `- ${gap.route} - ${gap.class}${gap.claimedBy ? ` (claimed by ${gap.claimedBy})` : ''}${note}`;
+  const gapsBlock = laneGapList.length
+    ? `## Surface for your lens
+${freshGaps.length ? `Cells nobody has tested yet. Claim one before you probe it, work it, then mark it done with
+the evidence:
+  node coverage.mjs claim /path class
+  node coverage.mjs done /path class --evidence "what proved it"
+${freshGaps.map((gap) => gapLine(gap)).join('\n')}` : 'No fresh cells for your lens are left.'}
+${triedGaps.length ? `Cells the previous run tried once: do not skip them and do not repeat the same probe. Test them better: another method, payload, parameter or role, or a second-order effect. They count as done again only when you mark them done with your own evidence.
+${triedGaps.map((gap) => gapLine(gap, ' (tried before; go deeper)')).join('\n')}` : ''}
+If these lists run out, register what you find: node coverage.mjs route /path
+`
+    : '';
   return `You are ONE agent in a multi-agent engagement against ${ctx.url} (${ctx.host}).
 MODE: ${modeBrief(ctx)}
 Your role: ${role.title} (id: ${role.id})
@@ -697,14 +738,7 @@ ${ctx.mode === 'recon'
 - Stay in your lane: another agent owns that area. Post a lead instead.
 - Budget slice: $${ctx.sliceUsd.toFixed(2)}. The portal kills you when it is spent.
 
-${ctx.gaps && ctx.gaps.length ? `## Untested surface for your lens
-Nobody has tested these cells yet. Claim one before you probe it, work it, then mark it done with
-the evidence:
-  node coverage.mjs claim /path class
-  node coverage.mjs done /path class --evidence "what proved it"
-${ctx.gaps.map((gap) => `- ${gap.route} - ${gap.class}${gap.claimedBy ? ` (claimed by ${gap.claimedBy})` : ''}`).join('\n')}
-If this list runs out, register what you find: node coverage.mjs route /path
-` : ''}
+${gapsBlock}
 ## Persistence
 - Use your full slice. A clean first pass is not a stop signal.
 - Keep a short checklist of untested routes, parameters, methods and roles, and work it down.
@@ -1411,16 +1445,22 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   const host = (() => { try { return new URL(url).hostname; } catch { return url; } })();
   // The customer's choice on the new-test form: with the box unticked this run starts fresh, without
   // the previous run's findings, advice and tested areas in the lane and gate prompts.
+  const currentMode = String(mode || '').toLowerCase() === 'pentest' ? 'pentest' : 'recon';
   const prior = useContext ? priorPayload(host, id) : null;
-  const priorHistory = useContext ? priorContext(host, id) : '';
+  const priorHistory = useContext ? priorContext(host, id, undefined, { mode: currentMode, aggressive: !!aggressive }) : '';
+  // The previous run's tested surface is the starting map: its cells come back as "tried once"
+  // gaps, so the lanes test them deeper instead of starting from zero or skipping them.
+  const priorCoverageRows = prior ? seedPriorCoverage(dir, prior) : 0;
   const state = {
     id, url, host, budgetUsd, mode, aggressive: !!aggressive, premium: !!premium, consent: consent || null,
     allowWrite: !!aggressive, status: 'running', phase: 'swarm', swarm: true,
     startedAt: Date.now(), endedAt: null, spentUsd: 0, exploreSpentUsd: 0, steps: 0, rounds: 0,
     tokens: { input: 0, output: 0, cacheRead: 0 },
     agents: {}, findings: 0, dossier: 0, previousScanId: prior?.scanId || null,
+    // How many map rows came from the previous run (its routes and tried cells).
+    priorCoverageRows,
     // The customer's choice on the new-test form: whether this run takes the previous run's
-    // findings, advice and tested areas along. The advisor reads it too (advisor.mjs).
+    // findings and tested areas along. The advisor reads it too (advisor.mjs).
     priorContext: useContext,
   };
   save(dir, state);
@@ -1663,7 +1703,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
       routes: coverage.state.routes.size,
       cells: cells.length,
       done: cells.filter((cell) => cell.state === 'done').length,
-      claimed: cells.filter((cell) => cell.state !== 'done').length,
+      claimed: cells.filter((cell) => cell.state === 'claimed').length,
+      triedBefore: cells.filter((cell) => cell.triedBefore && cell.state !== 'done').length,
       novelty: noveltyByAgent(coverage.rows),
     };
   } catch {

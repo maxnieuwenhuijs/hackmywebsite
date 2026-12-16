@@ -15,6 +15,8 @@ const HANDOFFS = path.join(SCRATCH, "handoff");
 process.env.HMW_SCANS_DIR = SCANS;
 process.env.HMW_HANDOFF_DIR = HANDOFFS;
 const { writeHandoff, pruneHandoffs, pruneOldScans, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
+const { coverageState, gapsFor, noveltyByAgent } = await import("./coverage.mjs");
+const { seedPriorCoverage, rolePrompt, ROLES } = await import("./swarm.mjs");
 
 const NOW = Date.now();
 const HOUR = 60 * 60 * 1000;
@@ -94,6 +96,9 @@ check("the handoff keeps no report text and no evidence excerpt",
   handoffFile.advice === undefined
   && handoffFile.findings.every((f) => f.observed === undefined && Object.keys(f).sort().join(",") === "endpoint,n,severity,status,title"),
   JSON.stringify({ keys: Object.keys(handoffFile), findingKeys: Object.keys(handoffFile.findings[0] || {}) }));
+check("the handoff remembers the mode and depth of the previous run",
+  handoffFile.mode === "pentest" && handoffFile.aggressive === false,
+  JSON.stringify({ mode: handoffFile.mode, aggressive: handoffFile.aggressive }));
 fs.rmSync(SRC, { recursive: true, force: true }); // what the worker does after sealing the report
 
 // ---------- the next run on the same host ----------
@@ -114,11 +119,14 @@ check("priorPayload carries the tested areas from the coverage map",
 check("priorPayload carries the tested notes", prior?.tested?.length === 25 && prior?.testedCount === 25, String(prior?.tested?.length));
 
 const context = priorContext("klant.example", "run-next");
-check("priorContext names the previous scan and tells the agent to avoid repeating work",
+check("priorContext names the previous run and its depth, and tells the agent to go further, not skip",
   context.includes("## Previous engagement on this same target")
   && context.includes("scan run-prev on klant.example")
-  && /avoid repeating work/.test(context),
-  context.slice(0, 260));
+  && /mode pentest \(active\)/.test(context)
+  && /go further than the previous run, not to skip areas/.test(context)
+  && /Test those cells better, not again/.test(context)
+  && /a clean first pass is not proof that the area is clean/.test(context),
+  context.split("\n").slice(0, 7).join(" | "));
 check("priorContext lists all 25 previous findings",
   context.includes("Known findings from the previous run (25 in total)")
   && context.includes("Bevinding nummer 2 op de site") && context.includes("Bevinding nummer 25 op de site"),
@@ -225,6 +233,77 @@ check("a run without coverage still hands off its findings, and keeps no advice"
 check("writeHandoff returns null when there is no scan to keep",
   writeHandoff(path.join(SCRATCH, "bestaat-niet"), { lang: "nl" }) === null,
   "expected null for a missing scan directory");
+
+// ---------- a read-only previous run asks an active run to test those cells deeper ----------
+const RECON = path.join(SCANS, "run-recon");
+fs.mkdirSync(RECON, { recursive: true });
+writeJson(path.join(RECON, "scan.json"), { id: "run-recon", host: "recon.example", url: "https://recon.example/", status: "COMPLETE", mode: "recon", aggressive: false, startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR });
+writeJson(path.join(RECON, "findings.json"), { findings: [{ title: "Recon-bevinding", severity: "low", status: "SUSPECTED", endpoint: "GET /x" }], tested: [] });
+writeHandoff(RECON, { lang: "nl" });
+fs.rmSync(RECON, { recursive: true, force: true });
+const reconToPentest = priorContext("recon.example", "next", undefined, { mode: "pentest", aggressive: false });
+const reconToRecon = priorContext("recon.example", "next", undefined, { mode: "recon", aggressive: false });
+check("a read-only previous run + an active current run tells the lane to test those cells deeper",
+  /previous run was a read-only Quick scan/.test(reconToPentest)
+  && /test those cells deeper first/.test(reconToPentest)
+  && /mode recon \(read-only\)/.test(reconToPentest)
+  && !/previous run was a read-only Quick scan/.test(reconToRecon),
+  JSON.stringify({ toPentest: /previous run was a read-only Quick scan/.test(reconToPentest), toRecon: /previous run was a read-only Quick scan/.test(reconToRecon) }));
+
+// ---------- the previous run's tested surface comes back as gaps to go deeper on ----------
+const SEED = path.join(SCANS, "coverage-seed-test");
+fs.mkdirSync(SEED, { recursive: true });
+fs.writeFileSync(path.join(SEED, "coverage.jsonl"), "");
+const seedPrior = priorPayload("klant.example", "next"); // handoff: 3 routes; done: /admin/alerts authz-bypass + idor, /api/subscriber api-auth
+const seededRows = seedPriorCoverage(SEED, seedPrior);
+const seededState = coverageState(fs.readFileSync(path.join(SEED, "coverage.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)));
+const authzGaps = gapsFor(seededState, "authz", 24);
+const triedGaps = authzGaps.filter((gap) => gap.triedBefore);
+const freshGaps = authzGaps.filter((gap) => !gap.triedBefore);
+check("seedPriorCoverage brings the previous routes and tested cells into this run's map",
+  seededRows === 6 && seededState.routes.size === 3 && seededState.cells.size === 3,
+  JSON.stringify({ seededRows, routes: seededState.routes.size, cells: seededState.cells.size }));
+check("previously tested cells stay in the gaps (tried before, to go deeper) and fresh cells come first",
+  triedGaps.length === 2
+  && triedGaps.some((gap) => gap.route === "/admin/alerts" && gap.class === "idor")
+  && triedGaps.some((gap) => gap.route === "/admin/alerts" && gap.class === "authz-bypass")
+  && freshGaps.length === 13
+  && authzGaps.findIndex((gap) => gap.triedBefore) > authzGaps.map((gap) => gap.triedBefore).lastIndexOf(false),
+  JSON.stringify({ total: authzGaps.length, tried: triedGaps.map((gap) => `${gap.route}#${gap.class}`), fresh: freshGaps.length }));
+check("a tried-before cell counts as done only when this run marks it done with its own evidence",
+  (() => {
+    const after = coverageState([
+      ...fs.readFileSync(path.join(SEED, "coverage.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)),
+      { op: "done", route: "/admin/alerts", class: "idor", agent: "authz-r9", evidence: "GET /admin/alerts 200 with customer rows" },
+    ]);
+    const gapsAfter = gapsFor(after, "authz", 24);
+    return !gapsAfter.some((gap) => gap.route === "/admin/alerts" && gap.class === "idor")
+      && gapsAfter.some((gap) => gap.route === "/admin/alerts" && gap.class === "authz-bypass" && gap.triedBefore);
+  })(),
+  "marking a tried-before cell done did not clear it from the gaps");
+check("going deeper on a tried-before cell is not counted as new surface in the novelty scoreboard",
+  (() => {
+    const rows = fs.readFileSync(path.join(SEED, "coverage.jsonl"), "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
+    const novelty = noveltyByAgent([
+      ...rows,
+      { op: "claim", route: "/admin/alerts", class: "idor", agent: "authz-r9" },
+      { op: "claim", route: "/admin/alerts", class: "privilege", agent: "authz-r9" },
+    ]);
+    return novelty["authz-r9"] === 1;
+  })(),
+  "prior cells were counted as novelty");
+check("the lane prompt shows fresh cells and tried-before cells (go deeper) separately",
+  (() => {
+    const authz = ROLES.find((role) => role.id === "authz");
+    const prompt = rolePrompt(authz, { url: "https://klant.example/", host: "klant.example", mode: "pentest", aggressive: false, sliceUsd: 1, history: "", scanDir: SEED, gaps: authzGaps, pass: null });
+    return prompt.includes("Cells nobody has tested yet.")
+      && prompt.includes("Cells the previous run tried once: do not skip them")
+      && prompt.includes("- /admin/alerts - idor (tried before; go deeper)")
+      && prompt.includes("- /admin/alerts - privilege")
+      && !prompt.includes("Untested surface for your lens");
+  })(),
+  "lane prompt misses the fresh/tried split");
+fs.rmSync(SEED, { recursive: true, force: true });
 
 // ---------- a big run: every section survives the prompt budget ----------
 const BIG = path.join(SCANS, "run-groot");
