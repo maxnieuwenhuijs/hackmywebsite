@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Iepriekšējā ziņojuma konteksts (neobligāti)",
         "note": "Tavs nākamais tests var saņemt iepriekšējā ziņojuma atradumus, ieteikumus un robežas. Ziņojums tiek atvērts tikai tavā pārlūkā; mēs to nevaram izlasīt un šo kontekstu neglabājam. Var izmantot tikai ziņojumu, kas nav vecāks par 90 dienām.",
-        "keyHelp": "Ievadi ziņojuma atslēgu (rk_…) vai ielādē atjaunošanas failu.",
         "fetch": "Iegūt kontekstu no ziņojuma",
         "uploadLabel": "Vai augšupielādē lejupielādēto ziņojumu (.html)",
         "noReport": "Pēdējo 90 dienu laikā nav aizzīmogota ziņojuma par tavu iepriekšējo testu. Tā vietā vari augšupielādēt lejupielādētu ziņojumu.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Šis fails nav hackmywebsite.ai ziņojums.",
           "wrongHost": "Šis ziņojums ir par {host}, nevis par {domain}.",
-          "tooOld": "Šis ziņojums ir vecāks par 90 dienām; tā kontekstu vairs nevar izmantot."
-        }
+          "tooOld": "Šis ziņojums ir vecāks par 90 dienām; tā kontekstu vairs nevar izmantot.",
+          "wrongCode": "Šis saņemšanas kods nav pareizs.",
+          "keyUnavailable": "Šī ziņojuma atslēgu šeit nevar atvērt. Augšupielādē ziņojumu vai pieprasi jaunu kodu."
+        },
+        "codeLabel": "Saņemšanas kods",
+        "codeHelp": "Saņemšanas kods no e-pasta par tavu iepriekšējo ziņojumu, piemēram, 2GM5-678H-8H5J. Pazaudēji? Pieprasi jaunu kodu iepriekšējā testa lapā."
       }
     },
     "orders": {

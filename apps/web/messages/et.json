@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Eelmise aruande kontekst (valikuline)",
         "note": "Sinu järgmine test võib saada eelmise aruande leiud, soovitused ja piirid. Aruanne avatakse ainult sinu brauseris; me ei saa seda lugeda ja ei säilita seda konteksti. Kasutada saab ainult kuni 90 päeva vanust aruannet.",
-        "keyHelp": "Sisesta aruande võti (rk_…) või laadi taastamisfail.",
         "fetch": "Hangi kontekst aruandest",
         "uploadLabel": "Või laadi üles aruanne, mille alla laadisid (.html)",
         "noReport": "Viimase 90 päeva jooksul ei ole sinu eelmise testi pitseeritud aruannet. Võid selle asemel üles laadida alla laaditud aruande.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "See fail ei ole hackmywebsite.ai aruanne.",
           "wrongHost": "See aruanne on saidi {host} kohta, mitte {domain}.",
-          "tooOld": "See aruanne on vanem kui 90 päeva; selle konteksti ei saa enam kasutada."
-        }
+          "tooOld": "See aruanne on vanem kui 90 päeva; selle konteksti ei saa enam kasutada.",
+          "wrongCode": "See vastuvõtukood ei ole õige.",
+          "keyUnavailable": "Selle aruande võtit ei saa siin avada. Laadi aruanne üles või küsi uus kood."
+        },
+        "codeLabel": "Vastuvõtukood",
+        "codeHelp": "Eelmise aruande kohta saadetud e-kirja vastuvõtukood, näiteks 2GM5-678H-8H5J. Kaotasid selle? Küsi uus kood eelmise testi lehel."
       }
     },
     "orders": {

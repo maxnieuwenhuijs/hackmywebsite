@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Context uit je vorige rapport (optioneel)",
         "note": "Je volgende test kan de bevindingen, het advies en de grenzen van je vorige rapport meekrijgen. Het rapport wordt alleen in je browser geopend; wij kunnen het niet lezen en bewaren deze context niet. Alleen een rapport van maximaal 90 dagen oud kan gebruikt worden.",
-        "keyHelp": "Voer je rapportsleutel in (rk_…) of laad je herstelkit-bestand.",
         "fetch": "Context halen uit rapport",
         "uploadLabel": "Of upload het rapport dat je hebt gedownload (.html)",
         "noReport": "Er is geen verzegeld rapport van je vorige test binnen 90 dagen. Je kunt wel een gedownload rapport uploaden.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Dit bestand is geen rapport van hackmywebsite.ai.",
           "wrongHost": "Dit rapport gaat over {host}, niet over {domain}.",
-          "tooOld": "Dit rapport is ouder dan 90 dagen; de context kan niet meer gebruikt worden."
-        }
+          "tooOld": "Dit rapport is ouder dan 90 dagen; de context kan niet meer gebruikt worden.",
+          "wrongCode": "Deze ophaalcode is niet correct.",
+          "keyUnavailable": "De rapportsleutel van dit rapport kan hier niet worden geopend. Upload het rapport in plaats daarvan, of vraag een nieuwe code aan."
+        },
+        "codeLabel": "Ophaalcode",
+        "codeHelp": "De ophaalcode uit de e-mail over je vorige rapport, bijvoorbeeld 2GM5-678H-8H5J. Kwijt? Vraag een nieuwe code aan op de pagina van je vorige test."
       }
     },
     "orders": {

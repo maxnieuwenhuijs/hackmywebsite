@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontekst fra den forrige rapporten din (valgfritt)",
         "note": "Den neste testen din kan få funnene, rådene og grensene fra den forrige rapporten. Rapporten åpnes bare i nettleseren din; vi kan ikke lese den og lagrer ikke denne konteksten. Bare en rapport som er høyst 90 dager gammel kan brukes.",
-        "keyHelp": "Skriv inn rapportnøkkelen (rk_…) eller last opp gjenopprettingsfilen.",
         "fetch": "Hent kontekst fra rapport",
         "uploadLabel": "Eller last opp rapporten du lastet ned (.html)",
         "noReport": "Det finnes ingen forseglet rapport fra den forrige testen din innen 90 dager. Du kan laste opp en nedlastet rapport i stedet.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Denne filen er ikke en rapport fra hackmywebsite.ai.",
           "wrongHost": "Denne rapporten handler om {host}, ikke om {domain}.",
-          "tooOld": "Denne rapporten er eldre enn 90 dager; konteksten kan ikke lenger brukes."
-        }
+          "tooOld": "Denne rapporten er eldre enn 90 dager; konteksten kan ikke lenger brukes.",
+          "wrongCode": "Denne hentekoden er ikke riktig.",
+          "keyUnavailable": "Rapportnøkkelen til denne rapporten kan ikke åpnes her. Last opp rapporten i stedet, eller be om en ny kode."
+        },
+        "codeLabel": "Hentekode",
+        "codeHelp": "Hentekoden fra e-posten om den forrige rapporten, for eksempel 2GM5-678H-8H5J. Mistet den? Be om en ny kode på siden for den forrige testen."
       }
     },
     "orders": {

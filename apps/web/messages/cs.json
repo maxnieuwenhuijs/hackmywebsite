@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontext z vaší předchozí zprávy (volitelné)",
         "note": "Váš další test může převzít zjištění, doporučení a limity z vaší předchozí zprávy. Zpráva se otevírá jen ve vašem prohlížeči; nemůžeme ji přečíst a tento kontext neukládáme. Použít lze jen zprávu starou nejvýše 90 dní.",
-        "keyHelp": "Zadejte klíč zprávy (rk_…) nebo načtěte soubor pro obnovu.",
         "fetch": "Získat kontext ze zprávy",
         "uploadLabel": "Nebo nahrajte zprávu, kterou jste stáhli (.html)",
         "noReport": "V posledních 90 dnech není zapečetěná zpráva z vašeho předchozího testu. Můžete nahrát staženou zprávu.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Tento soubor není zpráva hackmywebsite.ai.",
           "wrongHost": "Tato zpráva je o {host}, ne o {domain}.",
-          "tooOld": "Tato zpráva je starší než 90 dní; její kontext už nelze použít."
-        }
+          "tooOld": "Tato zpráva je starší než 90 dní; její kontext už nelze použít.",
+          "wrongCode": "Tento kód vyzvednutí není správný.",
+          "keyUnavailable": "Klíč této zprávy zde nelze otevřít. Nahrajte zprávu nebo požádejte o nový kód."
+        },
+        "codeLabel": "Kód vyzvednutí",
+        "codeHelp": "Kód vyzvednutí z e-mailu o vaší předchozí zprávě, například 2GM5-678H-8H5J. Ztratili jste ho? Požádejte o nový kód na stránce předchozího testu."
       }
     },
     "orders": {

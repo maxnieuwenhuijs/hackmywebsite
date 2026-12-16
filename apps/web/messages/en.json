@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Context from your previous report (optional)",
         "note": "Your next test can receive the findings, the advice and the limits of your previous report. The report is opened only in your browser; we cannot read it and we do not keep this context. Only a report of up to 90 days old can be used.",
-        "keyHelp": "Enter your report key (rk_…) or load your recovery kit file.",
         "fetch": "Get context from report",
         "uploadLabel": "Or upload the report you downloaded (.html)",
         "noReport": "There is no sealed report of your previous test within 90 days. You can upload a downloaded report instead.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "This file is not a hackmywebsite.ai report.",
           "wrongHost": "This report is about {host}, not about {domain}.",
-          "tooOld": "This report is older than 90 days; its context can no longer be used."
-        }
+          "tooOld": "This report is older than 90 days; its context can no longer be used.",
+          "wrongCode": "This pickup code is not correct.",
+          "keyUnavailable": "The report key of this report cannot be opened here. Upload the report instead, or request a new code."
+        },
+        "codeLabel": "Pickup code",
+        "codeHelp": "The pickup code from the email about your previous report, for example 2GM5-678H-8H5J. Lost it? Request a new code on the page of your previous test."
       }
     },
     "orders": {

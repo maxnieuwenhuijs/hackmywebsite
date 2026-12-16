@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Önceki raporunuzun bağlamı (isteğe bağlı)",
         "note": "Bir sonraki testiniz önceki raporunuzun bulgularını, önerilerini ve sınırlarını alabilir. Rapor yalnızca tarayıcınızda açılır; biz okuyamayız ve bu bağlamı saklamayız. Yalnızca en fazla 90 günlük bir rapor kullanılabilir.",
-        "keyHelp": "Rapor anahtarınızı (rk_…) girin veya kurtarma dosyanızı yükleyin.",
         "fetch": "Rapordan bağlam al",
         "uploadLabel": "Veya indirdiğiniz raporu yükleyin (.html)",
         "noReport": "Son 90 gün içinde önceki testinize ait mühürlü bir rapor yok. Bunun yerine indirilmiş bir rapor yükleyebilirsiniz.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Bu dosya bir hackmywebsite.ai raporu değil.",
           "wrongHost": "Bu rapor {host} hakkında, {domain} hakkında değil.",
-          "tooOld": "Bu rapor 90 günden eski; bağlamı artık kullanılamaz."
-        }
+          "tooOld": "Bu rapor 90 günden eski; bağlamı artık kullanılamaz.",
+          "wrongCode": "Bu teslim alma kodu doğru değil.",
+          "keyUnavailable": "Bu raporun anahtarı burada açılamıyor. Raporu yükleyin veya yeni bir kod isteyin."
+        },
+        "codeLabel": "Teslim alma kodu",
+        "codeHelp": "Önceki raporunuzla ilgili e-postadaki teslim alma kodu, örneğin 2GM5-678H-8H5J. Kaybettiniz mi? Önceki testinizin sayfasından yeni bir kod isteyin."
       }
     },
     "orders": {

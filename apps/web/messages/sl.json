@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontekst iz tvojega prejšnjega poročila (neobvezno)",
         "note": "Tvoj naslednji preizkus lahko dobi ugotovitve, nasvete in meje tvojega prejšnjega poročila. Poročilo se odpre samo v tvojem brskalniku; ne moremo ga prebrati in tega konteksta ne hranimo. Uporabiti je mogoče le poročilo, staro največ 90 dni.",
-        "keyHelp": "Vnesi ključ poročila (rk_…) ali naloži datoteko za obnovitev.",
         "fetch": "Pridobi kontekst iz poročila",
         "uploadLabel": "Ali naloži poročilo, ki si ga prenesel (.html)",
         "noReport": "V zadnjih 90 dneh ni zapečatenega poročila tvojega prejšnjega preizkusa. Lahko naložiš preneseno poročilo.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Ta datoteka ni poročilo hackmywebsite.ai.",
           "wrongHost": "To poročilo govori o {host}, ne o {domain}.",
-          "tooOld": "To poročilo je staro več kot 90 dni; njegovega konteksta ni več mogoče uporabiti."
-        }
+          "tooOld": "To poročilo je staro več kot 90 dni; njegovega konteksta ni več mogoče uporabiti.",
+          "wrongCode": "Ta koda za prevzem ni pravilna.",
+          "keyUnavailable": "Ključa tega poročila tu ni mogoče odpreti. Naloži poročilo ali zaprosi za novo kodo."
+        },
+        "codeLabel": "Koda za prevzem",
+        "codeHelp": "Koda za prevzem iz e-pošte o tvojem prejšnjem poročilu, na primer 2GM5-678H-8H5J. Izgubil? Na strani prejšnjega preizkusa zaprosi za novo kodo."
       }
     },
     "orders": {

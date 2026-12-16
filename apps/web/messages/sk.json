@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontext z vášho predchádzajúceho reportu (voliteľné)",
         "note": "Váš ďalší test môže prevziať zistenia, odporúčania a limity z vášho predchádzajúceho reportu. Report sa otvára len vo vašom prehliadači; nemôžeme ho prečítať a tento kontext neukladáme. Použiť možno len report starý najviac 90 dní.",
-        "keyHelp": "Zadajte kľúč reportu (rk_…) alebo načítajte súbor na obnovu.",
         "fetch": "Získať kontext z reportu",
         "uploadLabel": "Alebo nahrajte report, ktorý ste stiahli (.html)",
         "noReport": "Za posledných 90 dní nie je zapečatený report z vášho predchádzajúceho testu. Môžete nahrať stiahnutý report.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Tento súbor nie je report hackmywebsite.ai.",
           "wrongHost": "Tento report je o {host}, nie o {domain}.",
-          "tooOld": "Tento report je starší ako 90 dní; jeho kontext sa už nedá použiť."
-        }
+          "tooOld": "Tento report je starší ako 90 dní; jeho kontext sa už nedá použiť.",
+          "wrongCode": "Tento kód vyzdvihnutia nie je správny.",
+          "keyUnavailable": "Kľúč tejto správy sa tu nedá otvoriť. Nahrajte správu alebo požiadajte o nový kód."
+        },
+        "codeLabel": "Kód vyzdvihnutia",
+        "codeHelp": "Kód vyzdvihnutia z e-mailu o vašej predchádzajúcej správe, napríklad 2GM5-678H-8H5J. Stratili ste ho? Požiadajte o nový kód na stránke predchádzajúceho testu."
       }
     },
     "orders": {

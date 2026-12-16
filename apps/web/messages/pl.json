@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontekst z poprzedniego raportu (opcjonalnie)",
         "note": "Następny test może otrzymać ustalenia, zalecenia i ograniczenia z poprzedniego raportu. Raport jest otwierany tylko w Twojej przeglądarce; nie możemy go odczytać i nie przechowujemy tego kontekstu. Użyć można tylko raportu nie starszego niż 90 dni.",
-        "keyHelp": "Wpisz klucz raportu (rk_…) lub wczytaj plik odzyskiwania.",
         "fetch": "Pobierz kontekst z raportu",
         "uploadLabel": "Albo prześlij raport, który pobrałeś (.html)",
         "noReport": "Brak zapieczętowanego raportu z poprzedniego testu w ciągu 90 dni. Możesz przesłać pobrany raport.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Ten plik nie jest raportem hackmywebsite.ai.",
           "wrongHost": "Ten raport dotyczy {host}, a nie {domain}.",
-          "tooOld": "Ten raport ma ponad 90 dni; jego kontekstu nie można już użyć."
-        }
+          "tooOld": "Ten raport ma ponad 90 dni; jego kontekstu nie można już użyć.",
+          "wrongCode": "Ten kod odbioru jest nieprawidłowy.",
+          "keyUnavailable": "Klucza tego raportu nie można tu otworzyć. Prześlij raport albo poproś o nowy kod."
+        },
+        "codeLabel": "Kod odbioru",
+        "codeHelp": "Kod odbioru z e-maila o poprzednim raporcie, na przykład 2GM5-678H-8H5J. Zgubiony? Poproś o nowy kod na stronie poprzedniego testu."
       }
     },
     "orders": {

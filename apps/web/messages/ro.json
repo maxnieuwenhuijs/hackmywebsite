@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Context din raportul tău anterior (opțional)",
         "note": "Următorul tău test poate primi constatările, sfaturile și limitele raportului tău anterior. Raportul se deschide doar în browserul tău; noi nu îl putem citi și nu păstrăm acest context. Se poate folosi doar un raport de cel mult 90 de zile.",
-        "keyHelp": "Introdu cheia raportului (rk_…) sau încarcă fișierul de recuperare.",
         "fetch": "Obține context din raport",
         "uploadLabel": "Sau încarcă raportul pe care l-ai descărcat (.html)",
         "noReport": "Nu există niciun raport sigilat al testului tău anterior în ultimele 90 de zile. Poți încărca în schimb un raport descărcat.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Acest fișier nu este un raport hackmywebsite.ai.",
           "wrongHost": "Acest raport este despre {host}, nu despre {domain}.",
-          "tooOld": "Acest raport are peste 90 de zile; contextul său nu mai poate fi folosit."
-        }
+          "tooOld": "Acest raport are peste 90 de zile; contextul său nu mai poate fi folosit.",
+          "wrongCode": "Acest cod de ridicare nu este corect.",
+          "keyUnavailable": "Cheia acestui raport nu poate fi deschisă aici. Încarcă raportul sau cere un cod nou."
+        },
+        "codeLabel": "Cod de ridicare",
+        "codeHelp": "Codul de ridicare din e-mailul despre raportul tău anterior, de exemplu 2GM5-678H-8H5J. L-ai pierdut? Cere un cod nou pe pagina testului tău anterior."
       }
     },
     "orders": {

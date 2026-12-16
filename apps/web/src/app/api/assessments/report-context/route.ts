@@ -7,14 +7,14 @@ import { requestMetaFrom } from "@/lib/request-meta";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-// POST /api/assessments/report-context with { runId, keyId }.
+// POST /api/assessments/report-context with { domainId, code }.
 //
-// The signed-in owner of the run asks for the sealed report of an earlier test on the new-test form,
-// so their browser can open it with the passphrase and take the context out of it. The passphrase
-// is never sent; nothing is decrypted here. The response carries the ciphertext and the wrapped
-// private key of the key id the customer typed (when the account has it), the same material the
-// delivery page hands to the owner. Only a report of at most 90 days old is handed out; every
-// request is audit-logged (report.context).
+// The signed-in owner asks for the sealed report of an earlier test on the new-test form, so their
+// browser can open it with their passphrase and take the context out of it. The code is the pickup
+// code from the email about that report; it is checked against the delivery codes of the reports of
+// that domain that are still there (90 days) and does not count as a download. The passphrase is
+// never sent; nothing is decrypted here. The response carries the ciphertext and the wrapped private
+// key of the key the report was sealed to. Every request is audit-logged (report.context).
 export async function POST(request: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -34,13 +34,13 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ error: "Invalid body" }, { status: 400 });
   }
-  const input = body as { runId?: unknown; keyId?: unknown };
+  const input = body as { domainId?: unknown; code?: unknown };
   const meta = requestMetaFrom(request);
   try {
     const result = await reportContextSource({
       user: { id: user.id, email: user.email ?? null },
-      runId: String(input.runId ?? ""),
-      keyId: String(input.keyId ?? ""),
+      domainId: String(input.domainId ?? ""),
+      code: String(input.code ?? ""),
       ip: meta.ip,
       userAgent: meta.userAgent,
     });

@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontext aus deinem vorherigen Bericht (optional)",
         "note": "Dein nächster Test kann die Befunde, die Empfehlungen und die Grenzen deines vorherigen Berichts übernehmen. Der Bericht wird nur in deinem Browser geöffnet; wir können ihn nicht lesen und speichern diesen Kontext nicht. Nur ein Bericht, der höchstens 90 Tage alt ist, kann verwendet werden.",
-        "keyHelp": "Gib deinen Berichtsschlüssel ein (rk_…) oder lade deine Wiederherstellungsdatei.",
         "fetch": "Kontext aus Bericht holen",
         "uploadLabel": "Oder lade den heruntergeladenen Bericht hoch (.html)",
         "noReport": "Es gibt keinen versiegelten Bericht deines vorherigen Tests innerhalb von 90 Tagen. Du kannst stattdessen einen heruntergeladenen Bericht hochladen.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Diese Datei ist kein Bericht von hackmywebsite.ai.",
           "wrongHost": "Dieser Bericht handelt von {host}, nicht von {domain}.",
-          "tooOld": "Dieser Bericht ist älter als 90 Tage; sein Kontext kann nicht mehr verwendet werden."
-        }
+          "tooOld": "Dieser Bericht ist älter als 90 Tage; sein Kontext kann nicht mehr verwendet werden.",
+          "wrongCode": "Dieser Abholcode ist nicht korrekt.",
+          "keyUnavailable": "Der Berichtsschlüssel dieses Berichts kann hier nicht geöffnet werden. Lade stattdessen den Bericht hoch oder fordere einen neuen Code an."
+        },
+        "codeLabel": "Abholcode",
+        "codeHelp": "Der Abholcode aus der E-Mail über deinen vorherigen Bericht, zum Beispiel 2GM5-678H-8H5J. Verloren? Fordere auf der Seite deines vorherigen Tests einen neuen Code an."
       }
     },
     "orders": {

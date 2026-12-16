@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Kontextus az előző jelentésből (opcionális)",
         "note": "A következő teszted megkaphatja az előző jelentésed megállapításait, tanácsait és korlátait. A jelentés csak a böngésződben nyílik meg; nem tudjuk elolvasni, és ezt a kontextust nem tároljuk. Csak legfeljebb 90 napos jelentés használható.",
-        "keyHelp": "Add meg a jelentés kulcsát (rk_…) vagy töltsd fel a helyreállítási fájlt.",
         "fetch": "Kontextus kérése a jelentésből",
         "uploadLabel": "Vagy töltsd fel a letöltött jelentést (.html)",
         "noReport": "Az elmúlt 90 napban nincs lezárt jelentés az előző tesztedről. Helyette feltölthetsz egy letöltött jelentést.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Ez a fájl nem a hackmywebsite.ai jelentése.",
           "wrongHost": "Ez a jelentés a(z) {host} oldalról szól, nem a(z) {domain} oldalról.",
-          "tooOld": "Ez a jelentés több mint 90 napos; a kontextusa már nem használható."
-        }
+          "tooOld": "Ez a jelentés több mint 90 napos; a kontextusa már nem használható.",
+          "wrongCode": "Ez az átvételi kód nem megfelelő.",
+          "keyUnavailable": "Ennek a jelentésnek a kulcsa itt nem nyitható meg. Töltsd fel a jelentést, vagy kérj új kódot."
+        },
+        "codeLabel": "Átvételi kód",
+        "codeHelp": "Az előző jelentésről szóló e-mailben található átvételi kód, például 2GM5-678H-8H5J. Elveszett? Kérj új kódot az előző teszt oldalán."
       }
     },
     "orders": {

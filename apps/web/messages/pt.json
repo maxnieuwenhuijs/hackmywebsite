@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Contexto do seu relatório anterior (opcional)",
         "note": "O seu próximo teste pode receber as conclusões, os conselhos e os limites do seu relatório anterior. O relatório é aberto apenas no seu navegador; não conseguimos lê-lo e não guardamos este contexto. Só pode ser usado um relatório com até 90 dias.",
-        "keyHelp": "Introduza a sua chave de relatório (rk_…) ou carregue o ficheiro de recuperação.",
         "fetch": "Obter contexto do relatório",
         "uploadLabel": "Ou carregue o relatório que descarregou (.html)",
         "noReport": "Não há nenhum relatório selado do seu teste anterior nos últimos 90 dias. Pode carregar um relatório descarregado.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Este ficheiro não é um relatório da hackmywebsite.ai.",
           "wrongHost": "Este relatório é sobre {host}, não sobre {domain}.",
-          "tooOld": "Este relatório tem mais de 90 dias; o seu contexto já não pode ser usado."
-        }
+          "tooOld": "Este relatório tem mais de 90 dias; o seu contexto já não pode ser usado.",
+          "wrongCode": "Este código de levantamento não está correto.",
+          "keyUnavailable": "A chave deste relatório não pode ser aberta aqui. Carregue o relatório ou peça um novo código."
+        },
+        "codeLabel": "Código de levantamento",
+        "codeHelp": "O código de levantamento do e-mail sobre o seu relatório anterior, por exemplo 2GM5-678H-8H5J. Perdeu-o? Peça um novo código na página do seu teste anterior."
       }
     },
     "orders": {

@@ -19,6 +19,7 @@ import {
   NEW_KEY_MODULUS_BITS,
   bundleStorageKey,
   createDeliveryCode,
+  normalizeDeliveryCode,
   createDeliveryId,
   deliveryCodeMatches,
   deriveDeliveryToken,
@@ -255,48 +256,75 @@ export type ReportContextSourceResult =
       run: { id: string; host: string; finishedAt: string | null };
     };
   }
-  | { ok: false; status: 400 | 403 | 404 | 410; reason: "invalid" | "not_owner" | "no_report" | "expired" | "key_mismatch" | "damaged"; error: string };
+  | { ok: false; status: 400 | 403 | 404 | 410; reason: "invalid" | "not_owner" | "no_report" | "wrong_code" | "damaged"; error: string };
 
 /**
- * The sealed report of one of the customer's earlier runs, for the context block on the new-test
- * form. The browser opens it locally with the passphrase (and the key of the key id the customer
- * named or the recovery kit they loaded) and takes the context out of it; the portal itself never
- * decrypts anything here. The owner is signed in and the report is at most 90 days old; the
- * response is the same ciphertext the delivery page hands out, plus the wrapped key of that key id
- * when the account has it, so the browser can unwrap it with the passphrase. Audit-logged.
+ * The sealed report of one of the customer's earlier tests on a domain, for the context block on
+ * the new-test form.
+ *
+ * The customer types the pickup code from the email about that report and their passphrase. The
+ * code is checked here against the delivery codes of the reports of that domain that are still
+ * there (90 days after the run): the same code as on the delivery page, but it stays usable for
+ * this as long as the report exists and it does not count as a download. The report is handed out
+ * as ciphertext with the wrapped key of the key it was sealed to; the browser opens it locally with
+ * the passphrase. The passphrase is never sent and nothing is decrypted here. Audit-logged.
  */
 export async function reportContextSource(input: {
   user: { id: string; email: string | null };
-  runId: string;
-  keyId: string;
+  domainId: string;
+  code: string;
   ip: string | null;
   userAgent: string | null;
 }): Promise<ReportContextSourceResult> {
-  const runId = String(input.runId || "").trim();
-  const keyId = String(input.keyId || "").trim();
+  const domainId = String(input.domainId || "").trim();
+  const code = String(input.code || "").trim();
   const invalid = (error: string): ReportContextSourceResult => ({ ok: false, status: 400, reason: "invalid", error });
-  if (!/^[a-z0-9]{8,64}$/i.test(runId)) return invalid("Run not found");
-  if (!/^rk_[a-z0-9]{6,64}$/i.test(keyId)) return invalid("Enter the report key (rk_…) or load your recovery kit");
+  if (!/^[a-z0-9]{8,64}$/i.test(domainId)) return invalid("Domain not found");
+  if (!normalizeDeliveryCode(code)) return { ok: false, status: 400, reason: "wrong_code", error: "Enter the pickup code from the email about the report" };
 
-  const run = await prisma.run.findUnique({
-    where: { id: runId },
-    select: { id: true, userId: true, host: true, status: true, finishedAt: true },
-  });
-  if (!run || run.userId !== input.user.id) return { ok: false, status: 404, reason: "not_owner", error: "This report is not in your account" };
-  if (!runHasReport(run.status)) return { ok: false, status: 410, reason: "no_report", error: "This run has no report" };
-  const bundle = await prisma.reportBundle.findUnique({ where: { runId: run.id } });
-  if (!bundle) return { ok: false, status: 410, reason: "no_report", error: "This run has no report" };
-  // The same window as the report itself: 90 days after the run. Older reports are gone anyway.
+  const domain = await prisma.domain.findFirst({ where: { id: domainId, userId: input.user.id }, select: { id: true, hostname: true } });
+  if (!domain) return { ok: false, status: 404, reason: "not_owner", error: "This domain is not in your account" };
+
+  // The reports of this domain that are still there: 90 days after the run, like retention.
   const cutoff = new Date(Date.now() - REPORT_RETENTION_DAYS * DAY);
-  if (bundle.createdAt < cutoff || (run.finishedAt && run.finishedAt < cutoff)) {
-    return { ok: false, status: 410, reason: "expired", error: "This report is older than 90 days" };
+  const runs = await prisma.run.findMany({
+    where: {
+      userId: input.user.id,
+      domainId: domain.id,
+      status: { in: ["COMPLETE", "PARTIAL"] },
+      OR: [{ finishedAt: { gte: cutoff } }, { finishedAt: null, createdAt: { gte: cutoff } }],
+    },
+    orderBy: [{ finishedAt: "desc" }, { createdAt: "desc" }],
+    select: { id: true, host: true, finishedAt: true, createdAt: true },
+    take: 25,
+  });
+  type ReportRow = {
+    run: (typeof runs)[number];
+    bundle: { id: string; keyId: string; storageKey: string; sha256: string; bytes: number; envelope: unknown; createdAt: Date };
+  };
+  const reports: ReportRow[] = [];
+  for (const run of runs) {
+    const bundle = await prisma.reportBundle.findUnique({ where: { runId: run.id } });
+    if (bundle && bundle.createdAt >= cutoff) reports.push({ run, bundle });
   }
-  if (bundle.keyId !== keyId) return { ok: false, status: 403, reason: "key_mismatch", error: "This report is sealed to another report key" };
-  const stored = await readBundleCiphertext(bundle);
+  if (!reports.length) return { ok: false, status: 410, reason: "no_report", error: "There is no report of this domain within 90 days" };
+
+  const pepper = deliveryPepper();
+  let matched: ReportRow | null = null;
+  for (const report of reports) {
+    const codes = await prisma.deliveryCode.findMany({ where: { bundleId: report.bundle.id, userId: input.user.id }, select: { codeHmac: true } });
+    if (codes.some((row) => deliveryCodeMatches(code, row.codeHmac, pepper))) {
+      matched = report;
+      break;
+    }
+  }
+  if (!matched) return { ok: false, status: 403, reason: "wrong_code", error: "That pickup code is not correct" };
+
+  const stored = await readBundleCiphertext(matched.bundle);
   if (!stored.ok) return { ok: false, status: 410, reason: "damaged", error: "The stored report could not be read" };
 
   let key: { keyId: string; publicKeySpki: string; encryptedPrivateKey: string; kdfSalt: string; kdfIters: number; retired: boolean } | null = null;
-  const owned = await prisma.userKey.findFirst({ where: { keyId: bundle.keyId, userId: input.user.id } });
+  const owned = await prisma.userKey.findFirst({ where: { keyId: matched.bundle.keyId, userId: input.user.id } });
   if (owned?.encryptedPrivateKey && owned.kdfSalt && owned.kdfIters) {
     key = {
       keyId: owned.keyId,
@@ -311,9 +339,9 @@ export async function reportContextSource(input: {
   await audit({
     actor: customerActor(input.user.email),
     action: "report.context",
-    target: `run:${run.id}`,
+    target: `run:${matched.run.id}`,
     userId: input.user.id,
-    meta: { keyId: bundle.keyId, host: run.host, hasKey: Boolean(key) },
+    meta: { keyId: matched.bundle.keyId, host: matched.run.host, via: "code", hasKey: Boolean(key) },
     ip: input.ip,
     userAgent: input.userAgent,
   }).catch((error) => console.error("[report-context] audit", error));
@@ -321,13 +349,13 @@ export async function reportContextSource(input: {
   return {
     ok: true,
     body: {
-      envelope: bundle.envelope,
+      envelope: matched.bundle.envelope,
       ciphertext: stored.ciphertext.toString("base64"),
-      sha256: bundle.sha256,
-      bytes: bundle.bytes,
-      keyId: bundle.keyId,
+      sha256: matched.bundle.sha256,
+      bytes: matched.bundle.bytes,
+      keyId: matched.bundle.keyId,
       key,
-      run: { id: run.id, host: run.host, finishedAt: run.finishedAt ? run.finishedAt.toISOString() : null },
+      run: { id: matched.run.id, host: matched.run.host, finishedAt: matched.run.finishedAt ? matched.run.finishedAt.toISOString() : null },
     },
   };
 }

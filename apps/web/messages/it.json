@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Contesto dal tuo report precedente (facoltativo)",
         "note": "Il tuo prossimo test può ricevere i risultati, i consigli e i limiti del report precedente. Il report viene aperto solo nel tuo browser; non possiamo leggerlo e non conserviamo questo contesto. Si può usare solo un report di massimo 90 giorni.",
-        "keyHelp": "Inserisci la chiave del report (rk_…) o carica il file di ripristino.",
         "fetch": "Ottieni contesto dal report",
         "uploadLabel": "Oppure carica il report che hai scaricato (.html)",
         "noReport": "Non c'è un report sigillato del tuo test precedente negli ultimi 90 giorni. Puoi caricare un report scaricato.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Questo file non è un report di hackmywebsite.ai.",
           "wrongHost": "Questo report riguarda {host}, non {domain}.",
-          "tooOld": "Questo report ha più di 90 giorni; il suo contesto non può più essere usato."
-        }
+          "tooOld": "Questo report ha più di 90 giorni; il suo contesto non può più essere usato.",
+          "wrongCode": "Questo codice di ritiro non è corretto.",
+          "keyUnavailable": "La chiave di questo report non può essere aperta qui. Carica il report oppure richiedi un nuovo codice."
+        },
+        "codeLabel": "Codice di ritiro",
+        "codeHelp": "Il codice di ritiro dell'e-mail sul tuo report precedente, per esempio 2GM5-678H-8H5J. Perso? Richiedi un nuovo codice nella pagina del tuo test precedente."
       }
     },
     "orders": {

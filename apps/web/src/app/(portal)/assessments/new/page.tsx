@@ -157,8 +157,9 @@ export default async function NewAssessmentPage({
   const reach = !chosenDomain ? 1 : askedTier ? 3 : 2;
 
   // What the customer sees in the context block: the domains with a recent earlier test, and for
-  // each the newest sealed report within 90 days (if any) they can open. The browser takes the
-  // context out of the report itself (or out of the report they upload); the server never has it.
+  // each the newest sealed report within 90 days (if any) they can open with their pickup code and
+  // passphrase. The browser takes the context out of the report itself (or out of the report they
+  // upload); the server never has it.
   const reportContextTargets: ReportContextTarget[] = freeDomains.flatMap((domain) => {
     const run = latestRunByDomain.get(domain.id);
     if (!run) return [];
@@ -182,9 +183,8 @@ export default async function NewAssessmentPage({
     title: t("reportContext.title"),
     note: t("reportContext.note"),
     limit: t("priorContext.limit"),
-    keyLabel: tAll("delivery.unlock.reportKey"),
-    keyHelp: t("reportContext.keyHelp"),
-    kitLabel: tAll("delivery.unlock.kitLabel"),
+    codeLabel: t("reportContext.codeLabel"),
+    codeHelp: t("reportContext.codeHelp"),
     passphraseLabel: tAll("portal.reportKey.setup.passphrase"),
     fetch: t("reportContext.fetch"),
     uploadLabel: t("reportContext.uploadLabel"),
@@ -209,17 +209,16 @@ export default async function NewAssessmentPage({
       notReport: t("reportContext.errors.notReport"),
       wrongHost: t("reportContext.errors.wrongHost", { host: "{host}", domain: "{domain}" }),
       tooOld: t("reportContext.errors.tooOld"),
+      wrongCode: t("reportContext.errors.wrongCode"),
+      keyUnavailable: t("reportContext.errors.keyUnavailable"),
     },
     crypto: {
       unsupported: tAll("delivery.unlock.crypto.unsupported"),
       malformedData: tAll("delivery.unlock.crypto.malformedData"),
-      malformedKey: tAll("delivery.unlock.crypto.malformedKey"),
       wrongPassphrase: tAll("delivery.unlock.crypto.wrongPassphrase"),
       damaged: tAll("delivery.unlock.crypto.damaged"),
       wrongKey: tAll("delivery.unlock.crypto.wrongKey"),
       integrity: tAll("delivery.unlock.crypto.integrity"),
-      badKit: tAll("delivery.unlock.crypto.badKit"),
-      newerKit: tAll("delivery.unlock.crypto.newerKit"),
     },
     severity: {
       critical: tAll("home.severity.critical"),

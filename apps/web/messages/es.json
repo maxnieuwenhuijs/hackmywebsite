@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Contexto de tu informe anterior (opcional)",
         "note": "Tu próxima prueba puede recibir los hallazgos, los consejos y los límites de tu informe anterior. El informe se abre solo en tu navegador; no podemos leerlo y no guardamos este contexto. Solo se puede usar un informe de hasta 90 días.",
-        "keyHelp": "Introduce tu clave de informe (rk_…) o carga tu archivo de recuperación.",
         "fetch": "Obtener contexto del informe",
         "uploadLabel": "O sube el informe que descargaste (.html)",
         "noReport": "No hay ningún informe sellado de tu prueba anterior en los últimos 90 días. Puedes subir un informe descargado.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Este archivo no es un informe de hackmywebsite.ai.",
           "wrongHost": "Este informe trata sobre {host}, no sobre {domain}.",
-          "tooOld": "Este informe tiene más de 90 días; su contexto ya no se puede usar."
-        }
+          "tooOld": "Este informe tiene más de 90 días; su contexto ya no se puede usar.",
+          "wrongCode": "Este código de recogida no es correcto.",
+          "keyUnavailable": "La clave de este informe no se puede abrir aquí. Sube el informe en su lugar o pide un código nuevo."
+        },
+        "codeLabel": "Código de recogida",
+        "codeHelp": "El código de recogida del correo sobre tu informe anterior, por ejemplo 2GM5-678H-8H5J. ¿Lo perdiste? Pide un código nuevo en la página de tu prueba anterior."
       }
     },
     "orders": {

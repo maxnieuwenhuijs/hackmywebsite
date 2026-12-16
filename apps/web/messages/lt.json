@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Ankstesnės ataskaitos kontekstas (neprivaloma)",
         "note": "Kitas tavo testas gali gauti ankstesnės ataskaitos radinius, patarimus ir ribas. Ataskaita atidaroma tik tavo naršyklėje; mes negalime jos perskaityti ir šio konteksto nesaugome. Galima naudoti tik ne daugiau kaip 90 dienų senumo ataskaitą.",
-        "keyHelp": "Įvesk ataskaitos raktą (rk_…) arba įkelk atkūrimo failą.",
         "fetch": "Gauti kontekstą iš ataskaitos",
         "uploadLabel": "Arba įkelk atsisiųstą ataskaitą (.html)",
         "noReport": "Per pastarąsias 90 dienų nėra užantspauduotos tavo ankstesnio testo ataskaitos. Vietoj to gali įkelti atsisiųstą ataskaitą.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Šis failas nėra hackmywebsite.ai ataskaita.",
           "wrongHost": "Ši ataskaita apie {host}, o ne apie {domain}.",
-          "tooOld": "Ši ataskaita senesnė nei 90 dienų; jos konteksto nebegalima naudoti."
-        }
+          "tooOld": "Ši ataskaita senesnė nei 90 dienų; jos konteksto nebegalima naudoti.",
+          "wrongCode": "Šis atsiėmimo kodas neteisingas.",
+          "keyUnavailable": "Šios ataskaitos rakto čia atidaryti negalima. Įkelk ataskaitą arba paprašyk naujo kodo."
+        },
+        "codeLabel": "Atsiėmimo kodas",
+        "codeHelp": "Atsiėmimo kodas iš el. laiško apie ankstesnę ataskaitą, pavyzdžiui, 2GM5-678H-8H5J. Pametei? Paprašyk naujo kodo ankstesnio testo puslapyje."
       }
     },
     "orders": {

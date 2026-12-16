@@ -308,20 +308,25 @@ customer's key; we cannot read it.
 How the customer adds it (start step of `/assessments/new`, only for a domain with an earlier test
 within 90 days; `src/components/portal/report-context-panel.tsx`):
 
-1. **Open the sealed report** â€” enter the report key (`rk_…`, or load the recovery kit file) and the
-   passphrase, then press "Context halen uit rapport" / "Get context from report". The browser asks
-   `POST /api/assessments/report-context` for the newest sealed report of that domain (signed-in
-   owner only, report at most 90 days old; the answer is the ciphertext plus the wrapped private key
-   of the key id named, audit-logged as `report.context`), unwraps the key with the passphrase in
-   the browser and decrypts the report there (`openSealedReport`). The passphrase never leaves the
-   browser and the portal never decrypts anything.
-2. **Or upload the report** â€” pick the report file the customer downloaded (`rapport.html`); it is
+1. **Open the sealed report** — enter the **pickup code** from the email about that report (for
+   example `2GM5-678H-8H5J`) and the **passphrase**, then press "Context halen uit rapport" / "Get
+   context from report". The browser sends the chosen domain and the code to
+   `POST /api/assessments/report-context`; the portal checks the code against the delivery codes of
+   the reports of that domain that are still there (90 days after the run): the same code as on the
+   delivery page, but for this it stays usable as long as the report exists and it does not count
+   as a download. The answer is the ciphertext plus the wrapped private key of the key the report
+   was sealed to (audit-logged as `report.context`). The browser unwraps that key with the
+   passphrase and decrypts the report there (`openSealedReport`). The passphrase never leaves the
+   browser and the portal never decrypts anything. A lost code can be requested again on the run
+   page ("email me a new code"). The customer needs no key file for this: the portal holds the
+   wrapped key; the recovery kit is only for opening a report without being signed in.
+2. **Or upload the report** — pick the report file the customer downloaded (`rapport.html`); it is
    read in the browser and never sent to the server. The host in the report must be the chosen
    domain and the report at most 90 days old (its `hmw-report` meta tag, or the date in its header
    for reports built before that tag existed).
 
 From the opened report the browser takes the compact context (`src/lib/report-context.ts`,
-`extractReportDocument`): the findings (title, severity, status, place â€” read from the
+`extractReportDocument`): the findings (title, severity, status, place — read from the
 `data-finding` blocks), the summary at the top (`.story__title`, `.story__lede`), the advice block
 (`#advies`: headline, summary, steps) and what the report says was not tested (`#grenzen`). The
 customer sees that summary in the panel and can untick "Neem deze context mee" or remove it; without
@@ -351,8 +356,10 @@ Acceptance:
 
 - no server-side context of earlier runs exists any more: no handoff file, no stored preview, no
   backfill (all removed in this change)
-- a run gets context only when the customer takes it from their report (unlock or upload) in the
-  browser, and that context is checked again on the server (shape, host, 90 days)
+- a run gets context only when the customer takes it from their report (pickup code + passphrase,
+  or upload a downloaded report) in the browser, and that context is checked again on the server
+  (shape, host, 90 days); the code is checked against the report's delivery codes and counts as no
+  download; a report older than 90 days has no code that works and is gone
 - the claim hands the context over once and the portal clears it at that moment
 - the sealed report, the passphrase, the report key and the uploaded report file stay out of the
   portal; the report stays unreadable to us

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
 import {
-  CONTEXT_MAX_AGE_DAYS,
   extractReportDocument,
   isReportContextFresh,
   makeReportContext,
@@ -13,20 +12,20 @@ import {
 import {
   ReportCryptoError,
   openSealedReport,
-  parseRecoveryKit,
   unlockPrivateKey,
-  type WrappedKey,
 } from "@/app/delivery/_lib/report-crypto";
 
 // The context block on the new-test form. The customer can add the context of their previous
 // report to this test in two ways, both inside this browser:
-//   1. open the sealed report in their account: report key + passphrase, then "get context from
-//      report" — the report is fetched as ciphertext and decrypted here, never on the server;
+//   1. enter the pickup code from the email about that report and their passphrase, then "get
+//      context from report": the portal checks the code and hands over the sealed report as
+//      ciphertext (with the wrapped key of the key it was sealed to), and the report is decrypted
+//      here; the passphrase never leaves the browser and the portal never decrypts anything.
 //   2. upload the report file they downloaded — it is read here and never sent anywhere.
 // From either one this browser takes the findings, the summary, the advice and what the report says
 // was not tested. Only that compact summary travels with the test (a hidden field); the passphrase,
-// the report key and the report file itself stay in this browser. Without a report context the test
-// starts without one. A report older than 90 days is not accepted.
+// the pickup code and the report file itself stay in this browser. Without a report context the
+// test starts without one. A report older than 90 days is not accepted.
 
 export type ReportContextTarget = {
   domainId: string;
@@ -40,9 +39,8 @@ export type ReportContextLabels = {
   title: string;
   note: string;
   limit: string;
-  keyLabel: string;
-  keyHelp: string;
-  kitLabel: string;
+  codeLabel: string;
+  codeHelp: string;
   passphraseLabel: string;
   fetch: string;
   uploadLabel: string;
@@ -63,17 +61,14 @@ export type ReportContextLabels = {
   notOpened: string;
   enterPassphrase: string;
   unreachable: string;
-  errors: { notReport: string; wrongHost: string; tooOld: string };
+  errors: { notReport: string; wrongHost: string; tooOld: string; wrongCode: string; keyUnavailable: string };
   crypto: {
     unsupported: string;
     malformedData: string;
-    malformedKey: string;
     wrongPassphrase: string;
     damaged: string;
     wrongKey: string;
     integrity: string;
-    badKit: string;
-    newerKit: string;
   };
   severity: Record<string, string>;
   status: Record<string, string>;
@@ -85,14 +80,6 @@ const SEVERITY_DOT: Record<string, string> = {
   medium: "bg-amber-400",
   low: "bg-sky-500",
   info: "bg-slate-400",
-};
-
-type KeyMaterial = {
-  keyId?: string | null;
-  publicKeySpki?: string | null;
-  encryptedPrivateKey: string;
-  kdfSalt: string;
-  kdfIters: number;
 };
 
 /** Fill the placeholders of a translated template ("{count}") with values. */
@@ -112,16 +99,13 @@ export function ReportContextPanel({
   const root = useRef<HTMLDivElement>(null);
   const selected = useRef(initialDomainId);
   const [domainId, setDomainId] = useState(initialDomainId);
-  const [keyInput, setKeyInput] = useState("");
+  const [codeInput, setCodeInput] = useState("");
   const [passphrase, setPassphrase] = useState("");
-  const [kit, setKit] = useState<(WrappedKey & { keyId: string }) | null>(null);
-  const [kitName, setKitName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [context, setContext] = useState<ReportContext | null>(null);
   const [include, setInclude] = useState(true);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const kitInput = useRef<HTMLInputElement>(null);
   const uploadInput = useRef<HTMLInputElement>(null);
 
   // The chosen domain lives in the form's radio group; follow it without controlling the form.
@@ -137,10 +121,8 @@ export function ReportContextPanel({
       // A context belongs to the domain it was taken for: a switch starts the block clean.
       setContext(null);
       setError(null);
-      setKeyInput("");
+      setCodeInput("");
       setPassphrase("");
-      setKit(null);
-      setKitName("");
       setInclude(true);
       setPreviewOpen(false);
       if (uploadInput.current) uploadInput.current.value = "";
@@ -154,6 +136,7 @@ export function ReportContextPanel({
   if (!target) return null;
   // A stable alias: the handlers below and the JSX use this one, so it is always defined.
   const active: ReportContextTarget = target;
+  const targetHost = active.host;
 
   const cryptoMessage = (err: unknown): string => {
     if (err instanceof ReportCryptoError) {
@@ -163,7 +146,6 @@ export function ReportContextPanel({
         case "wrong-key": return labels.crypto.wrongKey;
         case "damaged": return labels.crypto.damaged;
         case "integrity": return labels.crypto.integrity;
-        case "bad-kit": return labels.crypto.badKit;
         default: return labels.crypto.malformedData;
       }
     }
@@ -172,28 +154,14 @@ export function ReportContextPanel({
 
   const reasonMessage = (reason: unknown): string => {
     switch (String(reason || "")) {
+      case "wrong_code": return labels.errors.wrongCode;
+      case "invalid": return labels.errors.wrongCode;
       case "expired": return labels.errors.tooOld;
       case "no_report": return labels.noReport;
-      case "key_mismatch": return labels.crypto.wrongKey;
       case "damaged": return labels.crypto.damaged;
-      case "invalid": return labels.keyHelp;
       default: return labels.notOpened;
     }
   };
-
-  async function onKitFile(file: File | undefined) {
-    setKit(null);
-    setKitName("");
-    setError(null);
-    if (!file) return;
-    try {
-      const parsed = parseRecoveryKit(await file.text());
-      setKit(parsed);
-      setKitName(file.name);
-    } catch (err) {
-      setError(cryptoMessage(err));
-    }
-  }
 
   async function onReportFile(file: File | undefined) {
     setError(null);
@@ -209,15 +177,15 @@ export function ReportContextPanel({
         setError(labels.errors.notReport);
         return;
       }
-      if (!reportContextMatchesHost({ host: report.host }, active.host)) {
-        setError(fill(labels.errors.wrongHost, { host: report.host, domain: active.host }));
+      if (!reportContextMatchesHost({ host: report.host }, targetHost)) {
+        setError(fill(labels.errors.wrongHost, { host: report.host, domain: targetHost }));
         return;
       }
       if (!report.reportDate || !isReportContextFresh({ reportDate: report.reportDate })) {
         setError(labels.errors.tooOld);
         return;
       }
-      setContext(makeReportContext({ source: "upload", report, host: active.host, reportDate: report.reportDate }));
+      setContext(makeReportContext({ source: "upload", report, host: targetHost, reportDate: report.reportDate }));
       setInclude(true);
       setPreviewOpen(true);
       setError(null);
@@ -236,9 +204,8 @@ export function ReportContextPanel({
       setError(labels.noReport);
       return;
     }
-    const keyId = kit ? kit.keyId : keyInput.trim().toLowerCase();
-    if (!kit && !/^rk_[a-z0-9]{6,64}$/i.test(keyId)) {
-      setError(labels.keyHelp);
+    if (!codeInput.trim()) {
+      setError(labels.errors.wrongCode);
       return;
     }
     if (!passphrase) {
@@ -250,7 +217,7 @@ export function ReportContextPanel({
       const response = await fetch("/api/assessments/report-context", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ runId: active.report.runId, keyId }),
+        body: JSON.stringify({ domainId: active.domainId, code: codeInput.trim() }),
       });
       const data = (await response.json().catch(() => ({}))) as {
         envelope?: unknown;
@@ -265,22 +232,22 @@ export function ReportContextPanel({
         setError(reasonMessage(data.reason));
         return;
       }
-      if (data.keyId !== keyId) {
-        setError(labels.crypto.wrongKey);
+      const key = data.key;
+      if (!key?.encryptedPrivateKey || !key.kdfSalt || !key.kdfIters || !data.run) {
+        setError(labels.errors.keyUnavailable);
         return;
       }
-      const material = (kit ?? data.key) as KeyMaterial | null | undefined;
-      if (!material?.encryptedPrivateKey || !material.kdfSalt || !material.kdfIters) {
-        setError(labels.crypto.wrongKey);
+      if (!reportContextMatchesHost({ host: data.run.host }, targetHost)) {
+        setError(fill(labels.errors.wrongHost, { host: data.run.host, domain: targetHost }));
         return;
       }
       const privateKey = await unlockPrivateKey(
         {
-          keyId: material.keyId ?? keyId,
-          publicKeySpki: material.publicKeySpki ?? null,
-          encryptedPrivateKey: material.encryptedPrivateKey,
-          kdfSalt: material.kdfSalt,
-          kdfIters: material.kdfIters,
+          keyId: key.keyId,
+          publicKeySpki: key.publicKeySpki,
+          encryptedPrivateKey: key.encryptedPrivateKey,
+          kdfSalt: key.kdfSalt,
+          kdfIters: key.kdfIters,
         },
         passphrase,
       );
@@ -295,24 +262,22 @@ export function ReportContextPanel({
         setError(labels.errors.notReport);
         return;
       }
-      if (!reportContextMatchesHost({ host: report.host }, active.host)) {
-        setError(fill(labels.errors.wrongHost, { host: report.host, domain: active.host }));
+      if (!reportContextMatchesHost({ host: report.host }, targetHost)) {
+        setError(fill(labels.errors.wrongHost, { host: report.host, domain: targetHost }));
         return;
       }
-      // The server only hands out a report of at most 90 days old; the run's end is its date.
-      const reportDate = active.report.finishedAt || report.reportDate || "";
+      // The report is the one the code belongs to; the portal only hands out reports of at most 90
+      // days old, and the run's end is the report's date.
+      const reportDate = data.run.finishedAt || report.reportDate || "";
       if (!reportDate || !isReportContextFresh({ reportDate })) {
         setError(labels.errors.tooOld);
         return;
       }
-      setContext(makeReportContext({ source: "sealed", runId: active.report.runId, report, host: active.host, reportDate }));
+      setContext(makeReportContext({ source: "sealed", runId: data.run.id, report, host: targetHost, reportDate }));
       setInclude(true);
       setPreviewOpen(true);
       setPassphrase("");
-      setKeyInput("");
-      setKit(null);
-      setKitName("");
-      if (kitInput.current) kitInput.current.value = "";
+      setCodeInput("");
     } catch (err) {
       setError(cryptoMessage(err));
     } finally {
@@ -351,7 +316,7 @@ export function ReportContextPanel({
               <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-2">
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-slate-900">{labels.panelTitle}</p>
-                  <p className="text-[11px] leading-5 text-slate-500">{active.host}</p>
+                  <p className="text-[11px] leading-5 text-slate-500">{targetHost}</p>
                 </div>
                 <button type="button" onClick={() => setPreviewOpen(false)} aria-label={labels.close} title={labels.close} className="shrink-0 cursor-pointer rounded-[2px] p-0.5 text-slate-400 hover:text-slate-700">
                   <Icon name="close" size={16} />
@@ -422,21 +387,14 @@ export function ReportContextPanel({
       ) : (
         <div className="mt-2 grid gap-2">
           {active.report ? (
-            <div className="grid gap-1.5 rounded-[2px] border border-slate-200 bg-white p-3">
-              <p className="text-xs text-slate-600">{fill(labels.panelTitle)} — {active.report.dateLabel}</p>
-              <div className="grid gap-2 sm:grid-cols-2">
-                <label className="block text-[11px] font-medium text-slate-600">
-                  {labels.keyLabel}
-                  <input value={keyInput} onChange={(event) => setKeyInput(event.target.value)} placeholder="rk_…" autoComplete="off" spellCheck={false} className={inputClass} data-report-context-key />
-                </label>
-                <label className="block text-[11px] font-medium text-slate-600">
-                  {labels.kitLabel}
-                  <input ref={kitInput} type="file" accept=".json,application/json" onChange={(event) => onKitFile(event.target.files?.[0])} className="mt-1 block w-full cursor-pointer text-[11px] text-slate-600 file:mr-2 file:cursor-pointer file:rounded-[2px] file:border file:border-slate-300 file:bg-white file:px-2 file:py-1 file:text-[11px] file:text-slate-700" data-report-context-kit />
-                </label>
-              </div>
-              {kitName ? <p className="text-[11px] text-emerald-700">{kitName}</p> : <p className="text-[11px] leading-4 text-slate-500">{labels.keyHelp}</p>}
+            <div className="grid gap-2 rounded-[2px] border border-slate-200 bg-white p-3">
+              <p className="text-xs text-slate-600">{labels.panelTitle} — {active.report.dateLabel}</p>
               <div className="flex flex-wrap items-end gap-2">
-                <label className="block min-w-44 flex-1 text-[11px] font-medium text-slate-600">
+                <label className="block min-w-40 flex-1 text-[11px] font-medium text-slate-600">
+                  {labels.codeLabel}
+                  <input value={codeInput} onChange={(event) => setCodeInput(event.target.value)} placeholder="2GM5-678H-8H5J" autoComplete="off" spellCheck={false} className={inputClass} data-report-context-code />
+                </label>
+                <label className="block min-w-40 flex-1 text-[11px] font-medium text-slate-600">
                   {labels.passphraseLabel}
                   <input type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} autoComplete="off" className={inputClass} data-report-context-passphrase />
                 </label>
@@ -445,6 +403,7 @@ export function ReportContextPanel({
                   {labels.fetch}
                 </button>
               </div>
+              <p className="text-[11px] leading-4 text-slate-500">{labels.codeHelp}</p>
             </div>
           ) : (
             <p className="rounded-[2px] border border-slate-200 bg-white p-3 text-xs leading-5 text-slate-600">{labels.noReport}</p>

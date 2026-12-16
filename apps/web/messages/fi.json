@@ -921,7 +921,6 @@
       "reportContext": {
         "title": "Edellisen raportin konteksti (valinnainen)",
         "note": "Seuraava testisi voi saada edellisen raporttisi havainnot, suositukset ja rajat. Raportti avataan vain selaimessasi; emme voi lukea sitä emmekä säilytä tätä kontekstia. Vain enintään 90 päivää vanhaa raporttia voi käyttää.",
-        "keyHelp": "Anna raporttiavain (rk_…) tai lataa palautustiedosto.",
         "fetch": "Hae konteksti raportista",
         "uploadLabel": "Tai lähetä lataamasi raportti (.html)",
         "noReport": "Edellisestä testistäsi ei ole sinetöityä raporttia viimeisten 90 päivän ajalta. Voit lähettää lataamasi raportin.",
@@ -935,8 +934,12 @@
         "errors": {
           "notReport": "Tämä tiedosto ei ole hackmywebsite.ai:n raportti.",
           "wrongHost": "Tämä raportti koskee sivustoa {host}, ei sivustoa {domain}.",
-          "tooOld": "Tämä raportti on yli 90 päivää vanha; sen kontekstia ei voi enää käyttää."
-        }
+          "tooOld": "Tämä raportti on yli 90 päivää vanha; sen kontekstia ei voi enää käyttää.",
+          "wrongCode": "Noutokoodi ei ole oikein.",
+          "keyUnavailable": "Tämän raportin avainta ei voi avata tässä. Lähetä raportti tai pyydä uusi koodi."
+        },
+        "codeLabel": "Noutokoodi",
+        "codeHelp": "Edellistä raporttia koskevan sähköpostin noutokoodi, esimerkiksi 2GM5-678H-8H5J. Hukkasitko sen? Pyydä uusi koodi edellisen testin sivulla."
       }
     },
     "orders": {
