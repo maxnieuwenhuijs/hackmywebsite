@@ -152,7 +152,9 @@ export default async function NewAssessmentPage({
       dateLabel,
       metaText: t("priorContext.panelMeta", { date: dateLabel, host: run.host }),
       findingsTitleText: t("priorContext.findingsTitle", { count: preview.findingsTotal }),
-      testedTitleText: t("priorContext.testedTitle", { count: preview.testedRoutes }),
+      // An old run has no per-route detail: the heading then names the routes the map knew, like
+      // the summary line under it.
+      testedTitleText: t("priorContext.testedTitle", { count: preview.testedRoutes || preview.routesKnown }),
       testedSummaryText: t("priorContext.testedSummary", { routes: preview.routesKnown, cells: preview.cellsTotal, done: preview.testedCells }),
       testedMoreText: preview.testedRoutes > preview.tested.length
         ? tAll("portal.run.findings.shownOf", { shown: preview.tested.length, total: preview.testedRoutes })
