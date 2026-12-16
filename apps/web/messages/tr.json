@@ -885,7 +885,8 @@
       "reportLanguage": "Rapor dili",
       "priorContext": {
         "title": "Önceki testlerin bağlamını dahil et",
-        "note": "Sürü, bu alan adındaki önceki testinizin bulgularını, önerilerini ve test edilen alanlarını alır; böylece sıfırdan başlamaz."
+        "note": "Sürü, bu alan adındaki önceki testinizin bulgularını, önerilerini ve test edilen alanlarını alır; böylece sıfırdan başlamaz.",
+        "limit": "90 günden eski bir testin bağlamı artık kullanılmaz ve o zamana kadar silinmiş olur."
       },
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
       "statement": {

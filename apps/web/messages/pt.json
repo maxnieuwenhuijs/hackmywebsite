@@ -885,7 +885,8 @@
       "reportLanguage": "Idioma do relatório",
       "priorContext": {
         "title": "Incluir o contexto de testes anteriores",
-        "note": "O enxame recebe as conclusões, o conselho e as áreas testadas do seu teste anterior neste domínio, para não começar do zero."
+        "note": "O enxame recebe as conclusões, o conselho e as áreas testadas do seu teste anterior neste domínio, para não começar do zero.",
+        "limit": "O contexto de um teste com mais de 90 dias já não é usado e, entretanto, foi apagado."
       },
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
       "statement": {

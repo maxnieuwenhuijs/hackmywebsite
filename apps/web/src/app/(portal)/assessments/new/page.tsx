@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ClientMessages } from "@/i18n/client-messages";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { ASSESSMENT_TIERS, FINAL_STATUSES, availableWalletCents, durationBand } from "@/lib/assessments";
+import { ASSESSMENT_TIERS, CONTEXT_RETENTION_DAYS, FINAL_STATUSES, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
 import { AGREEMENT_DOCS } from "@/lib/legal";
 import { PACKAGES, PACKAGE_CHOICE_COOKIE, packageChoiceFrom, priceForTier } from "@/lib/packages";
@@ -87,11 +87,19 @@ export default async function NewAssessmentPage({
   const underReview = holds.users.has(user.id);
   const reviewedHost = (hostname: string) => holds.hosts.has(holdHost(hostname));
   const freeDomains = domains.filter((domain) => !reviewedHost(domain.hostname));
-  // Domains with an earlier test: those runs kept a handoff (handoff.mjs: the previous findings, advice
-  // and tested areas per host), so the start step offers to take that context along.
+  // Domains with a recent earlier test: those runs kept a handoff (handoff.mjs: the previous
+  // findings, advice and tested areas per host), so the start step offers to take that context
+  // along. The handoff is usable for 90 days after the run, the same window as the report and the
+  // findings: an older test gives no context, so the box does not appear for it.
+  const contextCutoff = new Date(now.getTime() - CONTEXT_RETENTION_DAYS * 24 * 60 * 60 * 1000);
   const earlierRuns = domains.length
     ? await prisma.run.findMany({
-      where: { userId: user.id, domainId: { in: domains.map((domain) => domain.id) }, status: { in: [...FINAL_STATUSES] } },
+      where: {
+        userId: user.id,
+        domainId: { in: domains.map((domain) => domain.id) },
+        status: { in: [...FINAL_STATUSES] },
+        OR: [{ finishedAt: { gte: contextCutoff } }, { finishedAt: null, createdAt: { gte: contextCutoff } }],
+      },
       select: { domainId: true },
       distinct: ["domainId"],
     })
@@ -368,6 +376,7 @@ export default async function NewAssessmentPage({
             <span>
               <span className="block text-sm font-semibold text-slate-900">{t("priorContext.title")}</span>
               <span className="mt-0.5 block text-xs leading-5 text-slate-600">{t("priorContext.note")}</span>
+              <span className="mt-0.5 block text-xs leading-5 text-slate-500">{t("priorContext.limit")}</span>
             </span>
           </label>
           <input type="hidden" name="priorContextOffered" value="1" />

@@ -885,7 +885,8 @@
       "reportLanguage": "Jazyk správy",
       "priorContext": {
         "title": "Zahrnúť kontext predchádzajúcich testov",
-        "note": "Roj dostane zistenia, rady a testované oblasti z vášho predchádzajúceho testu tejto domény, takže nezačína od nuly."
+        "note": "Roj dostane zistenia, rady a testované oblasti z vášho predchádzajúceho testu tejto domény, takže nezačína od nuly.",
+        "limit": "Kontext z testu staršieho ako 90 dní sa už nepoužíva a dovtedy je vymazaný."
       },
       "authorizationNote": "Pri každom teste uchovávame záznam o tomto oprávnení: kto ho dal, kedy a pre akú doménu a balík.",
       "statement": {

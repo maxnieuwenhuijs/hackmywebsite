@@ -885,7 +885,8 @@
       "reportLanguage": "Rapportens språk",
       "priorContext": {
         "title": "Ta med kontext från tidigare tester",
-        "note": "Svärmen får fynden, rådet och de testade områdena från ditt tidigare test på den här domänen, så den börjar inte från noll."
+        "note": "Svärmen får fynden, rådet och de testade områdena från ditt tidigare test på den här domänen, så den börjar inte från noll.",
+        "limit": "Kontext från ett test som är äldre än 90 dagar används inte längre och är då raderat."
       },
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
       "statement": {

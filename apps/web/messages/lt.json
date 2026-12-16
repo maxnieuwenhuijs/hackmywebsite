@@ -885,7 +885,8 @@
       "reportLanguage": "Ataskaitos kalba",
       "priorContext": {
         "title": "Įtraukti ankstesnių testų kontekstą",
-        "note": "Būrys gauna ankstesnio jūsų šioje srityje atlikto testo radinius, patarimą ir išbandytas sritis, todėl nepradeda nuo nulio."
+        "note": "Būrys gauna ankstesnio jūsų šioje srityje atlikto testo radinius, patarimą ir išbandytas sritis, todėl nepradeda nuo nulio.",
+        "limit": "Senesnio nei prieš 90 dienų testo kontekstas nebenaudojamas ir iki tol ištrinamas."
       },
       "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
       "statement": {

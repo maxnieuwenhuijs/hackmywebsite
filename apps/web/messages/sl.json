@@ -885,7 +885,8 @@
       "reportLanguage": "Jezik poročila",
       "priorContext": {
         "title": "Vključi kontekst prejšnjih testov",
-        "note": "Roj prejme ugotovitve, nasvet in preizkušena področja vašega prejšnjega testa na tej domeni, zato ne začne od nič."
+        "note": "Roj prejme ugotovitve, nasvet in preizkušena področja vašega prejšnjega testa na tej domeni, zato ne začne od nič.",
+        "limit": "Kontekst testa, starejšega od 90 dni, se ne uporablja več in je do takrat izbrisan."
       },
       "authorizationNote": "Pri vsakem testu hranimo zapis o tem pooblastilu: kdo ga je dal, kdaj ter za katero domeno in paket.",
       "statement": {

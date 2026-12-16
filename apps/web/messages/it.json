@@ -885,7 +885,8 @@
       "reportLanguage": "Lingua del report",
       "priorContext": {
         "title": "Includi il contesto dei test precedenti",
-        "note": "Lo swarm riceve i risultati, i consigli e le aree testate del tuo test precedente su questo dominio, così non riparte da zero."
+        "note": "Lo swarm riceve i risultati, i consigli e le aree testate del tuo test precedente su questo dominio, così non riparte da zero.",
+        "limit": "Il contesto di un test più vecchio di 90 giorni non viene più usato e a quel punto è cancellato."
       },
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
       "statement": {

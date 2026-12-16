@@ -885,7 +885,8 @@
       "reportLanguage": "Rapportens språk",
       "priorContext": {
         "title": "Ta med kontekst fra tidligere tester",
-        "note": "Svermen får funnene, rådene og de testede områdene fra din forrige test på dette domenet, så den ikke starter fra null."
+        "note": "Svermen får funnene, rådene og de testede områdene fra din forrige test på dette domenet, så den ikke starter fra null.",
+        "limit": "Kontekst fra en test som er eldre enn 90 dager, brukes ikke lenger og er da slettet."
       },
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
       "statement": {

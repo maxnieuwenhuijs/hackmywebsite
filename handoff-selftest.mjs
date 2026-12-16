@@ -14,7 +14,12 @@ const HANDOFFS = path.join(SCRATCH, "handoff");
 
 process.env.HMW_SCANS_DIR = SCANS;
 process.env.HMW_HANDOFF_DIR = HANDOFFS;
-const { writeHandoff, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
+const { writeHandoff, pruneHandoffs, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
+
+const NOW = Date.now();
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+const iso = (at) => new Date(at).toISOString();
 
 let passed = 0;
 let failed = 0;
@@ -43,7 +48,7 @@ const SRC = path.join(SCANS, "run-prev");
 fs.mkdirSync(path.join(SRC, "agents"), { recursive: true });
 writeJson(path.join(SRC, "scan.json"), {
   id: "run-prev", url: "https://klant.example/", host: "klant.example", status: "COMPLETE", mode: "pentest",
-  budgetUsd: 21.65, spentUsd: 18.4, startedAt: 1700000000000, endedAt: 1700003600000,
+  budgetUsd: 21.65, spentUsd: 18.4, startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR,
 });
 const prevFindings = Array.from({ length: 25 }, (_, i) => ({
   id: `F-${String(i + 1).padStart(2, "0")}`,
@@ -134,7 +139,7 @@ check("priorContext still fits when the run has far more findings (the tail alwa
   (() => {
     const many = path.join(SCANS, "run-many");
     fs.mkdirSync(many, { recursive: true });
-    writeJson(path.join(many, "scan.json"), { id: "run-many", host: "veel.example", url: "https://veel.example/", status: "COMPLETE", startedAt: 1, endedAt: 2 });
+    writeJson(path.join(many, "scan.json"), { id: "run-many", host: "veel.example", url: "https://veel.example/", status: "COMPLETE", startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR });
     writeJson(path.join(many, "findings.json"), {
       findings: Array.from({ length: 300 }, (_, i) => ({ title: `Lang bevindingstitel nummer ${i + 1} over een beveiligingsprobleem op de site`, severity: "medium", status: "CONFIRMED", endpoint: `GET /some/quite/long/endpoint/path/${i + 1}` })),
       tested: [],
@@ -165,11 +170,11 @@ check("a scan marked as a demo is not picked as the previous run",
 // ---------- the newest run wins, and ISO timestamps compare like epoch numbers ----------
 const OLD = path.join(SCANS, "run-oud");
 fs.mkdirSync(OLD, { recursive: true });
-writeJson(path.join(OLD, "scan.json"), { id: "run-oud", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-01T10:00:00.000Z", endedAt: "2026-12-01T11:00:00.000Z" });
+writeJson(path.join(OLD, "scan.json"), { id: "run-oud", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: iso(NOW - 20 * DAY), endedAt: iso(NOW - 19 * DAY) });
 writeJson(path.join(OLD, "findings.json"), { findings: [{ title: "oud", severity: "low", status: "CONFIRMED" }], tested: [] });
 const NEW = path.join(SCANS, "run-nieuw");
 fs.mkdirSync(NEW, { recursive: true });
-writeJson(path.join(NEW, "scan.json"), { id: "run-nieuw", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-02T10:00:00.000Z", endedAt: "2026-12-02T11:00:00.000Z" });
+writeJson(path.join(NEW, "scan.json"), { id: "run-nieuw", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: iso(NOW - 10 * DAY), endedAt: iso(NOW - 9 * DAY) });
 writeJson(path.join(NEW, "findings.json"), { findings: [{ title: "nieuw", severity: "low", status: "CONFIRMED" }], tested: [] });
 check("the newest previous run wins when timestamps are ISO strings",
   previousScan("tijd.example", "run-next")?.scan?.id === "run-nieuw",
@@ -181,7 +186,7 @@ check("excluding the current run falls back to the older one",
 // A newer run that kept its handoff beats an older scan directory still on disk.
 const NEW_RUN = path.join(SCANS, "run-nog-nieuw");
 fs.mkdirSync(NEW_RUN, { recursive: true });
-writeJson(path.join(NEW_RUN, "scan.json"), { id: "run-nog-nieuw", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-03T10:00:00.000Z", endedAt: "2026-12-03T11:00:00.000Z" });
+writeJson(path.join(NEW_RUN, "scan.json"), { id: "run-nog-nieuw", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: iso(NOW - 5 * DAY), endedAt: iso(NOW - 4 * DAY) });
 writeJson(path.join(NEW_RUN, "findings.json"), { findings: [{ title: "nog nieuwer", severity: "high", status: "CONFIRMED" }], tested: ["nieuwe test"] });
 writeHandoff(NEW_RUN, { lang: "nl" });
 fs.rmSync(NEW_RUN, { recursive: true, force: true });
@@ -192,7 +197,7 @@ check("a handoff file for a newer run wins over older scan directories",
 // A local test scan directory that happens to be newer must not replace the worker's handoff.
 const LOKAAL = path.join(SCANS, "run-lokaal");
 fs.mkdirSync(LOKAAL, { recursive: true });
-writeJson(path.join(LOKAAL, "scan.json"), { id: "run-lokaal", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-04T10:00:00.000Z", endedAt: "2026-12-04T11:00:00.000Z" });
+writeJson(path.join(LOKAAL, "scan.json"), { id: "run-lokaal", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: iso(NOW - 3 * DAY), endedAt: iso(NOW - 2 * DAY) });
 writeJson(path.join(LOKAAL, "findings.json"), { findings: [{ title: "lokale testrun", severity: "low", status: "CONFIRMED" }], tested: [] });
 check("the worker's handoff beats a newer leftover scan directory",
   previousScan("tijd.example", "run-next")?.kind === "handoff" && previousScan("tijd.example", "run-next")?.scan?.id === "run-nog-nieuw",
@@ -206,7 +211,7 @@ check("a new run for the same host replaces the previous handoff",
 // ---------- a run without advice or coverage still hands off what it has ----------
 const BARE = path.join(SCANS, "run-bare");
 fs.mkdirSync(BARE, { recursive: true });
-writeJson(path.join(BARE, "scan.json"), { id: "run-bare", host: "kaal.example", url: "https://kaal.example/", status: "PARTIAL", startedAt: 1000, endedAt: 2000 });
+writeJson(path.join(BARE, "scan.json"), { id: "run-bare", host: "kaal.example", url: "https://kaal.example/", status: "PARTIAL", startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR });
 writeJson(path.join(BARE, "findings.json"), { findings: [{ title: "Kale bevinding", severity: "low", status: "SUSPECTED", endpoint: "GET /kaal" }], tested: [] });
 const bareKept = writeHandoff(BARE, { lang: "nl" });
 fs.rmSync(BARE, { recursive: true, force: true });
@@ -221,7 +226,7 @@ check("writeHandoff returns null when there is no scan to keep",
 // ---------- a big run: every section survives the prompt budget ----------
 const BIG = path.join(SCANS, "run-groot");
 fs.mkdirSync(BIG, { recursive: true });
-writeJson(path.join(BIG, "scan.json"), { id: "run-groot", host: "groot.example", url: "https://groot.example/", status: "COMPLETE", startedAt: 1700000000000, endedAt: 1700003600000, budgetUsd: 21.65 });
+writeJson(path.join(BIG, "scan.json"), { id: "run-groot", host: "groot.example", url: "https://groot.example/", status: "COMPLETE", startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR, budgetUsd: 21.65 });
 writeJson(path.join(BIG, "findings.json"), {
   findings: Array.from({ length: 140 }, (_, i) => ({
     title: `Bevinding ${i + 1}: een beschrijving van een beveiligingsprobleem met ongeveer de lengte die agenten schrijven`,
@@ -266,6 +271,70 @@ check("big run: all 140 findings, tested areas, tested notes and advice are in t
     advice: bigContext.includes("Sluit /admin af"),
     tail: bigContext.includes("not proof: every new finding still needs its own raw request and response"),
   }));
+
+// ---------- context is usable for 90 days, no longer ----------
+// A run that ended 91 days ago: no handoff is written for it and its scan directory is ignored.
+const OUD = path.join(SCANS, "run-oud-context");
+fs.mkdirSync(OUD, { recursive: true });
+writeJson(path.join(OUD, "scan.json"), { id: "run-oud-context", host: "verlopen.example", url: "https://verlopen.example/", status: "COMPLETE", startedAt: NOW - 91 * DAY - 2 * HOUR, endedAt: NOW - 91 * DAY });
+writeJson(path.join(OUD, "findings.json"), { findings: [{ title: "Oude bevinding", severity: "high", status: "CONFIRMED", endpoint: "GET /oud" }], tested: ["oude test"] });
+const oudKept = writeHandoff(OUD, { lang: "nl" });
+check("writeHandoff keeps nothing for a run that ended more than 90 days ago",
+  oudKept === null, JSON.stringify(oudKept));
+check("a scan directory older than 90 days is not used as previous context",
+  previousScan("verlopen.example", "next") === null && priorPayload("verlopen.example", "next") === null && priorContext("verlopen.example", "next") === "",
+  JSON.stringify(previousScan("verlopen.example", "next")));
+fs.rmSync(OUD, { recursive: true, force: true });
+
+// A run 89 days old still counts, and its handoff carries the expiry (endedAt + 90 days).
+const BIJNA = path.join(SCANS, "run-bijna-context");
+fs.mkdirSync(BIJNA, { recursive: true });
+const bijnaEnded = NOW - 89 * DAY;
+writeJson(path.join(BIJNA, "scan.json"), { id: "run-bijna-context", host: "bijna.example", url: "https://bijna.example/", status: "COMPLETE", startedAt: bijnaEnded - 2 * HOUR, endedAt: bijnaEnded });
+writeJson(path.join(BIJNA, "findings.json"), { findings: [{ title: "Bijna verlopen bevinding", severity: "medium", status: "CONFIRMED", endpoint: "GET /bijna" }], tested: ["bijna test"] });
+const bijnaKept = writeHandoff(BIJNA, { lang: "nl" });
+fs.rmSync(BIJNA, { recursive: true, force: true });
+const bijnaHandoff = readJson(path.join(HANDOFFS, "bijna.example.json"));
+check("a run 89 days old still hands off its context and records the expiry at 90 days",
+  Boolean(bijnaKept) && bijnaKept.expiresAt === bijnaEnded + 90 * DAY && bijnaHandoff.expiresAt === bijnaEnded + 90 * DAY,
+  JSON.stringify({ kept: bijnaKept, file: bijnaHandoff?.expiresAt, expected: bijnaEnded + 90 * DAY }));
+const bijnaContext = priorContext("bijna.example", "next");
+check("priorContext says how old the context is and that it is kept for 90 days",
+  /ended 89 days ago \(context is kept for 90 days after a run\)/.test(bijnaContext),
+  bijnaContext.split("\n").slice(0, 3).join(" | "));
+
+// A handoff file that passed its expiry is ignored at once, even before the cleanup removed it.
+const oudHandoff = readJson(path.join(HANDOFFS, "bijna.example.json"));
+writeJson(path.join(HANDOFFS, "bijna.example.json"), { ...oudHandoff, endedAt: NOW - 91 * DAY, expiresAt: NOW - 1 * DAY });
+check("a handoff past its 90-day expiry is ignored even while the file is still there",
+  previousScan("bijna.example", "next") === null && priorPayload("bijna.example", "next") === null && priorContext("bijna.example", "next") === "",
+  JSON.stringify({ scan: previousScan("bijna.example", "next"), file: fs.existsSync(path.join(HANDOFFS, "bijna.example.json")) }));
+
+// pruneHandoffs removes expired files (and files without a usable time); a fresh one stays.
+writeJson(path.join(HANDOFFS, "stale.example.json"), { version: 1, scanId: "run-stale", host: "stale.example", endedAt: NOW - 100 * DAY, expiresAt: NOW - 10 * DAY });
+writeJson(path.join(HANDOFFS, "kapot.example.json"), { version: 1, host: "kapot.example" });
+const pruned = pruneHandoffs();
+check("pruneHandoffs deletes handoff files past their 90-day window",
+  pruned >= 2
+  && !fs.existsSync(path.join(HANDOFFS, "stale.example.json"))
+  && !fs.existsSync(path.join(HANDOFFS, "kapot.example.json"))
+  && !fs.existsSync(path.join(HANDOFFS, "bijna.example.json")),
+  JSON.stringify({ pruned, files: fs.readdirSync(HANDOFFS) }));
+check("a fresh handoff survives the prune",
+  fs.existsSync(path.join(HANDOFFS, "klant.example.json")) && fs.existsSync(path.join(HANDOFFS, "groot.example.json")),
+  JSON.stringify(fs.readdirSync(HANDOFFS)));
+check("writeHandoff prunes an expired handoff of another host while it writes a fresh one",
+  (() => {
+    writeJson(path.join(HANDOFFS, "oud-andere.example.json"), { version: 1, scanId: "run-oud-andere", host: "oud-andere.example", endedAt: NOW - 120 * DAY, expiresAt: NOW - 30 * DAY });
+    const fresh = path.join(SCANS, "run-fris");
+    fs.mkdirSync(fresh, { recursive: true });
+    writeJson(path.join(fresh, "scan.json"), { id: "run-fris", host: "fris.example", url: "https://fris.example/", status: "COMPLETE", startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR });
+    writeJson(path.join(fresh, "findings.json"), { findings: [{ title: "Frisse bevinding", severity: "low", status: "CONFIRMED" }], tested: [] });
+    writeHandoff(fresh, { lang: "nl" });
+    fs.rmSync(fresh, { recursive: true, force: true });
+    return !fs.existsSync(path.join(HANDOFFS, "oud-andere.example.json")) && fs.existsSync(path.join(HANDOFFS, "fris.example.json"));
+  })(),
+  JSON.stringify(fs.readdirSync(HANDOFFS)));
 
 // ---------- a host with no history gets an empty handoff, not a crash ----------
 check("an unknown host gets no prior payload and an empty context",

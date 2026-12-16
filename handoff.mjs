@@ -8,6 +8,9 @@
 //
 // Benchmarks and demo reports are not a previous engagement with a customer: their directories
 // are skipped. Every value is masked before it is written or put in a prompt (no PII or tokens).
+//
+// A run's context is usable for 90 days after that run, the same window as the sealed report and
+// the findings (retention): older context is not read and the worker removes the file.
 import fs from "node:fs";
 import path from "node:path";
 import { coverageState, readCoverageLog } from "./coverage.mjs";
@@ -24,6 +27,11 @@ const MAX_TESTED_STORED = 80;
 const MAX_TESTED_IN_PROMPT = 20;
 const MAX_DONE_CELLS_IN_PROMPT = 80;
 const PROMPT_MAX_CHARS = 26000;
+
+// How long a previous run's context stays usable. The handoff carries the expiry; reading ignores
+// anything past it, and pruneHandoffs() deletes the file.
+const CONTEXT_RETENTION_DAYS = 90;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 const readJson = (file, fallback) => {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
@@ -43,6 +51,39 @@ const epoch = (value) => {
   const parsed = Date.parse(String(value ?? ""));
   return Number.isFinite(parsed) ? parsed : 0;
 };
+
+/** When a handoff (or a scan on disk) stops being usable: 90 days after the run ended. */
+const usableUntil = (value) => {
+  const explicit = Number(value?.expiresAt || 0);
+  if (Number.isFinite(explicit) && explicit > 0) return explicit;
+  const ended = epoch(value?.endedAt) || epoch(value?.finishedAt) || 0;
+  return ended ? ended + CONTEXT_RETENTION_DAYS * DAY_MS : 0;
+};
+
+/**
+ * Remove handoff files whose 90-day window has passed. Called by the worker on start, every half
+ * hour and before it writes a new handoff, so context is erased together with the report and the
+ * findings at 90 days. A handoff without a usable time is removed as well. Returns how many went.
+ */
+export function pruneHandoffs(now = Date.now()) {
+  let removed = 0;
+  try {
+    for (const file of fs.readdirSync(HANDOFF_DIR).filter((name) => name.endsWith(".json"))) {
+      const full = path.join(HANDOFF_DIR, file);
+      const handoff = readJson(full, null);
+      if (handoff && usableUntil(handoff) > now) continue;
+      try {
+        fs.rmSync(full, { force: true });
+        removed += 1;
+      } catch {
+        // a file we cannot remove is tried again on the next pass
+      }
+    }
+  } catch {
+    // no handoff directory yet
+  }
+  return removed;
+}
 
 const hostKey = (host) => String(host || "").trim().toLowerCase();
 const handoffFileFor = (host) => path.join(HANDOFF_DIR, `${hostKey(host).replace(/[^a-z0-9.-]/g, "_") || "unknown"}.json`);
@@ -112,6 +153,10 @@ export function writeHandoff(scanDir, meta = {}) {
     const lang = String(meta.lang || "nl").toLowerCase().replace(/[^a-z]/g, "") || "nl";
     const findings = Array.isArray(data.findings) ? data.findings : [];
     const tested = Array.isArray(data.tested) ? data.tested : [];
+    const endedAt = epoch(scan.endedAt) || Date.now();
+    const expiresAt = endedAt + CONTEXT_RETENTION_DAYS * DAY_MS;
+    // A run that ended before the window has no context left to keep.
+    if (expiresAt <= Date.now()) return null;
     const handoff = {
       version: 1,
       scanId: scan.id || path.basename(scanDir),
@@ -122,7 +167,9 @@ export function writeHandoff(scanDir, meta = {}) {
       budgetUsd: Number(scan.budgetUsd || 0),
       spentUsd: Number(scan.spentUsd || 0),
       startedAt: epoch(scan.startedAt),
-      endedAt: epoch(scan.endedAt) || Date.now(),
+      endedAt,
+      // The context is usable for 90 days after the run, like the report and the findings.
+      expiresAt,
       writtenAt: Date.now(),
       findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
         n: index + 1,
@@ -142,7 +189,9 @@ export function writeHandoff(scanDir, meta = {}) {
     const file = handoffFileFor(scan.host);
     fs.writeFileSync(`${file}.tmp`, JSON.stringify(handoff, null, 2));
     fs.renameSync(`${file}.tmp`, file);
-    return { file, scanId: handoff.scanId, findings: handoff.findings.length, tested: handoff.tested.length };
+    // Keep the handoff directory clean: anything past its 90 days goes now.
+    pruneHandoffs();
+    return { file, scanId: handoff.scanId, findings: handoff.findings.length, tested: handoff.tested.length, expiresAt: handoff.expiresAt };
   } catch {
     return null;
   }
@@ -152,6 +201,7 @@ export function writeHandoff(scanDir, meta = {}) {
 export function previousScan(host, excludeId) {
   const target = hostKey(host);
   if (!target) return null;
+  const now = Date.now();
   const candidates = [];
 
   // 1. Handoff files: the record the worker kept when it removed the scan directory.
@@ -161,6 +211,8 @@ export function previousScan(host, excludeId) {
       if (!handoff || hostKey(handoff.host) !== target) continue;
       if (handoff.scanId === excludeId) continue;
       if (["running", "queued"].includes(String(handoff.status || "").toLowerCase())) continue;
+      // Older than 90 days: the context is gone, even if the file was not pruned yet.
+      if (usableUntil(handoff) <= now) continue;
       candidates.push({
         kind: "handoff",
         handoff,
@@ -186,6 +238,8 @@ export function previousScan(host, excludeId) {
       if (scan.id === excludeId) continue;
       if (hostKey(scan.host) !== target) continue;
       if (["running", "queued"].includes(String(scan.status || "").toLowerCase())) continue;
+      // The same 90-day window applies to a scan directory that is still on disk.
+      if (usableUntil(scan) <= now) continue;
       candidates.push({
         kind: "scan",
         dir,
@@ -225,6 +279,7 @@ export function priorPayload(host, excludeId) {
       spentUsd: h.spentUsd,
       status: h.status,
       endedAt: h.endedAt,
+      expiresAt: usableUntil(h),
       findings,
       findingCount: Number(h.findingCount ?? findings.length),
       advice: h.advice || null,
@@ -246,6 +301,7 @@ export function priorPayload(host, excludeId) {
     spentUsd: scan.spentUsd,
     status: scan.status,
     endedAt: epoch(scan.endedAt),
+    expiresAt: usableUntil(scan),
     findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
       n: index + 1,
       title: short(f.title, 180),
@@ -271,9 +327,14 @@ export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
   const prior = priorPayload(host, excludeId);
   if (!prior) return "";
 
+  const endedAt = epoch(prior.endedAt);
+  const daysAgo = endedAt ? Math.max(0, Math.floor((Date.now() - endedAt) / DAY_MS)) : 0;
+  const age = endedAt
+    ? `, ended ${daysAgo} day${daysAgo === 1 ? "" : "s"} ago (context is kept for ${CONTEXT_RETENTION_DAYS} days after a run)`
+    : "";
   const lines = [
     "## Previous engagement on this same target",
-    `A previous authorized run exists: scan ${prior.scanId} on ${prior.host}, budget $${Number(prior.budgetUsd || 0).toFixed(0)}, status ${prior.status}.`,
+    `A previous authorized run exists: scan ${prior.scanId} on ${prior.host}, budget $${Number(prior.budgetUsd || 0).toFixed(0)}, status ${prior.status}${age}.`,
     "Use this context to avoid repeating work. Re-test only where the evidence is weak or the previous run stopped early.",
   ];
   const tail = [

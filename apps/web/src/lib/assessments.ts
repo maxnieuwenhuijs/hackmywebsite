@@ -392,6 +392,13 @@ export const WORKING_STATUSES = ["RUNNING", "REPORTING"] as const;
 export const OPEN_STATUSES = ["QUEUED", "PENDING_VERIFICATION", "RUNNING", "REPORTING"] as const;
 export const FINAL_STATUSES = ["COMPLETE", "PARTIAL", "INCONCLUSIVE", "FAILED", "CANCELLED", "REFUNDED"] as const;
 
+/**
+ * How long a finished test's context stays usable for the next test on the same domain: 90 days
+ * after the run, the same window as the sealed report and the findings (handoff.mjs keeps
+ * handoff/<host>.json for exactly this long; the retention job erases the report and findings).
+ */
+export const CONTEXT_RETENTION_DAYS = 90;
+
 export function isOpenStatus(status: string): boolean {
   return (OPEN_STATUSES as readonly string[]).includes(status);
 }

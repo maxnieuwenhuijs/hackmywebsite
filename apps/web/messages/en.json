@@ -885,7 +885,8 @@
       "reportLanguage": "Report language",
       "priorContext": {
         "title": "Include context from earlier tests",
-        "note": "The swarm receives the findings, the advice and the tested areas of your previous test on this domain, so it does not start from zero."
+        "note": "The swarm receives the findings, the advice and the tested areas of your previous test on this domain, so it does not start from zero.",
+        "limit": "Context from a test older than 90 days is no longer used and is erased by then."
       },
       "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
       "statement": {

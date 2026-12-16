@@ -885,7 +885,8 @@
       "reportLanguage": "Aruande keel",
       "priorContext": {
         "title": "Võta varasemate testide kontekst kaasa",
-        "note": "Parv saab sinu eelmise testi leiud, nõuande ja testitud alad sellel domeenil, et mitte alustada nullist."
+        "note": "Parv saab sinu eelmise testi leiud, nõuande ja testitud alad sellel domeenil, et mitte alustada nullist.",
+        "limit": "Üle 90 päeva vana testi konteksti enam ei kasutata ja selleks ajaks on see kustutatud."
       },
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
       "statement": {

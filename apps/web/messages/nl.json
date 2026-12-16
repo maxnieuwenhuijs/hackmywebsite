@@ -885,7 +885,8 @@
       "reportLanguage": "Taal van het rapport",
       "priorContext": {
         "title": "Neem context van eerdere tests mee",
-        "note": "De swarm krijgt de bevindingen, het advies en de geteste gebieden van je vorige test op dit domein mee, zodat hij niet bij nul begint."
+        "note": "De swarm krijgt de bevindingen, het advies en de geteste gebieden van je vorige test op dit domein mee, zodat hij niet bij nul begint.",
+        "limit": "Context van een test die ouder is dan 90 dagen wordt niet gebruikt en is dan gewist."
       },
       "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
       "statement": {

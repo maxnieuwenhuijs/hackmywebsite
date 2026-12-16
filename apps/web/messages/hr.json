@@ -885,7 +885,8 @@
       "reportLanguage": "Jezik izvješća",
       "priorContext": {
         "title": "Uključi kontekst prethodnih testova",
-        "note": "Roj prima nalaze, savjet i testirana područja vašeg prethodnog testa na ovoj domeni pa ne počinje od nule."
+        "note": "Roj prima nalaze, savjet i testirana područja vašeg prethodnog testa na ovoj domeni pa ne počinje od nule.",
+        "limit": "Kontekst testa starijeg od 90 dana više se ne koristi i do tada je izbrisan."
       },
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
       "statement": {

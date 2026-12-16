@@ -885,7 +885,8 @@
       "reportLanguage": "Idioma del informe",
       "priorContext": {
         "title": "Incluir el contexto de pruebas anteriores",
-        "note": "El enjambre recibe los hallazgos, el consejo y las áreas probadas de tu prueba anterior en este dominio, para no empezar desde cero."
+        "note": "El enjambre recibe los hallazgos, el consejo y las áreas probadas de tu prueba anterior en este dominio, para no empezar desde cero.",
+        "limit": "El contexto de una prueba de más de 90 días ya no se usa y para entonces se ha borrado."
       },
       "authorizationNote": "Guardamos un registro de esta autorización con cada prueba: quién la dio, cuándo y para qué dominio y paquete.",
       "statement": {

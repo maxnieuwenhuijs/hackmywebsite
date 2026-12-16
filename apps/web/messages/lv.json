@@ -885,7 +885,8 @@
       "reportLanguage": "Ziņojuma valoda",
       "priorContext": {
         "title": "Iekļaut kontekstu no iepriekšējiem testiem",
-        "note": "Spaits saņem iepriekšējā testa atradumus, padomu un pārbaudītās jomas šajā domēnā, tāpēc tas nesāk no nulles."
+        "note": "Spaits saņem iepriekšējā testa atradumus, padomu un pārbaudītās jomas šajā domēnā, tāpēc tas nesāk no nulles.",
+        "limit": "Konteksts no testa, kas vecāks par 90 dienām, vairs netiek izmantots un līdz tam ir dzēsts."
       },
       "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
       "statement": {

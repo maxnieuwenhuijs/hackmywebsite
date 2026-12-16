@@ -885,7 +885,8 @@
       "reportLanguage": "Sprache des Berichts",
       "priorContext": {
         "title": "Kontext aus früheren Tests mitnehmen",
-        "note": "Der Schwarm erhält die Befunde, den Rat und die getesteten Bereiche deines vorherigen Tests auf dieser Domain und beginnt daher nicht bei null."
+        "note": "Der Schwarm erhält die Befunde, den Rat und die getesteten Bereiche deines vorherigen Tests auf dieser Domain und beginnt daher nicht bei null.",
+        "limit": "Kontext aus einem Test, der älter als 90 Tage ist, wird nicht mehr verwendet und ist dann gelöscht."
       },
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
       "statement": {

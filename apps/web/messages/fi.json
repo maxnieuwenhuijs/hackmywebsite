@@ -885,7 +885,8 @@
       "reportLanguage": "Raportin kieli",
       "priorContext": {
         "title": "Ota aiempien testien konteksti mukaan",
-        "note": "Parvi saa edellisen testisi havainnot, ohjeet ja testatut alueet tällä verkkotunnuksella, joten se ei aloita nollasta."
+        "note": "Parvi saa edellisen testisi havainnot, ohjeet ja testatut alueet tällä verkkotunnuksella, joten se ei aloita nollasta.",
+        "limit": "Yli 90 päivää vanhan testin kontekstia ei enää käytetä, ja se on siihen mennessä poistettu."
       },
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
       "statement": {

@@ -32,7 +32,7 @@ import { collectHostMetrics } from "./host-metrics.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
 import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
-import { writeHandoff } from "../handoff.mjs";
+import { pruneHandoffs, writeHandoff } from "../handoff.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
 const TOKEN = process.env.HMW_WORKER_TOKEN || "local-worker-token-2026";
@@ -637,6 +637,17 @@ async function processRun(claim) {
 
 async function loop() {
   log("started", { web: WEB, runs: RUNS_DIR, version: VERSION, scannerUserAgent: SCANNER_USER_AGENT });
+  // Context from earlier tests is kept for 90 days (handoff.mjs): remove what passed it, and again
+  // every half hour so an idle worker still erases expired context on time.
+  try {
+    const pruned = pruneHandoffs();
+    if (pruned) log("handoffs pruned", { removed: pruned });
+  } catch {}
+  setInterval(() => {
+    try {
+      pruneHandoffs();
+    } catch {}
+  }, 30 * 60 * 1000).unref?.();
   let lastReason = null;
   while (!stopping) {
     let claim = null;

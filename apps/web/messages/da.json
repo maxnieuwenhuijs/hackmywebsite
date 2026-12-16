@@ -885,7 +885,8 @@
       "reportLanguage": "Rapportens sprog",
       "priorContext": {
         "title": "Medtag kontekst fra tidligere tests",
-        "note": "Swarmen får fund, råd og de testede områder fra din tidligere test på dette domæne, så den ikke starter fra nul."
+        "note": "Swarmen får fund, råd og de testede områder fra din tidligere test på dette domæne, så den ikke starter fra nul.",
+        "limit": "Kontekst fra en test, der er ældre end 90 dage, bruges ikke længere og er da slettet."
       },
       "authorizationNote": "Vi gemmer denne tilladelse med hver kørsel: hvem der gav den, hvornår, og for hvilket domæne og hvilken pakke.",
       "statement": {

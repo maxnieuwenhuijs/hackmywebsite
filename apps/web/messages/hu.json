@@ -885,7 +885,8 @@
       "reportLanguage": "A jelentés nyelve",
       "priorContext": {
         "title": "Korábbi tesztek kontextusának bevonása",
-        "note": "A raj megkapja az ezen a domainen végzett korábbi teszt megállapításait, tanácsát és tesztelt területeit, így nem nulláról indul."
+        "note": "A raj megkapja az ezen a domainen végzett korábbi teszt megállapításait, tanácsát és tesztelt területeit, így nem nulláról indul.",
+        "limit": "A 90 napnál régebbi teszt kontextusát már nem használjuk, és addigra törlődik."
       },
       "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
       "statement": {

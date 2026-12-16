@@ -885,7 +885,8 @@
       "reportLanguage": "Langue du rapport",
       "priorContext": {
         "title": "Inclure le contexte des tests précédents",
-        "note": "L'essaim reçoit les résultats, les conseils et les zones testées de votre test précédent sur ce domaine, afin de ne pas repartir de zéro."
+        "note": "L'essaim reçoit les résultats, les conseils et les zones testées de votre test précédent sur ce domaine, afin de ne pas repartir de zéro.",
+        "limit": "Le contexte d'un test de plus de 90 jours n'est plus utilisé et est effacé entre-temps."
       },
       "authorizationNote": "Nous conservons une trace de cette autorisation avec chaque test : qui l’a donnée, quand, et pour quel domaine et quelle formule.",
       "statement": {
