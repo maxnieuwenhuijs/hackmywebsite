@@ -22,8 +22,8 @@ const NOT_A_CUSTOMER_RUN = /^(bench-|demo-|elitetest-)/i;
 const MAX_FINDINGS = 300;
 const MAX_TESTED_STORED = 80;
 const MAX_TESTED_IN_PROMPT = 20;
-const MAX_DONE_CELLS_IN_PROMPT = 40;
-const PROMPT_MAX_CHARS = 16000;
+const MAX_DONE_CELLS_IN_PROMPT = 80;
+const PROMPT_MAX_CHARS = 26000;
 
 const readJson = (file, fallback) => {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
@@ -260,7 +260,8 @@ export function priorPayload(host, excludeId) {
 
 /**
  * The prompt block for the next run: the previous findings, the tested areas, the previous advice.
- * Agents are told to use it to avoid repeating work and never to treat it as proof.
+ * Agents are told to use it to avoid repeating work and never to treat it as proof. The budget is
+ * split so every section gets room: the findings list cannot squeeze the tested areas out.
  */
 export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
   const prior = priorPayload(host, excludeId);
@@ -275,63 +276,87 @@ export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
     "These are leads from the previous run, not proof: every new finding still needs its own raw request and response in this run.",
     "Do not claim a previous finding is fixed unless you verify it. Do not repeat a dead end unless the new budget enables a materially different test.",
   ];
-  // Reserve room for the closing lines and the section headers; fill the rest greedily in order
-  // of importance (findings, tested areas, notes, advice).
-  let size = lines.join("\n").length + tail.join("\n").length + 2;
-  const limit = Math.max(1200, maxChars);
-  const push = (line) => {
-    if (size + line.length + 1 > limit) return false;
-    lines.push(line);
-    size += line.length + 1;
-    return true;
-  };
+  const limit = Math.max(2000, Number(maxChars) || PROMPT_MAX_CHARS);
+  const usable = Math.max(1200, limit - tail.join("\n").length - lines.join("\n").length - 20);
+  const used = () => lines.join("\n").length;
 
   // 1. The findings of the previous report (the whole list, not a top-12 sample).
   const findings = Array.isArray(prior.findings) ? prior.findings : [];
   const totalFindings = Math.max(Number(prior.findingCount || 0), findings.length);
   if (findings.length) {
-    push(`Known findings from the previous run (${totalFindings} in total):`);
+    const budget = Math.floor(usable * 0.62);
+    lines.push(`Known findings from the previous run (${totalFindings} in total):`);
+    const start = used();
     let shown = 0;
     for (const f of findings) {
-      if (!push(`- ${f.severity || "info"} / ${f.status || "unknown"}: ${f.title} (${f.endpoint || "no endpoint"})`)) break;
+      const line = `- ${f.severity || "info"}/${f.status || "unknown"}: ${short(f.title, 140)}${f.endpoint ? ` (${short(f.endpoint, 70)})` : ""}`;
+      if (used() - start + line.length + 1 > budget) break;
+      lines.push(line);
       shown += 1;
     }
-    if (shown < totalFindings) push(`- ... and ${totalFindings - shown} more findings from the same run`);
+    if (shown < findings.length) {
+      const more = `- ... and ${findings.length - shown} more findings from the same run (full list: ${handoffFileFor(prior.host)})`;
+      if (used() - start + more.length + 1 <= budget + 160) lines.push(more);
+    }
   }
 
   // 2. Tested areas: what the previous coverage map finished, per route and test class.
   const coverage = prior.coverage;
   if (coverage && Array.isArray(coverage.done) && coverage.done.length) {
-    push(`Previous tested areas (coverage map: ${Number(coverage.cellsDone || coverage.done.length)} cells done):`);
+    const budget = Math.floor(usable * 0.16);
+    lines.push(`Previous tested areas (coverage map: ${Number(coverage.cellsDone || coverage.done.length)} cells done):`);
+    const start = used();
     let shown = 0;
     for (const cell of coverage.done.slice(0, MAX_DONE_CELLS_IN_PROMPT)) {
-      if (!push(`- ${cell.route}: ${(cell.classes || []).join(", ")}`)) break;
+      const line = `- ${short(cell.route, 70)}: ${(cell.classes || []).slice(0, 8).join(", ")}`;
+      if (used() - start + line.length + 1 > budget) break;
+      lines.push(line);
       shown += 1;
     }
-    if (coverage.done.length > shown) push(`- ... and ${coverage.done.length - shown} more tested routes`);
+    if (coverage.done.length > shown) lines.push(`- ... and ${coverage.done.length - shown} more tested routes`);
   } else if (coverage && Array.isArray(coverage.routes) && coverage.routes.length) {
-    push(`Previous probed routes (${coverage.routes.length}): ${coverage.routes.slice(0, 40).join(", ")}`);
+    const budget = Math.floor(usable * 0.16);
+    lines.push(`Previous probed routes (${coverage.routes.length}):`);
+    const start = used();
+    let shown = 0;
+    for (const route of coverage.routes.slice(0, 80)) {
+      if (used() - start + route.length + 3 > budget) break;
+      lines.push(`- ${route}`);
+      shown += 1;
+    }
+    if (coverage.routes.length > shown) lines.push(`- ... and ${coverage.routes.length - shown} more probed routes`);
   }
 
   // 3. The agents' own tested notes (what was tried and how it went).
   const tested = Array.isArray(prior.tested) ? prior.tested : [];
   const totalTested = Math.max(Number(prior.testedCount || 0), tested.length);
   if (tested.length) {
-    push(`Previous tested notes (${totalTested} in total, the latest ${tested.length} here):`);
+    const budget = Math.floor(usable * 0.1);
+    lines.push(`Previous tested notes (${totalTested} in total):`);
+    const start = used();
     let shown = 0;
     for (const item of tested.slice(-MAX_TESTED_IN_PROMPT)) {
-      if (!push(`- ${item}`)) break;
+      const line = `- ${short(item, 200)}`;
+      if (used() - start + line.length + 1 > budget) break;
+      lines.push(line);
       shown += 1;
     }
-    if (tested.length > shown) push(`- ... and ${tested.length - shown} more tested notes`);
+    if (tested.length > shown) lines.push(`- ... and ${tested.length - shown} more tested notes`);
   }
 
-  // 4. The previous advisor conclusion.
+  // 4. The previous advisor conclusion (headline, summary and its concrete steps).
   if (prior.advice) {
-    push(`Previous advisor conclusion: ${prior.advice.headline || ""}`);
-    if (prior.advice.summary) push(`- ${prior.advice.summary}`);
+    const budget = Math.floor(usable * 0.12);
+    const start = used();
+    lines.push(`Previous advisor conclusion: ${prior.advice.headline || ""}`);
+    if (prior.advice.summary) {
+      const line = `- ${prior.advice.summary}`;
+      if (used() - start + line.length + 1 <= budget) lines.push(line);
+    }
     for (const item of prior.advice.items || []) {
-      push(`- ${item.title || "next step"}${item.extraBudgetUsd ? ` (+$${item.extraBudgetUsd})` : ""}: ${item.what || ""}`);
+      const line = `- ${item.title || "next step"}${item.extraBudgetUsd ? ` (+$${item.extraBudgetUsd})` : ""}: ${item.what || ""}`;
+      if (used() - start + line.length + 1 > budget) break;
+      lines.push(line);
     }
   }
 

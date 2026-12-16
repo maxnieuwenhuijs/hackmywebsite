@@ -129,7 +129,7 @@ check("priorContext masks personal data and warns that prior findings are not pr
   && /not proof: every new finding still needs its own raw request and response/.test(context)
   && /Do not claim a previous finding is fixed unless you verify it/.test(context),
   "masking or proof warning missing");
-check("priorContext stays within its character budget", context.length <= 16200, `length=${context.length}`);
+check("priorContext stays within its character budget", context.length <= 26200, `length=${context.length}`);
 check("priorContext still fits when the run has far more findings (the tail always fits)",
   (() => {
     const many = path.join(SCANS, "run-many");
@@ -142,7 +142,7 @@ check("priorContext still fits when the run has far more findings (the tail alwa
     writeHandoff(many, { lang: "nl" });
     fs.rmSync(many, { recursive: true, force: true });
     const big = priorContext("veel.example", "next");
-    return big.length <= 16200 && big.includes("not proof: every new finding still needs its own raw request and response");
+    return big.length <= 26200 && big.includes("not proof: every new finding still needs its own raw request and response");
   })(),
   "priorContext over budget or tail cut off");
 
@@ -208,6 +208,55 @@ check("a run without advice or coverage still hands off its findings",
 check("writeHandoff returns null when there is no scan to keep",
   writeHandoff(path.join(SCRATCH, "bestaat-niet"), { lang: "nl" }) === null,
   "expected null for a missing scan directory");
+
+// ---------- a big run: every section survives the prompt budget ----------
+const BIG = path.join(SCANS, "run-groot");
+fs.mkdirSync(BIG, { recursive: true });
+writeJson(path.join(BIG, "scan.json"), { id: "run-groot", host: "groot.example", url: "https://groot.example/", status: "COMPLETE", startedAt: 1700000000000, endedAt: 1700003600000, budgetUsd: 21.65 });
+writeJson(path.join(BIG, "findings.json"), {
+  findings: Array.from({ length: 140 }, (_, i) => ({
+    title: `Bevinding ${i + 1}: een beschrijving van een beveiligingsprobleem met ongeveer de lengte die agenten schrijven`,
+    severity: ["high", "medium", "low"][i % 3], status: i % 5 === 0 ? "SUSPECTED" : "CONFIRMED",
+    endpoint: `GET /pad/naar/het/probleem/${i + 1}`, evidence: { observed: `observatie ${i + 1}` },
+  })),
+  tested: Array.from({ length: 100 }, (_, i) => `test ${i + 1}: /pad/${i + 1} geprobeerd met status ${200 + i} en een korte toelichting`),
+});
+writeJson(path.join(BIG, "advice.nl.json"), {
+  headline: "Beveilig de adminpagina's nu",
+  summary: "Deze run vond veel ernstige problemen op de beheerpagina's en de API's.",
+  limits: "Meer dekking geeft geen garantie.",
+  items: [
+    { title: "Sluit /admin af", what: "Zet auth voor de adminroutes.", why: "Iedereen kan meekijken.", expected: "401 voor anoniem.", extraBudgetUsd: 5 },
+    { title: "Beperk de alerts-API", what: "Rate limit op de e-mail-keyed endpoints.", why: "Onbeperkt misbruik.", expected: "429 na 20 pogingen.", extraBudgetUsd: 4 },
+    { title: "Test de admin-API's", what: "Controleer alle /api/admin-routes op auth.", why: "Sommige zijn open.", expected: "Elke route geeft 401.", extraBudgetUsd: 3 },
+    { title: "Controleer de tokens", what: "Kijk of tokens in antwoorden lekken.", why: "PATCH lekt ze.", expected: "Geen token in respons.", extraBudgetUsd: 2 },
+  ],
+});
+fs.writeFileSync(path.join(BIG, "coverage.jsonl"), [
+  ...Array.from({ length: 30 }, (_, i) => ({ op: "route", route: `/admin/pagina-${i + 1}`, agent: "mapper" })),
+  ...Array.from({ length: 39 }, (_, i) => ({ op: "done", route: `/admin/pagina-${i + 1}`, class: ["authz-bypass", "idor", "api-auth"][i % 3], agent: "authz-r1" })),
+].map((row) => JSON.stringify(row)).join("\n") + "\n");
+writeHandoff(BIG, { lang: "nl" });
+fs.rmSync(BIG, { recursive: true, force: true });
+const bigContext = priorContext("groot.example", "next");
+check("big run: all 140 findings, tested areas, tested notes and advice are in the prompt",
+  bigContext.length <= 26200
+  && bigContext.includes("Known findings from the previous run (140 in total):")
+  && bigContext.includes("- /admin/pagina-1: authz-bypass")
+  && bigContext.includes("Previous tested areas (coverage map:")
+  && bigContext.includes("Previous tested notes (100 in total):")
+  && bigContext.includes("- test 100:")
+  && bigContext.includes("Previous advisor conclusion: Beveilig de adminpagina's nu")
+  && bigContext.includes("Sluit /admin af")
+  && bigContext.includes("not proof: every new finding still needs its own raw request and response"),
+  JSON.stringify({
+    length: bigContext.length,
+    findingsHeader: bigContext.includes("Known findings from the previous run (140 in total):"),
+    coverageCell: bigContext.includes("- /admin/pagina-1: authz-bypass"),
+    tested: bigContext.includes("- test 100:"),
+    advice: bigContext.includes("Sluit /admin af"),
+    tail: bigContext.includes("not proof: every new finding still needs its own raw request and response"),
+  }));
 
 // ---------- a host with no history gets an empty handoff, not a crash ----------
 check("an unknown host gets no prior payload and an empty context",
