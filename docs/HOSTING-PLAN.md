@@ -116,7 +116,7 @@ Deliverables: `lib/cost.mjs`, `cost.json` per scan, `tools/cost-report.mjs`, `do
 
 | Item | Value | Notes |
 |---|---|---|
-| LLM rates | $0.80/M in, $1.60/M out, $0.15/M cache-read | `pricing.json` |
+| LLM rates (at the time, Flash 1.0) | $0.80/M in, $1.60/M out, $0.15/M cache-read; since 2026-12-16 Flash 1214: $1.60/$3.20/$0.30 per 1M (`docs/COST-MODEL.md`) | `pricing.json` |
 | Measured average | $0.0227/step, $0.222/finding | 21 runs, 1,254 steps, $28.46 |
 | Variance | ~3x per run ($0.013-$0.134/step) | long transcripts pricier; use per-mode medians |
 | Report AI | $0.066/language measured | 8 languages ~ $0.53 if all generated |
