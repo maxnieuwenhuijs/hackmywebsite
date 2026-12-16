@@ -14,7 +14,7 @@ const HANDOFFS = path.join(SCRATCH, "handoff");
 
 process.env.HMW_SCANS_DIR = SCANS;
 process.env.HMW_HANDOFF_DIR = HANDOFFS;
-const { writeHandoff, pruneHandoffs, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
+const { writeHandoff, pruneHandoffs, pruneOldScans, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
 
 const NOW = Date.now();
 const HOUR = 60 * 60 * 1000;
@@ -90,6 +90,10 @@ check("the handoff file masks personal data before it is written",
   !fs.readFileSync(path.join(HANDOFFS, "klant.example.json"), "utf8").includes("jan@klant.example")
   && handoffFile.findings[0].title.includes("j***@klant.example"),
   handoffFile.findings[0].title);
+check("the handoff keeps no report text and no evidence excerpt",
+  handoffFile.advice === undefined
+  && handoffFile.findings.every((f) => f.observed === undefined && Object.keys(f).sort().join(",") === "endpoint,n,severity,status,title"),
+  JSON.stringify({ keys: Object.keys(handoffFile), findingKeys: Object.keys(handoffFile.findings[0] || {}) }));
 fs.rmSync(SRC, { recursive: true, force: true }); // what the worker does after sealing the report
 
 // ---------- the next run on the same host ----------
@@ -100,9 +104,9 @@ check("priorPayload returns the previous run from the handoff file (the scan dir
 check("priorPayload carries every previous finding (not a top-12 sample)",
   prior?.findings.length === 25 && prior?.findingCount === 25 && prior.findings.some((f) => f.title === "Bevinding nummer 25 op de site"),
   JSON.stringify({ findings: prior?.findings?.length, count: prior?.findingCount }));
-check("priorPayload carries the previous advice",
-  prior?.advice?.headline === "Beveilig eerst de adminpagina's" && prior?.advice?.items?.length === 2,
-  JSON.stringify(prior?.advice));
+check("priorPayload carries no advice: the report's advice is not part of the context",
+  prior?.advice === undefined && !JSON.stringify(prior).includes("Beveilig eerst de adminpagina's"),
+  JSON.stringify(prior && Object.keys(prior)));
 check("priorPayload carries the tested areas from the coverage map",
   Array.isArray(prior?.coverage?.done) && prior?.coverage.done.length === 2
   && prior.coverage.done.some((cell) => cell.route === "/admin/alerts" && cell.classes.includes("authz-bypass") && cell.classes.includes("idor")),
@@ -124,11 +128,10 @@ check("priorContext lists the tested areas per route and class",
   && context.includes("- /admin/alerts: authz-bypass, idor")
   && context.includes("- /api/subscriber: api-auth"),
   context.split("\n").filter((line) => line.includes("coverage map") || line.includes("- /admin/alerts") || line.includes("- /api/subscriber")).join(" | "));
-check("priorContext lists tested notes and the previous advice",
+check("priorContext lists tested notes and no report text or advice",
   context.includes("Previous tested notes") && context.includes("test 25:")
-  && context.includes("Previous advisor conclusion: Beveilig eerst de adminpagina's")
-  && context.includes("Sluit /admin af"),
-  "tested notes or advice missing");
+  && !context.includes("Previous advisor conclusion") && !context.includes("Beveilig eerst de adminpagina's") && !context.includes("Sluit /admin af"),
+  "tested notes missing or report text leaked into the prompt");
 check("priorContext masks personal data and warns that prior findings are not proof",
   !context.includes("jan@klant.example")
   && /not proof: every new finding still needs its own raw request and response/.test(context)
@@ -208,7 +211,7 @@ check("a new run for the same host replaces the previous handoff",
   readJson(path.join(HANDOFFS, "klant.example.json")).scanId === "run-prev" && fs.readdirSync(HANDOFFS).filter((f) => f.startsWith("klant.example")).length === 1,
   JSON.stringify(fs.readdirSync(HANDOFFS)));
 
-// ---------- a run without advice or coverage still hands off what it has ----------
+// ---------- a run without coverage still hands off what it has (an advice file is ignored) ----------
 const BARE = path.join(SCANS, "run-bare");
 fs.mkdirSync(BARE, { recursive: true });
 writeJson(path.join(BARE, "scan.json"), { id: "run-bare", host: "kaal.example", url: "https://kaal.example/", status: "PARTIAL", startedAt: NOW - 2 * HOUR, endedAt: NOW - HOUR });
@@ -216,8 +219,8 @@ writeJson(path.join(BARE, "findings.json"), { findings: [{ title: "Kale bevindin
 const bareKept = writeHandoff(BARE, { lang: "nl" });
 fs.rmSync(BARE, { recursive: true, force: true });
 const bare = priorPayload("kaal.example", "next");
-check("a run without advice or coverage still hands off its findings",
-  Boolean(bareKept) && bare?.advice === null && bare?.coverage === null && bare?.findings?.length === 1 && /Kale bevinding/.test(priorContext("kaal.example", "next")),
+check("a run without coverage still hands off its findings, and keeps no advice",
+  Boolean(bareKept) && bare?.advice === undefined && bare?.coverage === null && bare?.findings?.length === 1 && /Kale bevinding/.test(priorContext("kaal.example", "next")),
   JSON.stringify({ kept: bareKept, advice: bare?.advice, coverage: bare?.coverage, findings: bare?.findings?.length }));
 check("writeHandoff returns null when there is no scan to keep",
   writeHandoff(path.join(SCRATCH, "bestaat-niet"), { lang: "nl" }) === null,
@@ -253,22 +256,23 @@ fs.writeFileSync(path.join(BIG, "coverage.jsonl"), [
 writeHandoff(BIG, { lang: "nl" });
 fs.rmSync(BIG, { recursive: true, force: true });
 const bigContext = priorContext("groot.example", "next");
-check("big run: all 140 findings, tested areas, tested notes and advice are in the prompt",
+check("big run: all 140 findings, tested areas and tested notes are in the prompt, no advice",
   bigContext.length <= 26200
   && bigContext.includes("Known findings from the previous run (140 in total):")
   && bigContext.includes("- /admin/pagina-1: authz-bypass")
   && bigContext.includes("Previous tested areas (coverage map:")
   && bigContext.includes("Previous tested notes (100 in total):")
   && bigContext.includes("- test 100:")
-  && bigContext.includes("Previous advisor conclusion: Beveilig de adminpagina's nu")
-  && bigContext.includes("Sluit /admin af")
+  && !bigContext.includes("Previous advisor conclusion")
+  && !bigContext.includes("Beveilig de adminpagina's nu")
+  && !bigContext.includes("Sluit /admin af")
   && bigContext.includes("not proof: every new finding still needs its own raw request and response"),
   JSON.stringify({
     length: bigContext.length,
     findingsHeader: bigContext.includes("Known findings from the previous run (140 in total):"),
     coverageCell: bigContext.includes("- /admin/pagina-1: authz-bypass"),
     tested: bigContext.includes("- test 100:"),
-    advice: bigContext.includes("Sluit /admin af"),
+    adviceLeaked: bigContext.includes("Previous advisor conclusion") || bigContext.includes("Sluit /admin af"),
     tail: bigContext.includes("not proof: every new finding still needs its own raw request and response"),
   }));
 
@@ -335,6 +339,25 @@ check("writeHandoff prunes an expired handoff of another host while it writes a 
     return !fs.existsSync(path.join(HANDOFFS, "oud-andere.example.json")) && fs.existsSync(path.join(HANDOFFS, "fris.example.json"));
   })(),
   JSON.stringify(fs.readdirSync(HANDOFFS)));
+
+// ---------- kept scan directories are pruned at 90 days too (bench/demo untouched) ----------
+const OUDE_SCAN = path.join(SCANS, "klant-oude-scan");
+fs.mkdirSync(OUDE_SCAN, { recursive: true });
+writeJson(path.join(OUDE_SCAN, "scan.json"), { id: "klant-oude-scan", host: "oud.example", url: "https://oud.example/", status: "COMPLETE", startedAt: NOW - 95 * DAY - 2 * HOUR, endedAt: NOW - 95 * DAY });
+fs.writeFileSync(path.join(OUDE_SCAN, "rapport.nl.html"), "plaintext report that must not outlive the retention window");
+const OUD_BENCH = path.join(SCANS, "bench-oud-20260101");
+fs.mkdirSync(OUD_BENCH, { recursive: true });
+writeJson(path.join(OUD_BENCH, "scan.json"), { id: "bench-oud-20260101", host: "bench.example", status: "COMPLETE", startedAt: NOW - 200 * DAY, endedAt: NOW - 200 * DAY });
+const OUD_DEMO = path.join(SCANS, "demo-oud-20260101");
+fs.mkdirSync(OUD_DEMO, { recursive: true });
+writeJson(path.join(OUD_DEMO, "scan.json"), { id: "demo-oud-20260101", host: "demo.example", status: "COMPLETE", startedAt: NOW - 200 * DAY, endedAt: NOW - 200 * DAY });
+const scansPruned = pruneOldScans();
+check("pruneOldScans removes a scan directory past 90 days (kept evidence or report text does not stay)",
+  scansPruned >= 1 && !fs.existsSync(OUDE_SCAN),
+  JSON.stringify({ scansPruned, exists: fs.existsSync(OUDE_SCAN) }));
+check("pruneOldScans leaves benchmark/demo directories and fresh scan directories alone",
+  fs.existsSync(OUD_BENCH) && fs.existsSync(OUD_DEMO) && fs.existsSync(LOKAAL),
+  JSON.stringify({ bench: fs.existsSync(OUD_BENCH), demo: fs.existsSync(OUD_DEMO), fresh: fs.existsSync(LOKAAL) }));
 
 // ---------- a host with no history gets an empty handoff, not a crash ----------
 check("an unknown host gets no prior payload and an empty context",

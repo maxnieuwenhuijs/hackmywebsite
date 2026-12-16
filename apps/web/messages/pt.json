@@ -885,7 +885,7 @@
       "reportLanguage": "Idioma do relatório",
       "priorContext": {
         "title": "Incluir o contexto de testes anteriores",
-        "note": "O enxame recebe as conclusões, o conselho e as áreas testadas do seu teste anterior neste domínio, para não começar do zero.",
+        "note": "O enxame recebe as conclusões e as áreas testadas do seu teste anterior neste domínio, para não começar do zero.",
         "limit": "O contexto de um teste com mais de 90 dias já não é usado e, entretanto, foi apagado."
       },
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
@@ -1160,7 +1160,7 @@
       "anHour": "uma hora",
       "rules": "O código de entrega expira ao fim de 48 horas. A sua frase-passe é necessária para desencriptar. Um novo código substitui o atual e segue apenas para o endereço da conta. No máximo {limit} novos códigos por hora.",
       "localCode": "Código de entrega local: {code}",
-      "retention": "O seu relatório selado fica disponível durante 90 dias após o teste e depois é apagado automaticamente. Está cifrado com a sua chave; não conseguimos lê-lo."
+      "retention": "O seu relatório selado fica disponível durante 90 dias após o teste e depois é apagado automaticamente. O relatório completo e as provas estão cifrados com a sua chave; não conseguimos lê-los. Guardamos a breve lista de conclusões e as áreas testadas sem cifra durante até 90 dias; um teste seguinte só as usa se marcar essa caixa ao iniciar."
     },
     "swarm": {
       "warning": "aviso",

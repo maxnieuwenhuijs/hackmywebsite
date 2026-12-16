@@ -885,7 +885,7 @@
       "reportLanguage": "Ziņojuma valoda",
       "priorContext": {
         "title": "Iekļaut kontekstu no iepriekšējiem testiem",
-        "note": "Spaits saņem iepriekšējā testa atradumus, padomu un pārbaudītās jomas šajā domēnā, tāpēc tas nesāk no nulles.",
+        "note": "Spaits saņem iepriekšējā testa atradumus un pārbaudītās jomas šajā domēnā, tāpēc tas nesāk no nulles.",
         "limit": "Konteksts no testa, kas vecāks par 90 dienām, vairs netiek izmantots un līdz tam ir dzēsts."
       },
       "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
@@ -1160,7 +1160,7 @@
       "anHour": "stundas",
       "rules": "Piegādes kods beidzas pēc 48 stundām. Atšifrēšanai vajadzīga jūsu paroles frāze. Jauns kods aizstāj pašreizējo un tiek nosūtīts tikai uz konta adresi. Ne vairāk kā {limit} jauni kodi stundā.",
       "localCode": "Lokālais piegādes kods: {code}",
-      "retention": "Jūsu aizzīmogotā atskaite pēc testa ir pieejama 90 dienas un pēc tam tiek automātiski dzēsta. Tā ir šifrēta ar jūsu atslēgu; mēs to nevaram izlasīt."
+      "retention": "Jūsu aizzīmogotā atskaite pēc testa ir pieejama 90 dienas un pēc tam tiek automātiski dzēsta. Pilnā atskaite un pierādījumi ir šifrēti ar jūsu atslēgu; mēs tos nevaram izlasīt. Īso atradumu sarakstu un pārbaudītās jomas mēs glabājam nešifrētas līdz 90 dienām; nākamais tests tās izmanto tikai tad, ja sākot to atzīmējat."
     },
     "swarm": {
       "warning": "brīdinājums",

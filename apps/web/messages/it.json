@@ -885,7 +885,7 @@
       "reportLanguage": "Lingua del report",
       "priorContext": {
         "title": "Includi il contesto dei test precedenti",
-        "note": "Lo swarm riceve i risultati, i consigli e le aree testate del tuo test precedente su questo dominio, così non riparte da zero.",
+        "note": "Lo swarm riceve i risultati e le aree testate del tuo test precedente su questo dominio, così non riparte da zero.",
         "limit": "Il contesto di un test più vecchio di 90 giorni non viene più usato e a quel punto è cancellato."
       },
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
@@ -1160,7 +1160,7 @@
       "anHour": "un’ora",
       "rules": "Il codice di consegna scade dopo 48 ore. Per decifrare serve la tua passphrase. Un nuovo codice sostituisce quello attuale e va solo all’indirizzo dell’account. Al massimo {limit} nuovi codici all’ora.",
       "localCode": "Codice di consegna locale: {code}",
-      "retention": "Il tuo report sigillato resta disponibile per 90 giorni dopo il test e poi viene cancellato automaticamente. È cifrato con la tua chiave; non possiamo leggerlo."
+      "retention": "Il tuo report sigillato resta disponibile per 90 giorni dopo il test e poi viene cancellato automaticamente. Il report completo e le prove sono cifrati con la tua chiave; non possiamo leggerli. Conserviamo l'elenco breve dei risultati e le aree testate in chiaro per un massimo di 90 giorni; un test successivo li usa solo se spunti quella casella all'avvio."
     },
     "swarm": {
       "warning": "avviso",

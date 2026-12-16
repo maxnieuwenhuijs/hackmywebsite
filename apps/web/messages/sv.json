@@ -885,7 +885,7 @@
       "reportLanguage": "Rapportens språk",
       "priorContext": {
         "title": "Ta med kontext från tidigare tester",
-        "note": "Svärmen får fynden, rådet och de testade områdena från ditt tidigare test på den här domänen, så den börjar inte från noll.",
+        "note": "Svärmen får fynden och de testade områdena från ditt tidigare test på den här domänen, så den börjar inte från noll.",
         "limit": "Kontext från ett test som är äldre än 90 dagar används inte längre och är då raderat."
       },
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
@@ -1160,7 +1160,7 @@
       "anHour": "en timme",
       "rules": "Leveranskoden går ut efter 48 timmar. Din lösenfras krävs för att dekryptera. En ny kod ersätter den nuvarande och skickas bara till kontots adress. Högst {limit} nya koder per timme.",
       "localCode": "Lokal leveranskod: {code}",
-      "retention": "Din förseglade rapport är tillgänglig i 90 dagar efter testet och raderas sedan automatiskt. Den är krypterad med din nyckel; vi kan inte läsa den."
+      "retention": "Din förseglade rapport är tillgänglig i 90 dagar efter testet och raderas sedan automatiskt. Hela rapporten och bevisen är krypterade med din nyckel; vi kan inte läsa dem. Den korta listan över fynd och de testade områdena förvarar vi okrypterade i upp till 90 dagar; ett nästa test använder dem bara om du kryssar i rutan vid start."
     },
     "swarm": {
       "warning": "varning",

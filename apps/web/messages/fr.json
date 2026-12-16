@@ -885,7 +885,7 @@
       "reportLanguage": "Langue du rapport",
       "priorContext": {
         "title": "Inclure le contexte des tests précédents",
-        "note": "L'essaim reçoit les résultats, les conseils et les zones testées de votre test précédent sur ce domaine, afin de ne pas repartir de zéro.",
+        "note": "L'essaim reçoit les résultats et les zones testées de votre test précédent sur ce domaine, afin de ne pas repartir de zéro.",
         "limit": "Le contexte d'un test de plus de 90 jours n'est plus utilisé et est effacé entre-temps."
       },
       "authorizationNote": "Nous conservons une trace de cette autorisation avec chaque test : qui l’a donnée, quand, et pour quel domaine et quelle formule.",
@@ -1160,7 +1160,7 @@
       "anHour": "une heure",
       "rules": "Le code de remise expire après 48 heures. Votre phrase secrète est nécessaire pour déchiffrer. Un nouveau code remplace le code actuel et est envoyé uniquement à l’adresse du compte. Au maximum {limit} nouveaux codes par heure.",
       "localCode": "Code de remise local : {code}",
-      "retention": "Votre rapport scellé reste disponible pendant 90 jours après le test, puis il est effacé automatiquement. Il est chiffré avec votre clé ; nous ne pouvons pas le lire."
+      "retention": "Votre rapport scellé reste disponible pendant 90 jours après le test, puis il est effacé automatiquement. Le rapport complet et les preuves sont chiffrés avec votre clé ; nous ne pouvons pas les lire. Nous conservons la courte liste des résultats et les zones testées en clair pendant 90 jours au plus ; un test suivant ne les utilise que si vous cochez cette case au démarrage."
     },
     "swarm": {
       "warning": "avertissement",

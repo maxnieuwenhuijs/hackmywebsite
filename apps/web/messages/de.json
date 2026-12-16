@@ -885,7 +885,7 @@
       "reportLanguage": "Sprache des Berichts",
       "priorContext": {
         "title": "Kontext aus früheren Tests mitnehmen",
-        "note": "Der Schwarm erhält die Befunde, den Rat und die getesteten Bereiche deines vorherigen Tests auf dieser Domain und beginnt daher nicht bei null.",
+        "note": "Der Schwarm erhält die Befunde und die getesteten Bereiche deines vorherigen Tests auf dieser Domain und beginnt daher nicht bei null.",
         "limit": "Kontext aus einem Test, der älter als 90 Tage ist, wird nicht mehr verwendet und ist dann gelöscht."
       },
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
@@ -1160,7 +1160,7 @@
       "anHour": "einer Stunde",
       "rules": "Der Zustellcode läuft nach 48 Stunden ab. Zum Entschlüsseln ist Ihre Passphrase erforderlich. Ein neuer Code ersetzt den aktuellen und geht nur an die Kontoadresse. Höchstens {limit} neue Codes pro Stunde.",
       "localCode": "Lokaler Zustellcode: {code}",
-      "retention": "Ihr versiegelter Bericht bleibt 90 Tage nach dem Test verfügbar und wird danach automatisch gelöscht. Er ist mit Ihrem Schlüssel verschlüsselt; wir können ihn nicht lesen."
+      "retention": "Dein versiegelter Bericht bleibt 90 Tage nach dem Test verfügbar und wird danach automatisch gelöscht. Der vollständige Bericht und die Belege sind mit deinem Schlüssel verschlüsselt; wir können sie nicht lesen. Die kurze Liste der Befunde und die getesteten Bereiche bewahren wir bis zu 90 Tage unverschlüsselt auf; ein nächster Test nutzt sie nur, wenn du das beim Starten anhakt."
     },
     "swarm": {
       "warning": "Warnung",

@@ -885,7 +885,7 @@
       "reportLanguage": "Rapor dili",
       "priorContext": {
         "title": "Önceki testlerin bağlamını dahil et",
-        "note": "Sürü, bu alan adındaki önceki testinizin bulgularını, önerilerini ve test edilen alanlarını alır; böylece sıfırdan başlamaz.",
+        "note": "Sürü, bu alan adındaki önceki testinizin bulgularını ve test edilen alanlarını alır; böylece sıfırdan başlamaz.",
         "limit": "90 günden eski bir testin bağlamı artık kullanılmaz ve o zamana kadar silinmiş olur."
       },
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
@@ -1160,7 +1160,7 @@
       "anHour": "bir saat",
       "rules": "Teslim kodunun süresi 48 saat sonra dolar. Şifreyi çözmek için parolanız gerekir. Yeni bir kod mevcut kodun yerini alır ve yalnızca hesap adresine gönderilir. Saatte en fazla {limit} yeni kod.",
       "localCode": "Yerel teslim kodu: {code}",
-      "retention": "Mühürlü raporunuz testten sonra 90 gün boyunca kullanılabilir kalır ve ardından otomatik olarak silinir. Sizin anahtarınızla şifrelenmiştir; biz okuyamayız."
+      "retention": "Mühürlü raporunuz testten sonra 90 gün boyunca kullanılabilir kalır ve ardından otomatik olarak silinir. Tam rapor ve kanıtlar sizin anahtarınızla şifrelenmiştir; biz okuyamayız. Kısa bulgu listesini ve test edilen alanları en fazla 90 gün şifresiz saklarız; bir sonraki test bunları yalnızca başlarken o kutuyu işaretlerseniz kullanır."
     },
     "swarm": {
       "warning": "uyarı",

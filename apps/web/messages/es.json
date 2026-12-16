@@ -885,7 +885,7 @@
       "reportLanguage": "Idioma del informe",
       "priorContext": {
         "title": "Incluir el contexto de pruebas anteriores",
-        "note": "El enjambre recibe los hallazgos, el consejo y las áreas probadas de tu prueba anterior en este dominio, para no empezar desde cero.",
+        "note": "El enjambre recibe los hallazgos y las áreas probadas de tu prueba anterior en este dominio, para no empezar desde cero.",
         "limit": "El contexto de una prueba de más de 90 días ya no se usa y para entonces se ha borrado."
       },
       "authorizationNote": "Guardamos un registro de esta autorización con cada prueba: quién la dio, cuándo y para qué dominio y paquete.",
@@ -1160,7 +1160,7 @@
       "anHour": "una hora",
       "rules": "El código de entrega caduca a las 48 horas. Se necesita tu frase de contraseña para descifrar. Un código nuevo sustituye al actual y solo se envía a la dirección de la cuenta. Como máximo {limit} códigos nuevos por hora.",
       "localCode": "Código de entrega local: {code}",
-      "retention": "Tu informe sellado sigue disponible durante 90 días después del test y luego se borra automáticamente. Está cifrado con tu clave; nosotros no podemos leerlo."
+      "retention": "Tu informe sellado sigue disponible durante 90 días después del test y luego se borra automáticamente. El informe completo y las pruebas están cifrados con tu clave; no podemos leerlos. Conservamos la breve lista de hallazgos y las áreas probadas sin cifrar durante un máximo de 90 días; una prueba siguiente solo los usa si marcas esa casilla al empezar."
     },
     "swarm": {
       "warning": "aviso",

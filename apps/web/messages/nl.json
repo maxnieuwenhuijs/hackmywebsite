@@ -885,7 +885,7 @@
       "reportLanguage": "Taal van het rapport",
       "priorContext": {
         "title": "Neem context van eerdere tests mee",
-        "note": "De swarm krijgt de bevindingen, het advies en de geteste gebieden van je vorige test op dit domein mee, zodat hij niet bij nul begint.",
+        "note": "De swarm krijgt de bevindingen en de geteste gebieden van je vorige test op dit domein mee, zodat hij niet bij nul begint.",
         "limit": "Context van een test die ouder is dan 90 dagen wordt niet gebruikt en is dan gewist."
       },
       "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
@@ -1160,7 +1160,7 @@
       "anHour": "een uur",
       "rules": "De leveringscode verloopt na 48 uur. Je wachtwoordzin is nodig om te ontsleutelen. Een nieuwe code vervangt de huidige en gaat alleen naar het adres van het account. Maximaal {limit} nieuwe codes per uur.",
       "localCode": "Lokale leveringscode: {code}",
-      "retention": "Je verzegelde rapport blijft 90 dagen na de test beschikbaar en wordt daarna automatisch gewist. Het is met jouw sleutel versleuteld; wij kunnen het niet lezen."
+      "retention": "Je verzegelde rapport blijft 90 dagen na de test beschikbaar en wordt daarna automatisch gewist. Het volledige rapport en het bewijs zijn met jouw sleutel versleuteld; die kunnen wij niet lezen. De korte bevindingenlijst en de geteste gebieden bewaren we tot 90 dagen onversleuteld; een volgende test gebruikt ze alleen als je dat bij het starten aanvinkt."
     },
     "swarm": {
       "warning": "waarschuwing",
@@ -1386,7 +1386,7 @@
       },
       "read": {
         "q": "Kunnen jullie mijn rapport lezen?",
-        "a": "Nee. Het eindrapport is verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Medewerkers en support kunnen alleen versleutelde gegevens downloaden. De testpagina toont titels van bevindingen met hun ernst en endpoint, en de voortgang, tijdens de test en zolang de leveringscode geldig is. Het bewijs en het volledige rapport worden alleen als verzegelde bundel bewaard. Het verzegelde rapport blijft 90 dagen na de test beschikbaar; daarna wordt het automatisch gewist."
+        "a": "Nee. Het eindrapport en het bewijs zijn verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Medewerkers en support kunnen alleen versleutelde gegevens downloaden. De testpagina toont titels van bevindingen met hun ernst en endpoint, en de voortgang, tijdens de test en zolang de leveringscode geldig is. Het bewijs en het volledige rapport worden alleen als verzegelde bundel bewaard. De korte bevindingenlijst en de geteste gebieden bewaren we tot 90 dagen onversleuteld, zodat een volgende test daarop kan voortbouwen; die context gaat alleen mee als je dat bij het starten aanvinkt."
       },
       "open": {
         "q": "Hoe open ik mijn rapport?",
@@ -2690,7 +2690,7 @@
         "faq": {
           "0": {
             "q": "Wie kan mijn rapport lezen?",
-            "a": "Alleen jij. Het eindrapport is verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang, zolang de leveringscode geldig is. Het verzegelde rapport blijft 90 dagen na de test beschikbaar; daarna wordt het automatisch gewist."
+            "a": "Alleen jij. Het eindrapport en het bewijs zijn verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang, zolang de leveringscode geldig is. De korte bevindingenlijst en de geteste gebieden bewaren we tot 90 dagen onversleuteld voor een volgende test; die gaat alleen mee als je dat bij het starten aanvinkt. Het verzegelde rapport blijft 90 dagen na de test beschikbaar; daarna wordt het automatisch gewist."
           },
           "1": {
             "q": "Kan ik het rapport delen met mijn developer?",

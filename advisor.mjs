@@ -125,7 +125,6 @@ const priorText = prior ? JSON.stringify({
   budgetUsd: prior.budgetUsd,
   status: prior.status,
   findings: prior.findings.map((finding) => ({ title: finding.title, severity: finding.severity, status: finding.status })),
-  advice: prior.advice,
 }, null, 1) : "none";
 
 const prompt = `Je bent een senior penetration test lead. Je schrijft een kort advies voor de eigenaar van ${scan.url} boven aan het rapport.

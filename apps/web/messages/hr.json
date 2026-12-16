@@ -885,7 +885,7 @@
       "reportLanguage": "Jezik izvješća",
       "priorContext": {
         "title": "Uključi kontekst prethodnih testova",
-        "note": "Roj prima nalaze, savjet i testirana područja vašeg prethodnog testa na ovoj domeni pa ne počinje od nule.",
+        "note": "Roj prima nalaze i testirana područja vašeg prethodnog testa na ovoj domeni pa ne počinje od nule.",
         "limit": "Kontekst testa starijeg od 90 dana više se ne koristi i do tada je izbrisan."
       },
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
@@ -1160,7 +1160,7 @@
       "anHour": "sat vremena",
       "rules": "Kod za preuzimanje istječe nakon 48 sati. Za dešifriranje je potrebna vaša lozinka. Novi kod zamjenjuje trenutačni i šalje se samo na adresu računa. Najviše {limit} novih kodova na sat.",
       "localCode": "Lokalni kod za preuzimanje: {code}",
-      "retention": "Vaše zapečaćeno izvješće ostaje dostupno 90 dana nakon testa i zatim se automatski briše. Šifrirano je vašim ključem; ne možemo ga pročitati."
+      "retention": "Vaše zapečaćeno izvješće ostaje dostupno 90 dana nakon testa i zatim se automatski briše. Cijelo izvješće i dokazi šifrirani su vašim ključem; ne možemo ih pročitati. Kratki popis nalaza i testirana područja čuvamo nešifrirano do 90 dana; sljedeći test koristi ih samo ako to označite pri pokretanju."
     },
     "swarm": {
       "warning": "upozorenje",

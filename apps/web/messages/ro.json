@@ -885,7 +885,7 @@
       "reportLanguage": "Limba raportului",
       "priorContext": {
         "title": "Include contextul testelor anterioare",
-        "note": "Roiul primește constatările, sfatul și zonele testate din testul tău anterior pe acest domeniu, ca să nu pornească de la zero.",
+        "note": "Roiul primește constatările și zonele testate din testul tău anterior pe acest domeniu, ca să nu pornească de la zero.",
         "limit": "Contextul unui test mai vechi de 90 de zile nu mai este folosit și până atunci este șters."
       },
       "authorizationNote": "Păstrăm o înregistrare a acestei autorizații pentru fiecare test: cine a dat-o, când și pentru ce domeniu și pachet.",
@@ -1160,7 +1160,7 @@
       "anHour": "o oră",
       "rules": "Codul de livrare expiră după 48 de ore. Parola dvs. este necesară pentru decriptare. Un cod nou îl înlocuiește pe cel actual și ajunge doar la adresa contului. Cel mult {limit} coduri noi pe oră.",
       "localCode": "Cod de livrare local: {code}",
-      "retention": "Raportul tău sigilat rămâne disponibil 90 de zile după test și apoi este șters automat. Este criptat cu cheia ta; noi nu îl putem citi."
+      "retention": "Raportul tău sigilat rămâne disponibil 90 de zile după test și apoi este șters automat. Raportul complet și dovezile sunt criptate cu cheia ta; noi nu le putem citi. Lista scurtă de constatări și zonele testate le păstrăm necriptate până la 90 de zile; un test următor le folosește doar dacă bifezi căsuța la pornire."
     },
     "swarm": {
       "warning": "avertisment",

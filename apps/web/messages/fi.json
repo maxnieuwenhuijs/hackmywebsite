@@ -885,7 +885,7 @@
       "reportLanguage": "Raportin kieli",
       "priorContext": {
         "title": "Ota aiempien testien konteksti mukaan",
-        "note": "Parvi saa edellisen testisi havainnot, ohjeet ja testatut alueet tällä verkkotunnuksella, joten se ei aloita nollasta.",
+        "note": "Parvi saa edellisen testisi havainnot ja testatut alueet tällä verkkotunnuksella, joten se ei aloita nollasta.",
         "limit": "Yli 90 päivää vanhan testin kontekstia ei enää käytetä, ja se on siihen mennessä poistettu."
       },
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
@@ -1160,7 +1160,7 @@
       "anHour": "tunnin",
       "rules": "Toimituskoodi vanhenee 48 tunnin kuluttua. Salauksen purkuun tarvitaan tunnuslauseesi. Uusi koodi korvaa nykyisen ja lähetetään vain tilin osoitteeseen. Enintään {limit} uutta koodia tunnissa.",
       "localCode": "Paikallinen toimituskoodi: {code}",
-      "retention": "Sinetöity raporttisi on saatavilla 90 päivää testin jälkeen ja poistetaan sen jälkeen automaattisesti. Se on salattu avaimellasi; emme voi lukea sitä."
+      "retention": "Sinetöity raporttisi on saatavilla 90 päivää testin jälkeen ja poistetaan sen jälkeen automaattisesti. Koko raportti ja todisteet on salattu avaimellasi; emme voi lukea niitä. Lyhyen havaintoluettelon ja testatut alueet säilytämme salaamattomina enintään 90 päivää; seuraava testi käyttää niitä vain, jos rastitat kohdan aloittaessasi."
     },
     "swarm": {
       "warning": "varoitus",

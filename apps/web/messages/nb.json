@@ -885,7 +885,7 @@
       "reportLanguage": "Rapportens språk",
       "priorContext": {
         "title": "Ta med kontekst fra tidligere tester",
-        "note": "Svermen får funnene, rådene og de testede områdene fra din forrige test på dette domenet, så den ikke starter fra null.",
+        "note": "Svermen får funnene og de testede områdene fra din forrige test på dette domenet, så den ikke starter fra null.",
         "limit": "Kontekst fra en test som er eldre enn 90 dager, brukes ikke lenger og er da slettet."
       },
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
@@ -1160,7 +1160,7 @@
       "anHour": "en time",
       "rules": "Leveringskoden utløper etter 48 timer. Passfrasen din kreves for å dekryptere. En ny kode erstatter den nåværende og sendes bare til kontoadressen. Høyst {limit} nye koder per time.",
       "localCode": "Lokal leveringskode: {code}",
-      "retention": "Den forseglede rapporten er tilgjengelig i 90 dager etter testen og slettes deretter automatisk. Den er kryptert med nøkkelen din; vi kan ikke lese den."
+      "retention": "Den forseglede rapporten er tilgjengelig i 90 dager etter testen og slettes deretter automatisk. Hele rapporten og bevisene er kryptert med nøkkelen din; vi kan ikke lese dem. Den korte listen over funn og de testede områdene oppbevarer vi ukryptert i inntil 90 dager; en neste test bruker dem bare hvis du huker av feltet ved start."
     },
     "swarm": {
       "warning": "advarsel",

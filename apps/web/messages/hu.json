@@ -885,7 +885,7 @@
       "reportLanguage": "A jelentés nyelve",
       "priorContext": {
         "title": "Korábbi tesztek kontextusának bevonása",
-        "note": "A raj megkapja az ezen a domainen végzett korábbi teszt megállapításait, tanácsát és tesztelt területeit, így nem nulláról indul.",
+        "note": "A raj megkapja az ezen a domainen végzett korábbi teszt megállapításait és tesztelt területeit, így nem nulláról indul.",
         "limit": "A 90 napnál régebbi teszt kontextusát már nem használjuk, és addigra törlődik."
       },
       "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
@@ -1160,7 +1160,7 @@
       "anHour": "egy óra múlva",
       "rules": "Az átadási kód 48 óra után lejár. A visszafejtéshez a jelmondatára van szükség. Egy új kód felváltja a jelenlegit, és csak a fiók címére megy. Óránként legfeljebb {limit} új kód kérhető.",
       "localCode": "Helyi átadási kód: {code}",
-      "retention": "A lezárt jelentése a teszt után 90 napig marad elérhető, utána automatikusan törlődik. Az Ön kulcsával van titkosítva; mi nem tudjuk elolvasni."
+      "retention": "A lezárt jelentése a teszt után 90 napig marad elérhető, utána automatikusan törlődik. A teljes jelentés és a bizonyítékok az Ön kulcsával vannak titkosítva; nem tudjuk elolvasni őket. A rövid megállapításlistát és a tesztelt területeket legfeljebb 90 napig titkosítás nélkül őrizzük; egy következő teszt csak akkor használja őket, ha ezt indításkor bejelöli."
     },
     "swarm": {
       "warning": "figyelmeztetés",

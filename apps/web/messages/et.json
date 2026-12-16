@@ -885,7 +885,7 @@
       "reportLanguage": "Aruande keel",
       "priorContext": {
         "title": "Võta varasemate testide kontekst kaasa",
-        "note": "Parv saab sinu eelmise testi leiud, nõuande ja testitud alad sellel domeenil, et mitte alustada nullist.",
+        "note": "Parv saab sinu eelmise testi leiud ja testitud alad sellel domeenil, et mitte alustada nullist.",
         "limit": "Üle 90 päeva vana testi konteksti enam ei kasutata ja selleks ajaks on see kustutatud."
       },
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
@@ -1160,7 +1160,7 @@
       "anHour": "tundi",
       "rules": "Üleandmiskood aegub 48 tunni pärast. Dekrüpteerimiseks on vaja teie parooli. Uus kood asendab praeguse ja läheb ainult konto aadressile. Kõige rohkem {limit} uut koodi tunnis.",
       "localCode": "Kohalik üleandmiskood: {code}",
-      "retention": "Sinu pitseeritud aruanne on pärast testi saadaval 90 päeva ja kustutatakse seejärel automaatselt. See on krüpteeritud sinu võtmega; me ei saa seda lugeda."
+      "retention": "Sinu pitseeritud aruanne on pärast testi saadaval 90 päeva ja kustutatakse seejärel automaatselt. Täielik aruanne ja tõendid on krüpteeritud sinu võtmega; me ei saa neid lugeda. Lühikest leiunimekirja ja testitud alasid hoiame krüpteerimata kuni 90 päeva; järgmine test kasutab neid ainult siis, kui märgid selle käivitamisel linnukese."
     },
     "swarm": {
       "warning": "hoiatus",

@@ -885,7 +885,7 @@
       "reportLanguage": "Jezik poročila",
       "priorContext": {
         "title": "Vključi kontekst prejšnjih testov",
-        "note": "Roj prejme ugotovitve, nasvet in preizkušena področja vašega prejšnjega testa na tej domeni, zato ne začne od nič.",
+        "note": "Roj prejme ugotovitve in preizkušena področja vašega prejšnjega testa na tej domeni, zato ne začne od nič.",
         "limit": "Kontekst testa, starejšega od 90 dni, se ne uporablja več in je do takrat izbrisan."
       },
       "authorizationNote": "Pri vsakem testu hranimo zapis o tem pooblastilu: kdo ga je dal, kdaj ter za katero domeno in paket.",
@@ -1160,7 +1160,7 @@
       "anHour": "eni uri",
       "rules": "Koda za dostavo poteče po 48 urah. Za dešifriranje potrebujete svoje geslo. Nova koda nadomesti trenutno in je poslana samo na naslov računa. Največ {limit} novih kod na uro.",
       "localCode": "Lokalna koda za dostavo: {code}",
-      "retention": "Vaše zapečateno poročilo ostane na voljo 90 dni po preizkusu in se nato samodejno izbriše. Šifrirano je z vašim ključem; ne moremo ga prebrati."
+      "retention": "Vaše zapečateno poročilo ostane na voljo 90 dni po preizkusu in se nato samodejno izbriše. Celotno poročilo in dokazi so šifrirani z vašim ključem; ne moremo jih prebrati. Kratek seznam ugotovitev in preizkušena področja hranimo nešifrirana do 90 dni; naslednji preizkus jih uporabi le, če to ob zagonu obkljukate."
     },
     "swarm": {
       "warning": "opozorilo",

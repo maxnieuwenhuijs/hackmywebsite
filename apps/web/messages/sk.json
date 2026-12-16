@@ -885,7 +885,7 @@
       "reportLanguage": "Jazyk správy",
       "priorContext": {
         "title": "Zahrnúť kontext predchádzajúcich testov",
-        "note": "Roj dostane zistenia, rady a testované oblasti z vášho predchádzajúceho testu tejto domény, takže nezačína od nuly.",
+        "note": "Roj dostane zistenia a testované oblasti z vášho predchádzajúceho testu tejto domény, takže nezačína od nuly.",
         "limit": "Kontext z testu staršieho ako 90 dní sa už nepoužíva a dovtedy je vymazaný."
       },
       "authorizationNote": "Pri každom teste uchovávame záznam o tomto oprávnení: kto ho dal, kedy a pre akú doménu a balík.",
@@ -1160,7 +1160,7 @@
       "anHour": "hodine",
       "rules": "Doručovací kód vyprší po 48 hodinách. Na dešifrovanie je potrebné vaše heslo. Nový kód nahradí súčasný a príde len na adresu účtu. Najviac {limit} nových kódov za hodinu.",
       "localCode": "Lokálny doručovací kód: {code}",
-      "retention": "Vaša zapečatená správa zostáva dostupná 90 dní po teste a potom sa automaticky vymaže. Je zašifrovaná vaším kľúčom; nemôžeme ju prečítať."
+      "retention": "Vaša zapečatená správa zostáva dostupná 90 dní po teste a potom sa automaticky vymaže. Celá správa a dôkazy sú zašifrované vaším kľúčom; nemôžeme ich prečítať. Krátky zoznam zistení a testované oblasti uchovávame nešifrované až 90 dní; ďalší test ich použije len vtedy, ak to pri štarte zaškrtnete."
     },
     "swarm": {
       "warning": "upozornenie",

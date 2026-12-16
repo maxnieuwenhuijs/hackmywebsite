@@ -1,8 +1,14 @@
-// handoff.mjs - compact history for a target, used by advisor and by a rerun.
+// handoff.mjs - compact context of a previous run, used by advisor and by a rerun.
+//
+// The context is exactly the data the terms and the privacy statement already call unsealed: the
+// short list of findings (title, severity, status, place) and what was tested (coverage cells and
+// the agents' tested notes). No report text and no evidence are kept: the sealed report stays
+// something we cannot read. (The advice text that heads the report is report text and is NOT part
+// of the context, even though we wrote it; it is erased with the scan directory.)
 //
 // Two sources, both keyed by host:
 //   handoff/<host>.json  written by the worker just before the scan directory is removed: the
-//                        compact record of a finished run (findings, advice, tested areas).
+//                        compact record of a finished run (findings, tested areas).
 //   scans/<runId>/       a scan directory that is still on disk (a local engine run, or a scan
 //                        whose report was blocked and kept for staff review).
 //
@@ -85,6 +91,42 @@ export function pruneHandoffs(now = Date.now()) {
   return removed;
 }
 
+/**
+ * Remove scan directories that are past the 90-day window: a directory kept only because a report
+ * was blocked for staff review, or one left over from a local run. Benchmark and demo directories
+ * are left alone. A directory without a readable scan.json falls back to its modification time.
+ */
+export function pruneOldScans(now = Date.now()) {
+  let removed = 0;
+  try {
+    for (const entry of fs.readdirSync(SCANS, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (NOT_A_CUSTOMER_RUN.test(entry.name)) continue;
+      const dir = path.join(SCANS, entry.name);
+      const scan = readJson(path.join(dir, "scan.json"), null);
+      if (scan?.demo === true) continue;
+      let expires = usableUntil(scan);
+      if (!expires) {
+        try {
+          expires = fs.statSync(dir).mtimeMs + CONTEXT_RETENTION_DAYS * DAY_MS;
+        } catch {
+          continue;
+        }
+      }
+      if (expires > now) continue;
+      try {
+        fs.rmSync(dir, { recursive: true, force: true });
+        removed += 1;
+      } catch {
+        // a directory we cannot remove is tried again on the next pass
+      }
+    }
+  } catch {
+    // no scans directory
+  }
+  return removed;
+}
+
 const hostKey = (host) => String(host || "").trim().toLowerCase();
 const handoffFileFor = (host) => path.join(HANDOFF_DIR, `${hostKey(host).replace(/[^a-z0-9.-]/g, "_") || "unknown"}.json`);
 
@@ -112,35 +154,6 @@ function coverageOf(dir) {
   }
 }
 
-function adviceOf(dir, lang) {
-  const direct = readJson(path.join(dir, `advice.${lang}.json`), null) || readJson(path.join(dir, "advice.json"), null);
-  if (direct) return direct;
-  try {
-    const file = fs.readdirSync(dir).find((name) => /^advice\.[a-z]{2}\.json$/.test(name));
-    return file ? readJson(path.join(dir, file), null) : null;
-  } catch {
-    return null;
-  }
-}
-
-function compactAdvice(advice) {
-  if (!advice || typeof advice !== "object") return null;
-  return {
-    headline: short(advice.headline, 220),
-    summary: short(advice.summary, 500),
-    limits: short(advice.limits, 260),
-    items: Array.isArray(advice.items)
-      ? advice.items.slice(0, 8).map((item) => ({
-        title: short(item.title, 140),
-        what: short(item.what, 220),
-        why: short(item.why, 220),
-        expected: short(item.expected, 220),
-        extraBudgetUsd: item.extraBudgetUsd,
-      }))
-      : [],
-  };
-}
-
 /**
  * Store the compact handoff of a finished scan for the next run on the same host. Called by the
  * worker before it removes the scan directory. Returns null when there is nothing to keep.
@@ -150,7 +163,6 @@ export function writeHandoff(scanDir, meta = {}) {
     const scan = readJson(path.join(scanDir, "scan.json"), null);
     if (!scan || !scan.host) return null;
     const data = readJson(path.join(scanDir, "findings.json"), { findings: [] });
-    const lang = String(meta.lang || "nl").toLowerCase().replace(/[^a-z]/g, "") || "nl";
     const findings = Array.isArray(data.findings) ? data.findings : [];
     const tested = Array.isArray(data.tested) ? data.tested : [];
     const endedAt = epoch(scan.endedAt) || Date.now();
@@ -171,16 +183,16 @@ export function writeHandoff(scanDir, meta = {}) {
       // The context is usable for 90 days after the run, like the report and the findings.
       expiresAt,
       writtenAt: Date.now(),
+      // The short list only: title, severity, status and place. No evidence excerpt and no report
+      // text: the sealed report stays unreadable to us.
       findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
         n: index + 1,
         title: short(f.title, 180),
         severity: f.severity || "",
         status: f.status || "",
         endpoint: short(f.endpoint, 120),
-        observed: short(f.evidence?.observed || f.impact || "", 320),
       })),
       findingCount: findings.length,
-      advice: compactAdvice(adviceOf(scanDir, lang)),
       tested: tested.slice(-MAX_TESTED_STORED).map((item) => short(item, 220)),
       testedCount: tested.length,
       coverage: coverageOf(scanDir),
@@ -263,7 +275,7 @@ export function previousScan(host, excludeId) {
   return candidates[0];
 }
 
-/** The compact payload of the previous run: findings, advice, tested areas. Null when there was none. */
+/** The compact payload of the previous run: findings and tested areas. Null when there was none. */
 export function priorPayload(host, excludeId) {
   const found = previousScan(host, excludeId);
   if (!found) return null;
@@ -282,7 +294,6 @@ export function priorPayload(host, excludeId) {
       expiresAt: usableUntil(h),
       findings,
       findingCount: Number(h.findingCount ?? findings.length),
-      advice: h.advice || null,
       tested: Array.isArray(h.tested) ? h.tested : [],
       testedCount: Number(h.testedCount ?? 0),
       coverage: h.coverage || null,
@@ -308,10 +319,8 @@ export function priorPayload(host, excludeId) {
       severity: f.severity,
       status: f.status,
       endpoint: short(f.endpoint, 120),
-      observed: short(f.evidence?.observed || f.impact || "", 320),
     })),
     findingCount: findings.length,
-    advice: compactAdvice(adviceOf(dir, "nl")),
     tested: tested.slice(-MAX_TESTED_STORED).map((item) => short(item, 220)),
     testedCount: tested.length,
     coverage: coverageOf(dir),
@@ -319,9 +328,9 @@ export function priorPayload(host, excludeId) {
 }
 
 /**
- * The prompt block for the next run: the previous findings, the tested areas, the previous advice.
- * Agents are told to use it to avoid repeating work and never to treat it as proof. The budget is
- * split so every section gets room: the findings list cannot squeeze the tested areas out.
+ * The prompt block for the next run: the previous findings and the tested areas. Agents are told
+ * to use it to avoid repeating work and never to treat it as proof. The budget is split so every
+ * section gets room: the findings list cannot squeeze the tested areas out.
  */
 export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
   const prior = priorPayload(host, excludeId);
@@ -412,22 +421,6 @@ export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
       shown += 1;
     }
     if (tested.length > shown) lines.push(`- ... and ${tested.length - shown} more tested notes`);
-  }
-
-  // 4. The previous advisor conclusion (headline, summary and its concrete steps).
-  if (prior.advice) {
-    const budget = Math.floor(usable * 0.12);
-    const start = used();
-    lines.push(`Previous advisor conclusion: ${prior.advice.headline || ""}`);
-    if (prior.advice.summary) {
-      const line = `- ${prior.advice.summary}`;
-      if (used() - start + line.length + 1 <= budget) lines.push(line);
-    }
-    for (const item of prior.advice.items || []) {
-      const line = `- ${item.title || "next step"}${item.extraBudgetUsd ? ` (+$${item.extraBudgetUsd})` : ""}: ${item.what || ""}`;
-      if (used() - start + line.length + 1 > budget) break;
-      lines.push(line);
-    }
   }
 
   // Closing lines always fit: the size reserved them above.

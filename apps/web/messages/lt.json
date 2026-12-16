@@ -885,7 +885,7 @@
       "reportLanguage": "Ataskaitos kalba",
       "priorContext": {
         "title": "Įtraukti ankstesnių testų kontekstą",
-        "note": "Būrys gauna ankstesnio jūsų šioje srityje atlikto testo radinius, patarimą ir išbandytas sritis, todėl nepradeda nuo nulio.",
+        "note": "Būrys gauna ankstesnio jūsų šioje srityje atlikto testo radinius ir išbandytas sritis, todėl nepradeda nuo nulio.",
         "limit": "Senesnio nei prieš 90 dienų testo kontekstas nebenaudojamas ir iki tol ištrinamas."
       },
       "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
@@ -1160,7 +1160,7 @@
       "anHour": "valandos",
       "rules": "Pristatymo kodas nustoja galioti po 48 valandų. Iššifruoti reikia jūsų slaptafrazės. Naujas kodas pakeičia dabartinį ir siunčiamas tik paskyros adresu. Ne daugiau kaip {limit} nauji kodai per valandą.",
       "localCode": "Vietinis pristatymo kodas: {code}",
-      "retention": "Jūsų užantspauduota ataskaita lieka prieinama 90 dienų po testo ir tada automatiškai ištrinama. Ji užšifruota jūsų raktu; mes negalime jos perskaityti."
+      "retention": "Jūsų užantspauduota ataskaita lieka prieinama 90 dienų po testo ir tada automatiškai ištrinama. Visa ataskaita ir įrodymai užšifruoti jūsų raktu; mes negalime jų perskaityti. Trumpą radinių sąrašą ir išbandytas sritis saugome nešifruotus iki 90 dienų; kitas testas juos naudoja tik tada, jei pradėdami pažymite tą langelį."
     },
     "swarm": {
       "warning": "įspėjimas",
