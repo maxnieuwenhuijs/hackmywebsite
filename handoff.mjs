@@ -284,8 +284,13 @@ export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
   const usable = Math.max(1200, limit - tail.join("\n").length - lines.join("\n").length - 20);
   const used = () => lines.join("\n").length;
 
-  // 1. The findings of the previous report (the whole list, not a top-12 sample).
-  const findings = Array.isArray(prior.findings) ? prior.findings : [];
+  // 1. The findings of the previous report (the whole list, not a top-12 sample), the most
+  // severe first so that a long list keeps its important points when the budget runs out.
+  const severityOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+  const findings = (Array.isArray(prior.findings) ? prior.findings : [])
+    .map((finding, index) => ({ finding, index }))
+    .sort((a, b) => (severityOrder[String(a.finding.severity || "info").toLowerCase()] ?? 9) - (severityOrder[String(b.finding.severity || "info").toLowerCase()] ?? 9) || a.index - b.index)
+    .map((entry) => entry.finding);
   const totalFindings = Math.max(Number(prior.findingCount || 0), findings.length);
   if (findings.length) {
     const budget = Math.floor(usable * 0.62);
