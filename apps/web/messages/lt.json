@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Įtraukti ankstesnių testų kontekstą",
         "note": "Būrys gauna ankstesnio jūsų šioje srityje atlikto testo radinius ir išbandytas sritis, todėl nepradeda nuo nulio.",
-        "limit": "Senesnio nei prieš 90 dienų testo kontekstas nebenaudojamas ir iki tol ištrinamas."
+        "limit": "Senesnio nei prieš 90 dienų testo kontekstas nebenaudojamas ir iki tol ištrinamas.",
+        "view": "Peržiūrėti, kas perduodama",
+        "hide": "Slėpti kontekstą",
+        "panelTitle": "Ankstesnio testo kontekstas",
+        "panelMeta": "{date} svetainėje {host}",
+        "findingsTitle": "Radiniai ({count})",
+        "testedTitle": "Išbandytos sritys ({count})",
+        "notesTitle": "Testo pastabos ({count})",
+        "noFindings": "Šis testas radinių neturėjo.",
+        "testedSummary": "Šis testas apėmė {routes} maršrutus, {cells} testo langelius ir {done} užbaigtų langelių.",
+        "testedNoDetail": "Maršrutų detalės šiam testui nebuvo saugomos atskirai, todėl jos neperduodamos.",
+        "disclaimer": "Tai kontekstas, kurį tavo kitas testas gaus, jei paliksi langelį pažymėtą. Užantspauduota ataskaita ir įrodymai į jį neįeina; mes negalime jų perskaityti. Kontekstą galima naudoti iki 90 dienų po testo."
       },
       "authorizationNote": "Su kiekvienu testu saugome šio leidimo įrašą: kas jį davė, kada ir kuriam domenui bei paketui.",
       "statement": {

@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Ta med kontext från tidigare tester",
         "note": "Svärmen får fynden och de testade områdena från ditt tidigare test på den här domänen, så den börjar inte från noll.",
-        "limit": "Kontext från ett test som är äldre än 90 dagar används inte längre och är då raderat."
+        "limit": "Kontext från ett test som är äldre än 90 dagar används inte längre och är då raderat.",
+        "view": "Se vad som följer med",
+        "hide": "Dölj kontext",
+        "panelTitle": "Kontexten från ditt förra test",
+        "panelMeta": "{date} på {host}",
+        "findingsTitle": "Fynd ({count})",
+        "testedTitle": "Testade områden ({count})",
+        "notesTitle": "Testanteckningar ({count})",
+        "noFindings": "Det här testet gav inga fynd.",
+        "testedSummary": "Det här testet täckte {routes} rutter, {cells} testceller och {done} slutförda celler.",
+        "testedNoDetail": "Detaljerna per rutt sparades inte separat för det här testet och följer därför inte med.",
+        "disclaimer": "Det här är kontexten som ditt nästa test får om du låter rutan vara ikryssad. Den förseglade rapporten och bevisen ingår inte; vi kan inte läsa dem. Kontexten kan användas i upp till 90 dagar efter testet."
       },
       "authorizationNote": "Vi sparar en uppgift om den här behörigheten med varje körning: vem som gav den, när, och för vilken domän och vilket paket.",
       "statement": {

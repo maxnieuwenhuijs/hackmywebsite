@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Inclure le contexte des tests précédents",
         "note": "L'essaim reçoit les résultats et les zones testées de votre test précédent sur ce domaine, afin de ne pas repartir de zéro.",
-        "limit": "Le contexte d'un test de plus de 90 jours n'est plus utilisé et est effacé entre-temps."
+        "limit": "Le contexte d'un test de plus de 90 jours n'est plus utilisé et est effacé entre-temps.",
+        "view": "Voir ce qui est repris",
+        "hide": "Masquer le contexte",
+        "panelTitle": "Contexte de votre test précédent",
+        "panelMeta": "{date} sur {host}",
+        "findingsTitle": "Résultats ({count})",
+        "testedTitle": "Zones testées ({count})",
+        "notesTitle": "Notes de test ({count})",
+        "noFindings": "Ce test n'a donné aucun résultat.",
+        "testedSummary": "Ce test a couvert {routes} routes, {cells} cellules de test et {done} cellules terminées.",
+        "testedNoDetail": "Le détail par route n'a pas été conservé séparément pour ce test et n'est donc pas repris.",
+        "disclaimer": "Voici le contexte que votre prochain test recevra si vous laissez la case cochée. Le rapport scellé et les preuves n'en font pas partie ; nous ne pouvons pas les lire. Le contexte est utilisable pendant 90 jours au plus après le test."
       },
       "authorizationNote": "Nous conservons une trace de cette autorisation avec chaque test : qui l’a donnée, quand, et pour quel domaine et quelle formule.",
       "statement": {

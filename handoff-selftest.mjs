@@ -3,7 +3,9 @@
 //
 // No network, no swarm run. Builds a synthetic finished scan, lets the worker path persist the
 // handoff, deletes the scan directory as the worker does, and checks that the next run gets the
-// previous findings, advice and tested areas (and nothing from benchmarks or demo reports).
+// previous findings and tested areas (and nothing from benchmarks or demo reports), that tested
+// areas come back as "tried before" gaps to go deeper on, and that the customer preview and the
+// backfilled handoffs carry the same data without report text, evidence or cost.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -14,7 +16,7 @@ const HANDOFFS = path.join(SCRATCH, "handoff");
 
 process.env.HMW_SCANS_DIR = SCANS;
 process.env.HMW_HANDOFF_DIR = HANDOFFS;
-const { writeHandoff, pruneHandoffs, pruneOldScans, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
+const { writeHandoff, buildHandoff, saveHandoff, previewContext, pruneHandoffs, pruneOldScans, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
 const { coverageState, gapsFor, noveltyByAgent } = await import("./coverage.mjs");
 const { seedPriorCoverage, laneGaps, rolePrompt, ROLES } = await import("./swarm.mjs");
 
@@ -329,6 +331,63 @@ check("laneGaps keeps tried-before cells in the list even when there are many fr
   })(),
   "tried-before cells dropped out of the lane gap list");
 fs.rmSync(SEED, { recursive: true, force: true });
+
+// ---------- the customer preview: tested areas and tested notes, no report text, no cost ----------
+const PREVIEW = path.join(SCANS, "preview-src");
+fs.mkdirSync(PREVIEW, { recursive: true });
+const previewNotes = Array.from({ length: 35 }, (_, i) => (i === 34 ? "notitie 35: mail naar jan@klant.example gevonden" : `notitie ${i + 1}: probe op /pad-${i + 1} gaf 200`));
+writeJson(path.join(PREVIEW, "findings.json"), {
+  findings: [{ title: "Preview-bevinding", severity: "high", status: "CONFIRMED", endpoint: "GET /admin/x" }],
+  tested: previewNotes,
+});
+fs.writeFileSync(path.join(PREVIEW, "coverage.jsonl"), [
+  { op: "route", route: "/admin/x", agent: "mapper", at: iso(NOW) },
+  { op: "route", route: "/api/y", agent: "mapper", at: iso(NOW) },
+  { op: "claim", route: "/admin/x", class: "idor", agent: "authz-r1", at: iso(NOW) },
+  { op: "done", route: "/admin/x", class: "idor", agent: "authz-r1", evidence: "bewijs", at: iso(NOW) },
+  { op: "done", route: "/api/y", class: "sqli", agent: "injector-r1", evidence: "bewijs", at: iso(NOW) },
+  { op: "claim", route: "/admin/x", class: "xss", agent: "injector-r1", at: iso(NOW) },
+].map((row) => JSON.stringify(row)).join("\n") + "\n");
+const preview = previewContext(PREVIEW);
+check("previewContext carries the tested areas, the counts and the tested notes",
+  Boolean(preview) && preview.testedRoutes === 2 && preview.testedCells === 2 && preview.routesKnown === 2
+  && preview.tested.some((cell) => cell.route === "/admin/x" && cell.classes.includes("idor"))
+  && preview.tested.some((cell) => cell.route === "/api/y" && cell.classes.includes("sqli"))
+  && preview.notesCount === 35 && preview.testedNotes.length === 30 && preview.testedNotes[29].includes("j***@klant.example"),
+  JSON.stringify(preview && { tested: preview.tested, routes: preview.testedRoutes, cells: preview.testedCells, known: preview.routesKnown, notes: preview.testedNotes.length }));
+check("previewContext keeps no report text, evidence or cost and stays under the portal's coverage limit",
+  Boolean(preview) && !/advice|headline|budget|spent|observed|evidence|request|response/i.test(JSON.stringify(preview))
+  && JSON.stringify(preview).length <= 9000,
+  JSON.stringify(preview && { keys: Object.keys(preview), length: JSON.stringify(preview).length }));
+fs.rmSync(PREVIEW, { recursive: true, force: true });
+
+// ---------- a handoff built from portal rows (backfill): findings + coverage summary, no detail ----------
+const endedBackfill = NOW - 5 * DAY;
+const builtBackfill = buildHandoff({
+  scan: {
+    scanId: "run-backfill", host: "backfill.example", url: "https://backfill.example/", status: "INCONCLUSIVE",
+    mode: "pentest", aggressive: false, budgetUsd: 990, spentUsd: 0,
+    startedAt: new Date(endedBackfill - 2 * HOUR).toISOString(), endedAt: new Date(endedBackfill).toISOString(),
+  },
+  findings: [
+    { title: "Oude bevinding met jan@klant.example", severity: "high", status: "confirmed", endpoint: "GET /admin/alerts" },
+    { title: "Tweede bevinding", severity: "medium", status: "suspected", endpoint: "GET /api/x" },
+  ],
+  coverage: { routes: [], done: [], routesKnown: 1072, routesDone: 0, cellsDone: 188, cellsTotal: 193 },
+});
+const savedBackfill = saveHandoff(builtBackfill);
+const backfillPrior = priorPayload("backfill.example", "next");
+const backfillContext = priorContext("backfill.example", "next", undefined, { mode: "pentest", aggressive: false });
+check("a handoff built from portal rows (backfill) is read back like a worker handoff, masked",
+  Boolean(savedBackfill) && backfillPrior?.scanId === "run-backfill" && backfillPrior?.findings?.length === 2
+  && backfillPrior?.mode === "pentest" && backfillPrior?.findings?.[0]?.status === "CONFIRMED"
+  && !JSON.stringify(builtBackfill).includes("jan@klant.example") && builtBackfill.findings[0].title.includes("j***@klant.example"),
+  JSON.stringify({ saved: savedBackfill, prior: backfillPrior && { scan: backfillPrior.scanId, findings: backfillPrior.findings?.length, mode: backfillPrior.mode, status: backfillPrior.findings?.[0]?.status } }));
+check("the prompt gets the coverage counts of an old run as a summary, without claiming per-route detail",
+  backfillContext.includes("Previous coverage (summary only): 1072 routes known, 188 test cells done.")
+  && !backfillContext.includes("Previous tested areas (coverage map:")
+  && /go further than the previous run, not to skip areas/.test(backfillContext),
+  backfillContext.split("\n").filter((line) => line.startsWith("Previous")).join(" | "));
 
 // ---------- a big run: every section survives the prompt budget ----------
 const BIG = path.join(SCANS, "run-groot");

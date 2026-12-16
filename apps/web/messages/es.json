@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Incluir el contexto de pruebas anteriores",
         "note": "El enjambre recibe los hallazgos y las áreas probadas de tu prueba anterior en este dominio, para no empezar desde cero.",
-        "limit": "El contexto de una prueba de más de 90 días ya no se usa y para entonces se ha borrado."
+        "limit": "El contexto de una prueba de más de 90 días ya no se usa y para entonces se ha borrado.",
+        "view": "Ver qué se incluye",
+        "hide": "Ocultar contexto",
+        "panelTitle": "Contexto de tu prueba anterior",
+        "panelMeta": "{date} en {host}",
+        "findingsTitle": "Hallazgos ({count})",
+        "testedTitle": "Áreas probadas ({count})",
+        "notesTitle": "Notas de prueba ({count})",
+        "noFindings": "Esta prueba no tuvo hallazgos.",
+        "testedSummary": "Esta prueba tuvo {routes} rutas, {cells} celdas de prueba y {done} celdas completadas.",
+        "testedNoDetail": "El detalle por ruta no se guardó por separado para esta prueba, así que no se incluye.",
+        "disclaimer": "Este es el contexto que recibirá tu próxima prueba si dejas la casilla marcada. El informe sellado y las pruebas no forman parte de él; no podemos leerlos. El contexto se puede usar hasta 90 días después de la prueba."
       },
       "authorizationNote": "Guardamos un registro de esta autorización con cada prueba: quién la dio, cuándo y para qué dominio y paquete.",
       "statement": {

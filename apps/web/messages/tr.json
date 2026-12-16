@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Önceki testlerin bağlamını dahil et",
         "note": "Sürü, bu alan adındaki önceki testinizin bulgularını ve test edilen alanlarını alır; böylece sıfırdan başlamaz.",
-        "limit": "90 günden eski bir testin bağlamı artık kullanılmaz ve o zamana kadar silinmiş olur."
+        "limit": "90 günden eski bir testin bağlamı artık kullanılmaz ve o zamana kadar silinmiş olur.",
+        "view": "Neyin aktarıldığını gör",
+        "hide": "Bağlamı gizle",
+        "panelTitle": "Önceki testinizin bağlamı",
+        "panelMeta": "{date} tarihinde {host}",
+        "findingsTitle": "Bulgular ({count})",
+        "testedTitle": "Test edilen alanlar ({count})",
+        "notesTitle": "Test notları ({count})",
+        "noFindings": "Bu testte bulgu yoktu.",
+        "testedSummary": "Bu test {routes} rotayı, {cells} test hücresini ve {done} tamamlanmış hücreyi kapsadı.",
+        "testedNoDetail": "Rota başına ayrıntılar bu test için ayrıca saklanmadı, bu yüzden aktarılmıyor.",
+        "disclaimer": "Kutuyu işaretli bırakırsanız bir sonraki testinizin alacağı bağlam budur. Mühürlü rapor ve kanıtlar bunun parçası değildir; onları okuyamayız. Bağlam, testten sonra en fazla 90 gün kullanılabilir."
       },
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
       "statement": {

@@ -849,6 +849,8 @@ export type RetentionResult = {
   purgedReportFiles: number;
   /** Runs, and briefing rows, whose stored findings were cleared after 90 days. */
   clearedFindings: number;
+  /** Runs whose stored coverage (the tested areas and notes the customer can preview) was cleared. */
+  clearedCoverage: number;
   fixedNotifications: number;
   /** Files in the storage directory that no bundle row points at. Reported, never deleted. */
   orphanFiles: { count: number; sample: string[] };
@@ -896,6 +898,7 @@ export async function runRetention(): Promise<RetentionResult> {
   let purgedReports = 0;
   let purgedReportFiles = 0;
   let clearedFindings = 0;
+  let clearedCoverage = 0;
   const reportCutoff = new Date(now - REPORT_RETENTION_DAYS * DAY);
   const bundleRoot = reportStorageRoot();
   for (let round = 0; round < 20; round++) {
@@ -924,6 +927,13 @@ export async function runRetention(): Promise<RetentionResult> {
     data: { findings: Prisma.DbNull },
   });
   clearedFindings += cleared.count;
+  // The context the customer could preview on the new-test form (tested areas and tested notes,
+  // stored inside coverage) is the same data as the findings list: it goes with them at 90 days.
+  const clearedCov = await prisma.run.updateMany({
+    where: { ...endedRun, coverage: { not: Prisma.DbNull } },
+    data: { coverage: Prisma.DbNull },
+  });
+  clearedCoverage += clearedCov.count;
   const oldRuns = await prisma.run.findMany({ where: endedRun, select: { id: true } });
   if (oldRuns.length) {
     await prisma.runBriefing.updateMany({
@@ -994,7 +1004,7 @@ export async function runRetention(): Promise<RetentionResult> {
       meta: {
         orphanFiles: orphans.length, missingFiles: missing.length,
         orphanSample: orphans.slice(0, 5), missingSample: missing.slice(0, 5),
-        purgedReports, purgedReportFiles, clearedFindings,
+        purgedReports, purgedReportFiles, clearedFindings, clearedCoverage,
       },
       ip: null,
       userAgent: null,
@@ -1006,6 +1016,7 @@ export async function runRetention(): Promise<RetentionResult> {
     purgedReports,
     purgedReportFiles,
     clearedFindings,
+    clearedCoverage,
     fixedNotifications,
     orphanFiles: { count: orphans.length, sample: orphans.slice(0, 20) },
     missingFiles: { count: missing.length, sample: missing.slice(0, 20) },

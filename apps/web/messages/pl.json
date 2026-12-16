@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Uwzględnij kontekst wcześniejszych testów",
         "note": "Rój otrzymuje ustalenia i przetestowane obszary z poprzedniego testu tej domeny, dzięki czemu nie zaczyna od zera.",
-        "limit": "Kontekst z testu starszego niż 90 dni nie jest już używany i zostaje wtedy usunięty."
+        "limit": "Kontekst z testu starszego niż 90 dni nie jest już używany i zostaje wtedy usunięty.",
+        "view": "Zobacz, co zostanie przekazane",
+        "hide": "Ukryj kontekst",
+        "panelTitle": "Kontekst poprzedniego testu",
+        "panelMeta": "{date} na {host}",
+        "findingsTitle": "Ustalenia ({count})",
+        "testedTitle": "Przetestowane obszary ({count})",
+        "notesTitle": "Notatki z testu ({count})",
+        "noFindings": "Ten test nie przyniósł żadnych ustaleń.",
+        "testedSummary": "Ten test objął {routes} tras, {cells} komórek testowych i {done} ukończonych komórek.",
+        "testedNoDetail": "Szczegóły per trasa nie zostały dla tego testu zapisane osobno, więc nie są przekazywane.",
+        "disclaimer": "To jest kontekst, który otrzyma następny test, jeśli pozostawisz pole zaznaczone. Zapeczętowany raport i dowody nie są jego częścią; nie możemy ich odczytać. Kontekst można wykorzystać do 90 dni po teście."
       },
       "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
       "statement": {

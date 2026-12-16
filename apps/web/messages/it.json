@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Includi il contesto dei test precedenti",
         "note": "Lo swarm riceve i risultati e le aree testate del tuo test precedente su questo dominio, così non riparte da zero.",
-        "limit": "Il contesto di un test più vecchio di 90 giorni non viene più usato e a quel punto è cancellato."
+        "limit": "Il contesto di un test più vecchio di 90 giorni non viene più usato e a quel punto è cancellato.",
+        "view": "Vedi cosa viene incluso",
+        "hide": "Nascondi contesto",
+        "panelTitle": "Contesto del tuo test precedente",
+        "panelMeta": "{date} su {host}",
+        "findingsTitle": "Risultati ({count})",
+        "testedTitle": "Aree testate ({count})",
+        "notesTitle": "Note di test ({count})",
+        "noFindings": "Questo test non ha prodotto risultati.",
+        "testedSummary": "Questo test ha coperto {routes} route, {cells} celle di test e {done} celle completate.",
+        "testedNoDetail": "Il dettaglio per route non è stato conservato a parte per questo test, quindi non viene incluso.",
+        "disclaimer": "Questo è il contesto che il tuo prossimo test riceverà se lasci la casella spuntata. Il report sigillato e le prove non ne fanno parte; non possiamo leggerli. Il contesto è utilizzabile fino a 90 giorni dopo il test."
       },
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
       "statement": {

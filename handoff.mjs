@@ -33,6 +33,11 @@ const MAX_TESTED_STORED = 80;
 const MAX_TESTED_IN_PROMPT = 20;
 const MAX_DONE_CELLS_IN_PROMPT = 80;
 const PROMPT_MAX_CHARS = 26000;
+// The customer preview (the "see what is included" panel on the new-test form) is stored in the
+// portal inside Run.coverage, which the worker API limits to 12k characters. Keep it well below.
+const MAX_PREVIEW_ROUTES = 80;
+const MAX_PREVIEW_NOTES = 30;
+const PREVIEW_MAX_CHARS = 9000;
 
 // How long a previous run's context stays usable. The handoff carries the expiry; reading ignores
 // anything past it, and pruneHandoffs() deletes the file.
@@ -145,10 +150,76 @@ function coverageOf(dir) {
     }
     return {
       routes: [...state.routes.keys()].slice(0, 400),
+      routesKnown: state.routes.size,
       done: [...byRoute.entries()].slice(0, 400).map(([route, classes]) => ({ route, classes: classes.slice(0, 12) })),
+      routesDone: byRoute.size,
       cellsDone: done.length,
       cellsTotal: state.cells.size,
     };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The compact handoff of a finished run, as a plain object. `writeHandoff` builds it from a scan
+ * directory; `scripts/backfill-handoffs.mjs` builds it from portal rows for runs from before the
+ * handoff existed (their findings list only). Returns null for a hostless or expired run.
+ */
+export function buildHandoff(input = {}) {
+  const scan = input.scan || {};
+  const host = String(scan.host || "").trim();
+  if (!host) return null;
+  const findings = Array.isArray(input.findings) ? input.findings : [];
+  const tested = Array.isArray(input.tested) ? input.tested : [];
+  const endedAt = epoch(scan.endedAt) || Date.now();
+  const expiresAt = endedAt + CONTEXT_RETENTION_DAYS * DAY_MS;
+  // A run that ended before the window has no context left to keep.
+  if (expiresAt <= Date.now()) return null;
+  return {
+    version: 1,
+    scanId: scan.scanId || scan.id || "",
+    url: scan.url || "",
+    host,
+    status: scan.status || "",
+    mode: scan.mode || "",
+    // A read-only Quick scan is a shallower pass than an active Pentest or Deep test; the next run
+    // is told which depth its "tested before" cells had.
+    aggressive: Boolean(scan.aggressive),
+    budgetUsd: Number(scan.budgetUsd || 0),
+    spentUsd: Number(scan.spentUsd || 0),
+    startedAt: epoch(scan.startedAt),
+    endedAt,
+    // The context is usable for 90 days after the run, like the report and the findings.
+    expiresAt,
+    writtenAt: Date.now(),
+    // The short list only: title, severity, status and place. No evidence excerpt and no report
+    // text: the sealed report stays unreadable to us.
+    findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
+      n: index + 1,
+      title: short(f.title, 180),
+      severity: String(f.severity || "").toLowerCase(),
+      status: String(f.status || "").toUpperCase(),
+      endpoint: short(f.endpoint, 120),
+    })),
+    findingCount: Number(input.findingCount ?? findings.length),
+    tested: tested.slice(-MAX_TESTED_STORED).map((item) => short(item, 220)),
+    testedCount: Number(input.testedCount ?? tested.length),
+    coverage: input.coverage || null,
+  };
+}
+
+/** Write a handoff for its host (one file per host, replacing the previous one) and prune expired ones. */
+export function saveHandoff(handoff) {
+  try {
+    if (!handoff || !handoff.host) return null;
+    fs.mkdirSync(HANDOFF_DIR, { recursive: true });
+    const file = handoffFileFor(handoff.host);
+    fs.writeFileSync(`${file}.tmp`, JSON.stringify(handoff, null, 2));
+    fs.renameSync(`${file}.tmp`, file);
+    // Keep the handoff directory clean: anything past its 90 days goes now.
+    pruneHandoffs();
+    return { file, scanId: handoff.scanId, findings: handoff.findings.length, tested: handoff.tested.length, expiresAt: handoff.expiresAt };
   } catch {
     return null;
   }
@@ -165,48 +236,44 @@ export function writeHandoff(scanDir, meta = {}) {
     const data = readJson(path.join(scanDir, "findings.json"), { findings: [] });
     const findings = Array.isArray(data.findings) ? data.findings : [];
     const tested = Array.isArray(data.tested) ? data.tested : [];
-    const endedAt = epoch(scan.endedAt) || Date.now();
-    const expiresAt = endedAt + CONTEXT_RETENTION_DAYS * DAY_MS;
-    // A run that ended before the window has no context left to keep.
-    if (expiresAt <= Date.now()) return null;
-    const handoff = {
-      version: 1,
-      scanId: scan.id || path.basename(scanDir),
-      url: scan.url || "",
-      host: scan.host,
-      status: scan.status || "",
-      mode: scan.mode || "",
-      // A read-only Quick scan is a shallower pass than an active Pentest or Deep test; the next run
-      // is told which depth its "tested before" cells had.
-      aggressive: Boolean(scan.aggressive),
-      budgetUsd: Number(scan.budgetUsd || 0),
-      spentUsd: Number(scan.spentUsd || 0),
-      startedAt: epoch(scan.startedAt),
-      endedAt,
-      // The context is usable for 90 days after the run, like the report and the findings.
-      expiresAt,
-      writtenAt: Date.now(),
-      // The short list only: title, severity, status and place. No evidence excerpt and no report
-      // text: the sealed report stays unreadable to us.
-      findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
-        n: index + 1,
-        title: short(f.title, 180),
-        severity: f.severity || "",
-        status: f.status || "",
-        endpoint: short(f.endpoint, 120),
-      })),
-      findingCount: findings.length,
-      tested: tested.slice(-MAX_TESTED_STORED).map((item) => short(item, 220)),
-      testedCount: tested.length,
+    const handoff = buildHandoff({
+      scan: { ...scan, scanId: scan.id || path.basename(scanDir) },
+      findings,
+      tested,
       coverage: coverageOf(scanDir),
+    });
+    return handoff ? saveHandoff(handoff) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The customer-facing preview of the context in the portal (the "see what is included" panel on
+ * the new-test form). Same data as the handoff's tested part: tested areas (routes and classes that
+ * were finished) and the agents' tested notes; the short findings list is Run.findings. No report
+ * text, no evidence and no cost. The backfill/no-detail runs store counts only.
+ */
+export function previewContext(dir) {
+  try {
+    const coverage = coverageOf(dir);
+    const data = readJson(path.join(dir, "findings.json"), {});
+    const notes = Array.isArray(data.tested) ? data.tested : [];
+    const tested = coverage
+      ? coverage.done.slice(0, MAX_PREVIEW_ROUTES).map((cell) => ({ route: short(cell.route, 80), classes: (cell.classes || []).slice(0, 8) }))
+      : [];
+    const out = {
+      tested,
+      testedRoutes: coverage ? coverage.routesDone : 0,
+      testedCells: coverage ? coverage.cellsDone : 0,
+      cellsTotal: coverage ? coverage.cellsTotal : 0,
+      routesKnown: coverage ? coverage.routesKnown : 0,
+      testedNotes: notes.slice(-MAX_PREVIEW_NOTES).map((item) => short(item, 160)),
+      notesCount: notes.length,
     };
-    fs.mkdirSync(HANDOFF_DIR, { recursive: true });
-    const file = handoffFileFor(scan.host);
-    fs.writeFileSync(`${file}.tmp`, JSON.stringify(handoff, null, 2));
-    fs.renameSync(`${file}.tmp`, file);
-    // Keep the handoff directory clean: anything past its 90 days goes now.
-    pruneHandoffs();
-    return { file, scanId: handoff.scanId, findings: handoff.findings.length, tested: handoff.tested.length, expiresAt: handoff.expiresAt };
+    while (JSON.stringify(out).length > PREVIEW_MAX_CHARS && out.tested.length > 12) out.tested.pop();
+    while (JSON.stringify(out).length > PREVIEW_MAX_CHARS && out.testedNotes.length > 6) out.testedNotes.pop();
+    return out;
   } catch {
     return null;
   }
@@ -419,6 +486,10 @@ export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS, curre
       shown += 1;
     }
     if (coverage.routes.length > shown) lines.push(`- ... and ${coverage.routes.length - shown} more probed routes`);
+  } else if (coverage && (Number(coverage.routesKnown) || Number(coverage.cellsDone))) {
+    // A run from before the route-level detail was kept: the counts still tell the lane how much
+    // surface the previous run covered.
+    lines.push(`Previous coverage (summary only): ${Number(coverage.routesKnown || 0)} routes known, ${Number(coverage.cellsDone || 0)} test cells done.`);
   }
 
   // 3. The agents' own tested notes (what was tried and how it went).

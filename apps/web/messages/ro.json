@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Include contextul testelor anterioare",
         "note": "Roiul primește constatările și zonele testate din testul tău anterior pe acest domeniu, ca să nu pornească de la zero.",
-        "limit": "Contextul unui test mai vechi de 90 de zile nu mai este folosit și până atunci este șters."
+        "limit": "Contextul unui test mai vechi de 90 de zile nu mai este folosit și până atunci este șters.",
+        "view": "Vezi ce se preia",
+        "hide": "Ascunde contextul",
+        "panelTitle": "Contextul testului tău anterior",
+        "panelMeta": "{date} pe {host}",
+        "findingsTitle": "Constatări ({count})",
+        "testedTitle": "Zone testate ({count})",
+        "notesTitle": "Note de test ({count})",
+        "noFindings": "Acest test nu a avut constatări.",
+        "testedSummary": "Acest test a acoperit {routes} rute, {cells} celule de test și {done} celule finalizate.",
+        "testedNoDetail": "Detaliile pe rută nu au fost păstrate separat pentru acest test, așa că nu sunt preluate.",
+        "disclaimer": "Acesta este contextul pe care îl primește următorul tău test dacă lași caseta bifată. Raportul sigilat și dovezile nu fac parte din el; nu le putem citi. Contextul poate fi folosit până la 90 de zile după test."
       },
       "authorizationNote": "Păstrăm o înregistrare a acestei autorizații pentru fiecare test: cine a dat-o, când și pentru ce domeniu și pachet.",
       "statement": {

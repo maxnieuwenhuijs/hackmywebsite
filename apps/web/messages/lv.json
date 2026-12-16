@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Iekļaut kontekstu no iepriekšējiem testiem",
         "note": "Spaits saņem iepriekšējā testa atradumus un pārbaudītās jomas šajā domēnā, tāpēc tas nesāk no nulles.",
-        "limit": "Konteksts no testa, kas vecāks par 90 dienām, vairs netiek izmantots un līdz tam ir dzēsts."
+        "limit": "Konteksts no testa, kas vecāks par 90 dienām, vairs netiek izmantots un līdz tam ir dzēsts.",
+        "view": "Skatīt, kas tiek pārnests",
+        "hide": "Paslēpt kontekstu",
+        "panelTitle": "Iepriekšējā testa konteksts",
+        "panelMeta": "{date} vietnē {host}",
+        "findingsTitle": "Atradumi ({count})",
+        "testedTitle": "Pārbaudītās jomas ({count})",
+        "notesTitle": "Testa piezīmes ({count})",
+        "noFindings": "Šim testam nebija atradumu.",
+        "testedSummary": "Šis tests aptvēra {routes} maršrutus, {cells} testa šūnas un {done} pabeigtas šūnas.",
+        "testedNoDetail": "Maršrutu detaļas šim testam netika saglabātas atsevišķi, tāpēc tās netiek pārnestas.",
+        "disclaimer": "Šis ir konteksts, ko tavs nākamais tests saņems, ja atstāsi izvēles rūtiņu atzīmētu. Aizzīmogotā atskaite un pierādījumi tajā neietilpst; mēs tos nevaram izlasīt. Kontekstu var izmantot līdz 90 dienām pēc testa."
       },
       "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
       "statement": {

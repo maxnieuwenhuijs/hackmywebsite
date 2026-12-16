@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Zahrnout kontext předchozích testů",
         "note": "Roj dostane zjištění a testované oblasti z vašeho předchozího testu této domény, takže nezačíná od nuly.",
-        "limit": "Kontext z testu staršího než 90 dní se už nepoužívá a do té doby je smazán."
+        "limit": "Kontext z testu staršího než 90 dní se už nepoužívá a do té doby je smazán.",
+        "view": "Zobrazit, co se přenáší",
+        "hide": "Skrýt kontext",
+        "panelTitle": "Kontext vašeho předchozího testu",
+        "panelMeta": "{date} na {host}",
+        "findingsTitle": "Zjištění ({count})",
+        "testedTitle": "Testované oblasti ({count})",
+        "notesTitle": "Poznámky z testu ({count})",
+        "noFindings": "Tento test nepřinesl žádná zjištění.",
+        "testedSummary": "Tento test pokryl {routes} tras, {cells} testovacích buněk a {done} dokončených buněk.",
+        "testedNoDetail": "Podrobnosti po trasách nebyly pro tento test uloženy zvlášť, a proto se nepřenášejí.",
+        "disclaimer": "Toto je kontext, který váš další test dostane, pokud políčko necháte zaškrtnuté. Zapečetěná zpráva a důkazy do něj nepatří; nemůžeme je přečíst. Kontext lze použít až 90 dní po testu."
       },
       "authorizationNote": "U každého testu uchováváme záznam o tomto pověření: kdo ho dal, kdy a pro jakou doménu a balíček.",
       "statement": {

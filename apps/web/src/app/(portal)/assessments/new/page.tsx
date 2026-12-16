@@ -21,7 +21,9 @@ import { CHOICE, CHOICE_ELITE, CHOICE_INPUT } from "@/lib/ui";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { MoreInfo } from "@/components/portal/more-info";
+import { PriorContextPreview } from "@/components/portal/prior-context-preview";
 import { ReportLanguageField } from "@/components/portal/report-language";
+import { previewFromRun } from "@/lib/prior-context";
 import { Chosen, StepFlow, StepSubmit, TickWhen } from "@/components/portal/step-flow";
 import { createAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
@@ -88,9 +90,10 @@ export default async function NewAssessmentPage({
   const reviewedHost = (hostname: string) => holds.hosts.has(holdHost(hostname));
   const freeDomains = domains.filter((domain) => !reviewedHost(domain.hostname));
   // Domains with a recent earlier test: those runs kept a handoff (handoff.mjs: the previous
-  // findings, advice and tested areas per host), so the start step offers to take that context
-  // along. The handoff is usable for 90 days after the run, the same window as the report and the
-  // findings: an older test gives no context, so the box does not appear for it.
+  // findings and tested areas per host), so the start step offers to take that context along, and
+  // lets the customer read it before choosing. The newest finished run per domain is the one the
+  // worker's previousScan() picks. Context is usable for 90 days after the run, the same window as
+  // the report and the findings: an older test gives no context, so the box does not appear for it.
   const contextCutoff = new Date(now.getTime() - CONTEXT_RETENTION_DAYS * 24 * 60 * 60 * 1000);
   const earlierRuns = domains.length
     ? await prisma.run.findMany({
@@ -100,11 +103,13 @@ export default async function NewAssessmentPage({
         status: { in: [...FINAL_STATUSES] },
         OR: [{ finishedAt: { gte: contextCutoff } }, { finishedAt: null, createdAt: { gte: contextCutoff } }],
       },
-      select: { domainId: true },
-      distinct: ["domainId"],
+      orderBy: [{ finishedAt: "desc" }, { createdAt: "desc" }],
+      select: { id: true, domainId: true, host: true, status: true, finishedAt: true, createdAt: true, findings: true, coverage: true },
     })
     : [];
-  const domainsWithContext = new Set(earlierRuns.map((run) => run.domainId));
+  const latestRunByDomain = new Map<string, (typeof earlierRuns)[number]>();
+  for (const run of earlierRuns) if (!latestRunByDomain.has(run.domainId)) latestRunByDomain.set(run.domainId, run);
+  const domainsWithContext = new Set(latestRunByDomain.keys());
   const available = availableWalletCents(wallet);
   const provider = paymentProvider();
   // No balance is needed: a test that the balance does not cover is paid for at checkout.
@@ -132,6 +137,38 @@ export default async function NewAssessmentPage({
   const language = reportLanguage(params.language, siteLanguage);
   // How far the steps are open: the package after a domain, and paying after a package.
   const reach = !chosenDomain ? 1 : askedTier ? 3 : 2;
+
+  // What the visitor can read next to the context checkbox: the earlier test's findings, tested
+  // areas and tested notes for the chosen domain (lib/prior-context.ts + the worker's
+  // Run.coverage.context). Built on the server, so the panel needs no fetch and holds no cost.
+  const priorPreview = freeDomains.flatMap((domain) => {
+    const run = latestRunByDomain.get(domain.id);
+    if (!run) return [];
+    return [{ ...previewFromRun({ ...run, domainId: domain.id }), dateLabel: f.date(run.finishedAt ?? run.createdAt) }];
+  });
+  const priorPreviewLabels = {
+    view: t("priorContext.view"),
+    hide: t("priorContext.hide"),
+    title: t("priorContext.panelTitle"),
+    meta: t("priorContext.panelMeta"),
+    findingsTitle: t("priorContext.findingsTitle"),
+    testedTitle: t("priorContext.testedTitle"),
+    notesTitle: t("priorContext.notesTitle"),
+    noFindings: t("priorContext.noFindings"),
+    testedSummary: t("priorContext.testedSummary"),
+    testedNoDetail: t("priorContext.testedNoDetail"),
+    disclaimer: t("priorContext.disclaimer"),
+    shownOf: tAll("portal.run.findings.shownOf"),
+    close: tAll("chat.close"),
+    severity: {
+      critical: tAll("home.severity.critical"),
+      high: tAll("home.severity.high"),
+      medium: tAll("home.severity.medium"),
+      low: tAll("home.severity.low"),
+      info: tAll("home.severity.info"),
+    },
+    status: { confirmed: tAll("sampleReport.status.confirmed"), suspected: tAll("sampleReport.status.suspected") },
+  };
 
   const notice = error ? (
     <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-slate-200 bg-white p-4 text-sm leading-6 text-slate-700" role="alert">
@@ -363,22 +400,26 @@ export default async function NewAssessmentPage({
         </div>
       </div>
       <ReportLanguageField className="justify-between border-t border-slate-200 p-4 sm:px-5" label={t("reportLanguage")} locale={language} />
-      {/* Only for a domain with an earlier test: the next run gets that test's findings, advice and
-          tested areas (handoff.mjs). The marker tells the action the box was offered, so an unticked
-          box reads as "start fresh" and a form without the box keeps the default (context on). */}
+      {/* Only for a domain with an earlier test: the next run gets that test's findings and tested
+          areas (handoff.mjs), and the visitor can read that context right here before choosing. The
+          marker tells the action the box was offered, so an unticked box reads as "start fresh" and
+          a form without the box keeps the default (context on). */}
       {domainsWithContext.size > 0 ? (
         <>
-          <label
-            className="hidden cursor-pointer items-start gap-3 border-t border-slate-200 p-4 text-[13px] leading-6 text-slate-700 group-has-[.has-prior-context:checked]:flex sm:px-5"
+          <div
+            className="hidden border-t border-slate-200 p-4 text-[13px] leading-6 text-slate-700 group-has-[.has-prior-context:checked]:block sm:px-5"
             data-prior-context
           >
-            <input name="priorContext" type="checkbox" value="on" defaultChecked className="mt-0.5" />
-            <span>
-              <span className="block text-sm font-semibold text-slate-900">{t("priorContext.title")}</span>
-              <span className="mt-0.5 block text-xs leading-5 text-slate-600">{t("priorContext.note")}</span>
-              <span className="mt-0.5 block text-xs leading-5 text-slate-500">{t("priorContext.limit")}</span>
-            </span>
-          </label>
+            <label className="flex cursor-pointer items-start gap-3">
+              <input name="priorContext" type="checkbox" value="on" defaultChecked className="mt-0.5" />
+              <span>
+                <span className="block text-sm font-semibold text-slate-900">{t("priorContext.title")}</span>
+                <span className="mt-0.5 block text-xs leading-5 text-slate-600">{t("priorContext.note")}</span>
+                <span className="mt-0.5 block text-xs leading-5 text-slate-500">{t("priorContext.limit")}</span>
+              </span>
+            </label>
+            <PriorContextPreview items={priorPreview} labels={priorPreviewLabels} initialDomainId={chosenDomain?.id ?? ""} />
+          </div>
           <input type="hidden" name="priorContextOffered" value="1" />
         </>
       ) : null}

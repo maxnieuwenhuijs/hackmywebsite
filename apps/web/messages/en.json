@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Include context from earlier tests",
         "note": "The swarm receives the findings and the tested areas of your previous test on this domain, so it does not start from zero.",
-        "limit": "Context from a test older than 90 days is no longer used and is erased by then."
+        "limit": "Context from a test older than 90 days is no longer used and is erased by then.",
+        "view": "See what is included",
+        "hide": "Hide context",
+        "panelTitle": "Context from your previous test",
+        "panelMeta": "{date} on {host}",
+        "findingsTitle": "Findings ({count})",
+        "testedTitle": "Tested areas ({count})",
+        "notesTitle": "Tested notes ({count})",
+        "noFindings": "This test had no findings.",
+        "testedSummary": "This test had {routes} routes, {cells} test cells and {done} completed cells.",
+        "testedNoDetail": "The per-route details were not kept separately for this test, so they are not included.",
+        "disclaimer": "This is the context your next test receives if you leave the box ticked. The sealed report and the evidence are not part of it; we cannot read those. The context is usable for up to 90 days after the test."
       },
       "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
       "statement": {

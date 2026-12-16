@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Võta varasemate testide kontekst kaasa",
         "note": "Parv saab sinu eelmise testi leiud ja testitud alad sellel domeenil, et mitte alustada nullist.",
-        "limit": "Üle 90 päeva vana testi konteksti enam ei kasutata ja selleks ajaks on see kustutatud."
+        "limit": "Üle 90 päeva vana testi konteksti enam ei kasutata ja selleks ajaks on see kustutatud.",
+        "view": "Vaata, mis kaasa läheb",
+        "hide": "Peida kontekst",
+        "panelTitle": "Eelmise testi kontekst",
+        "panelMeta": "{date} saidil {host}",
+        "findingsTitle": "Leiud ({count})",
+        "testedTitle": "Testitud alad ({count})",
+        "notesTitle": "Testimärkmed ({count})",
+        "noFindings": "Sellel testil ei olnud leide.",
+        "testedSummary": "See test hõlmas {routes} marsruuti, {cells} testilahtrit ja {done} lõpetatud lahtrit.",
+        "testedNoDetail": "Marsruudipõhiseid üksikasju selle testi jaoks eraldi ei salvestatud, seega neid kaasa ei võeta.",
+        "disclaimer": "See on kontekst, mille sinu järgmine test saab, kui jätad kasti märgituks. Sinetöitud aruanne ja tõendid selle osa ei ole; me ei saa neid lugeda. Konteksti saab kasutada kuni 90 päeva pärast testi."
       },
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
       "statement": {

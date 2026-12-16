@@ -63,6 +63,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { orcaApiKey as defaultOrcaApiKey } from '../dsh-runtime.mjs';
+import { previewContext } from '../handoff.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const SCANS_DIR = path.join(REPO_ROOT, 'scans');
@@ -822,6 +823,14 @@ async function runSwarmScanOnce({
   coverage.complete = complete;
   // The swarm's own coverage map: routes, claimed and finished cells, and who found new surface.
   if (scanFile?.coverage && typeof scanFile.coverage === 'object') coverage.swarm = scanFile.coverage;
+  // The context the customer can read on the new-test form before a next run: tested areas and
+  // tested notes (no report text, no evidence, no cost). Stored in Run.coverage.context; the
+  // portal caps coverage at 12k characters, so drop the context rather than the whole block.
+  if (scanDir) {
+    const context = previewContext(scanDir);
+    if (context) coverage.context = context;
+  }
+  if (JSON.stringify(coverage).length > 11_400) delete coverage.context;
 
   return {
     findings: finalFindings,

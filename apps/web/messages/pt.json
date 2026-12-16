@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Incluir o contexto de testes anteriores",
         "note": "O enxame recebe as conclusões e as áreas testadas do seu teste anterior neste domínio, para não começar do zero.",
-        "limit": "O contexto de um teste com mais de 90 dias já não é usado e, entretanto, foi apagado."
+        "limit": "O contexto de um teste com mais de 90 dias já não é usado e, entretanto, foi apagado.",
+        "view": "Ver o que é incluído",
+        "hide": "Ocultar contexto",
+        "panelTitle": "Contexto do seu teste anterior",
+        "panelMeta": "{date} em {host}",
+        "findingsTitle": "Conclusões ({count})",
+        "testedTitle": "Áreas testadas ({count})",
+        "notesTitle": "Notas de teste ({count})",
+        "noFindings": "Este teste não teve conclusões.",
+        "testedSummary": "Este teste teve {routes} rotas, {cells} células de teste e {done} células concluídas.",
+        "testedNoDetail": "O detalhe por rota não foi guardado à parte para este teste, por isso não é incluído.",
+        "disclaimer": "Este é o contexto que o seu próximo teste recebe se deixar a caixa marcada. O relatório selado e as provas não fazem parte dele; não conseguimos lê-los. O contexto é utilizável até 90 dias após o teste."
       },
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
       "statement": {

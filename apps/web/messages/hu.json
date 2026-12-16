@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Korábbi tesztek kontextusának bevonása",
         "note": "A raj megkapja az ezen a domainen végzett korábbi teszt megállapításait és tesztelt területeit, így nem nulláról indul.",
-        "limit": "A 90 napnál régebbi teszt kontextusát már nem használjuk, és addigra törlődik."
+        "limit": "A 90 napnál régebbi teszt kontextusát már nem használjuk, és addigra törlődik.",
+        "view": "Nézd meg, mi kerül át",
+        "hide": "Kontextus elrejtése",
+        "panelTitle": "Előző teszted kontextusa",
+        "panelMeta": "{date} – {host}",
+        "findingsTitle": "Megállapítások ({count})",
+        "testedTitle": "Tesztelt területek ({count})",
+        "notesTitle": "Tesztjegyzetek ({count})",
+        "noFindings": "Ennek a tesztnek nem volt megállapítása.",
+        "testedSummary": "Ez a teszt {routes} útvonalat, {cells} tesztcellát és {done} befejezett cellát fedett le.",
+        "testedNoDetail": "Az útvonalankénti részletek ehhez a teszthez nem lettek külön elmentve, ezért nem kerülnek át.",
+        "disclaimer": "Ez az a kontextus, amelyet a következő teszted kap, ha bejelölve hagyod a négyzetet. A lezárt jelentés és a bizonyítékok nem részei; azokat nem tudjuk elolvasni. A kontextus a teszt után legfeljebb 90 napig használható."
       },
       "authorizationNote": "Minden futtatáshoz megőrizzük ennek a meghatalmazásnak a nyilvántartását: ki adta, mikor, és melyik domainre és csomagra.",
       "statement": {

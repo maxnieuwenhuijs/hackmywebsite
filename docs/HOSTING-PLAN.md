@@ -343,7 +343,7 @@ that are `done`, plus the agents' tested notes). The next run on that host reads
 carry it under "Previous engagement on this same target", with the warning that prior findings are
 leads, not proof. Benchmarks (`bench-*`), demo scans and `scan.demo` directories are not a previous
 customer run and are skipped; timestamps are compared as dates (epoch or ISO). Test:
-`node handoff-selftest.mjs` (36 passed, 0 failed).
+`node handoff-selftest.mjs` (49 passed, 0 failed).
 
 The context is there to **go deeper**, not to skip areas. A previous run's "done" is one pass at
 its depth, so a rerun seeds the coverage map with the previous run's routes and its tested cells as
@@ -352,6 +352,18 @@ with the instruction to test them better (other method, payload, role, parameter
 effect); a tried-before cell leaves the gaps only when this run marks it done with its own
 evidence, and it is not counted as novelty. The prompt states the previous run's depth (read-only
 Quick scan versus active Pentest/Deep; see `docs/coverage-map.md` section 6).
+
+The customer can read that context before choosing: next to the checkbox on the form there is a
+link ("See what is included" / "Bekijk wat er meegaat") that opens a panel with the findings of the
+last test (title, severity, status, place), the tested areas (route and test classes) and the tested
+notes, plus the disclaimer that the sealed report and the evidence are not part of it. That panel is
+built from the portal's own rows: `Run.findings` and `Run.coverage.context`, which the worker now
+reports with the final `complete` call (`handoff.mjs` > `previewContext()`; tested areas and tested
+notes, no report text, no evidence, no cost; keeps `coverage` under the portal's 12k limit). Runs
+from before that change have no per-route detail in the database; their preview shows the coverage
+counts and says the details were not kept separately. `scripts/backfill-handoffs.mjs` writes a
+handoff for those older runs from the portal rows (findings list and coverage counts) so the
+checkbox and the preview are true for them too.
 
 The new-test form offers the choice when the selected domain has an earlier test in the last
 90 days: a checkbox "Include context from earlier tests" / "Neem context van eerdere tests mee",
@@ -367,7 +379,9 @@ The context of a run is usable for **90 days** after it, the same window as the 
 the findings: `handoff/<host>.json` carries `expiresAt` (endedAt + 90 days); reading ignores an
 expired handoff or scan directory, `writeHandoff()` refuses a run that ended before the window,
 and `pruneHandoffs()` deletes expired files (on every worker start, every half hour and before
-each write). A test older than 90 days gives no context and the checkbox is not offered for it.
+each write). A test older than 90 days gives no context and the checkbox is not offered for it. The
+retention job clears `Run.findings` **and** `Run.coverage` (the stored preview context) 90 days
+after the run, so the tested areas and tested notes do not outlive the findings they describe.
 
 The same 90-day window applies to a scan directory that stays on the worker (kept only when a
 report was blocked for staff review, or left over from a local run): `pruneOldScans()` removes it

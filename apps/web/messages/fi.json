@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Ota aiempien testien konteksti mukaan",
         "note": "Parvi saa edellisen testisi havainnot ja testatut alueet tällä verkkotunnuksella, joten se ei aloita nollasta.",
-        "limit": "Yli 90 päivää vanhan testin kontekstia ei enää käytetä, ja se on siihen mennessä poistettu."
+        "limit": "Yli 90 päivää vanhan testin kontekstia ei enää käytetä, ja se on siihen mennessä poistettu.",
+        "view": "Näytä, mitä on mukana",
+        "hide": "Piilota konteksti",
+        "panelTitle": "Edellisen testisi konteksti",
+        "panelMeta": "{date} sivustolla {host}",
+        "findingsTitle": "Havainnot ({count})",
+        "testedTitle": "Testatut alueet ({count})",
+        "notesTitle": "Testimuistiinpanot ({count})",
+        "noFindings": "Tässä testissä ei ollut havaintoja.",
+        "testedSummary": "Tämä testi kattoi {routes} reittiä, {cells} testisolua ja {done} valmista solua.",
+        "testedNoDetail": "Reittikohtaisia tietoja ei tallennettu tälle testille erikseen, joten niitä ei oteta mukaan.",
+        "disclaimer": "Tämä on konteksti, jonka seuraava testisi saa, jos jätät ruudun rastitetuksi. Sinetöity raportti ja todisteet eivät kuulu siihen; emme voi lukea niitä. Konteksti on käytettävissä enintään 90 päivää testin jälkeen."
       },
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
       "statement": {

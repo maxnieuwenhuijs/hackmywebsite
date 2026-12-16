@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Kontext aus früheren Tests mitnehmen",
         "note": "Der Schwarm erhält die Befunde und die getesteten Bereiche deines vorherigen Tests auf dieser Domain und beginnt daher nicht bei null.",
-        "limit": "Kontext aus einem Test, der älter als 90 Tage ist, wird nicht mehr verwendet und ist dann gelöscht."
+        "limit": "Kontext aus einem Test, der älter als 90 Tage ist, wird nicht mehr verwendet und ist dann gelöscht.",
+        "view": "Ansehen, was mitkommt",
+        "hide": "Kontext ausblenden",
+        "panelTitle": "Kontext deines vorherigen Tests",
+        "panelMeta": "{date} auf {host}",
+        "findingsTitle": "Befunde ({count})",
+        "testedTitle": "Getestete Bereiche ({count})",
+        "notesTitle": "Getestete Notizen ({count})",
+        "noFindings": "Dieser Test hatte keine Befunde.",
+        "testedSummary": "Dieser Test hatte {routes} Routen, {cells} Testzellen und {done} abgeschlossene Zellen.",
+        "testedNoDetail": "Die Details pro Route wurden für diesen Test nicht separat aufbewahrt und gehen daher nicht mit.",
+        "disclaimer": "Das ist der Kontext, den dein nächster Test bekommt, wenn du das Kästchen angehakt lässt. Der versiegelte Bericht und die Belege gehören nicht dazu; die können wir nicht lesen. Der Kontext ist bis 90 Tage nach dem Test verwendbar."
       },
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
       "statement": {

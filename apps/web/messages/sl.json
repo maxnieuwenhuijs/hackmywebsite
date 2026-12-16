@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Vključi kontekst prejšnjih testov",
         "note": "Roj prejme ugotovitve in preizkušena področja vašega prejšnjega testa na tej domeni, zato ne začne od nič.",
-        "limit": "Kontekst testa, starejšega od 90 dni, se ne uporablja več in je do takrat izbrisan."
+        "limit": "Kontekst testa, starejšega od 90 dni, se ne uporablja več in je do takrat izbrisan.",
+        "view": "Poglej, kaj se prenese",
+        "hide": "Skrij kontekst",
+        "panelTitle": "Kontekst prejšnjega preizkusa",
+        "panelMeta": "{date} na {host}",
+        "findingsTitle": "Ugotovitve ({count})",
+        "testedTitle": "Preizkušena področja ({count})",
+        "notesTitle": "Opombe preizkusa ({count})",
+        "noFindings": "Ta preizkus ni imel ugotovitev.",
+        "testedSummary": "Ta preizkus je zajel {routes} poti, {cells} testnih celic in {done} zaključenih celic.",
+        "testedNoDetail": "Podrobnosti po poteh za ta preizkus niso bile shranjene ločeno, zato se ne prenesejo.",
+        "disclaimer": "To je kontekst, ki ga bo dobil tvoj naslednji preizkus, če pustiš polje obkljukano. Zapečateno poročilo in dokazi niso njegov del; ne moremo jih prebrati. Kontekst je mogoče uporabiti do 90 dni po preizkusu."
       },
       "authorizationNote": "Pri vsakem testu hranimo zapis o tem pooblastilu: kdo ga je dal, kdaj ter za katero domeno in paket.",
       "statement": {

@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "包含之前测试的上下文",
         "note": "扫描群组会继承您在此域名上一次测试的发现和已测试区域，因此不会从零开始。",
-        "limit": "超过 90 天的测试上下文不再使用，并会在此之前删除。"
+        "limit": "超过 90 天的测试上下文不再使用，并会在此之前删除。",
+        "view": "查看将继承的内容",
+        "hide": "隐藏上下文",
+        "panelTitle": "上一次测试的上下文",
+        "panelMeta": "{date}，{host}",
+        "findingsTitle": "发现（{count}）",
+        "testedTitle": "已测试区域（{count}）",
+        "notesTitle": "测试备注（{count}）",
+        "noFindings": "本次测试没有发现。",
+        "testedSummary": "本次测试覆盖了 {routes} 条路径、{cells} 个测试单元格和 {done} 个已完成单元格。",
+        "testedNoDetail": "本次测试没有单独保存各路径的明细，因此不会继承。",
+        "disclaimer": "这是您保持勾选时下一次测试将继承的上下文。密封报告和证据不包含在内，我们无法读取。上下文在测试后最多可使用 90 天。"
       },
       "authorizationNote": "我们会为每次测试保留此授权的记录：由谁授权、何时授权、针对哪个域名和套餐。",
       "statement": {

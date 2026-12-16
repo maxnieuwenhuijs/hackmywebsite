@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Ta med kontekst fra tidligere tester",
         "note": "Svermen får funnene og de testede områdene fra din forrige test på dette domenet, så den ikke starter fra null.",
-        "limit": "Kontekst fra en test som er eldre enn 90 dager, brukes ikke lenger og er da slettet."
+        "limit": "Kontekst fra en test som er eldre enn 90 dager, brukes ikke lenger og er da slettet.",
+        "view": "Se hva som følger med",
+        "hide": "Skjul kontekst",
+        "panelTitle": "Konteksten fra forrige test",
+        "panelMeta": "{date} på {host}",
+        "findingsTitle": "Funn ({count})",
+        "testedTitle": "Testede områder ({count})",
+        "notesTitle": "Testnotater ({count})",
+        "noFindings": "Denne testen ga ingen funn.",
+        "testedSummary": "Denne testen dekket {routes} ruter, {cells} testceller og {done} fullførte celler.",
+        "testedNoDetail": "Detaljene per rute ble ikke lagret separat for denne testen, så de følger ikke med.",
+        "disclaimer": "Dette er konteksten neste test får hvis du lar boksen stå avkrysset. Den forseglede rapporten og bevisene er ikke en del av den; vi kan ikke lese dem. Konteksten kan brukes i opptil 90 dager etter testen."
       },
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
       "statement": {

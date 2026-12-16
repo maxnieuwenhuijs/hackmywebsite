@@ -886,7 +886,18 @@
       "priorContext": {
         "title": "Uključi kontekst prethodnih testova",
         "note": "Roj prima nalaze i testirana područja vašeg prethodnog testa na ovoj domeni pa ne počinje od nule.",
-        "limit": "Kontekst testa starijeg od 90 dana više se ne koristi i do tada je izbrisan."
+        "limit": "Kontekst testa starijeg od 90 dana više se ne koristi i do tada je izbrisan.",
+        "view": "Pogledaj što se prenosi",
+        "hide": "Sakrij kontekst",
+        "panelTitle": "Kontekst tvog prethodnog testa",
+        "panelMeta": "{date} na {host}",
+        "findingsTitle": "Nalazi ({count})",
+        "testedTitle": "Testirana područja ({count})",
+        "notesTitle": "Bilješke testa ({count})",
+        "noFindings": "Ovaj test nije dao nalaze.",
+        "testedSummary": "Ovaj test obuhvatio je {routes} ruta, {cells} testnih ćelija i {done} završenih ćelija.",
+        "testedNoDetail": "Detalji po ruti nisu posebno spremljeni za ovaj test pa se ne prenose.",
+        "disclaimer": "Ovo je kontekst koji će tvoj sljedeći test dobiti ako ostaviš kućicu označenom. Zapečaćeno izvješće i dokazi nisu njegov dio; ne možemo ih pročitati. Kontekst se može koristiti do 90 dana nakon testa."
       },
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
       "statement": {
