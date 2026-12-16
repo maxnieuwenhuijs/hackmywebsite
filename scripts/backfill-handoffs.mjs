@@ -66,7 +66,7 @@ for (const [host, { run, endedAt }] of [...newest.entries()].sort(([a], [b]) => 
       status: run.status || "",
       mode: String(run.mode || "").toLowerCase(),
       aggressive: String(run.tier || "").toUpperCase() === "DEEP",
-      budgetUsd: count(run.budgetCents) / 100,
+      budgetUsd: count(run.budgetCents ?? run.customerBudgetCents) / 100,
       spentUsd: 0,
       startedAt: run.startedAt || null,
       endedAt: new Date(endedAt).toISOString(),

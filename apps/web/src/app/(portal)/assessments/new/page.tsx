@@ -23,7 +23,7 @@ import { Icon } from "@/components/icon";
 import { MoreInfo } from "@/components/portal/more-info";
 import { PriorContextPreview } from "@/components/portal/prior-context-preview";
 import { ReportLanguageField } from "@/components/portal/report-language";
-import { previewFromRun } from "@/lib/prior-context";
+import { previewFromRun, type PriorContextView } from "@/lib/prior-context";
 import { Chosen, StepFlow, StepSubmit, TickWhen } from "@/components/portal/step-flow";
 import { createAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
@@ -140,25 +140,36 @@ export default async function NewAssessmentPage({
 
   // What the visitor can read next to the context checkbox: the earlier test's findings, tested
   // areas and tested notes for the chosen domain (lib/prior-context.ts + the worker's
-  // Run.coverage.context). Built on the server, so the panel needs no fetch and holds no cost.
-  const priorPreview = freeDomains.flatMap((domain) => {
+  // Run.coverage.context). Built and translated on the server, so the panel needs no fetch and
+  // holds no cost. The counts are per domain, so every title is formatted here as well.
+  const priorPreview: PriorContextView[] = freeDomains.flatMap((domain) => {
     const run = latestRunByDomain.get(domain.id);
     if (!run) return [];
-    return [{ ...previewFromRun({ ...run, domainId: domain.id }), dateLabel: f.date(run.finishedAt ?? run.createdAt) }];
+    const preview = previewFromRun({ ...run, domainId: domain.id });
+    const dateLabel = f.date(run.finishedAt ?? run.createdAt);
+    return [{
+      ...preview,
+      dateLabel,
+      metaText: t("priorContext.panelMeta", { date: dateLabel, host: run.host }),
+      findingsTitleText: t("priorContext.findingsTitle", { count: preview.findingsTotal }),
+      testedTitleText: t("priorContext.testedTitle", { count: preview.testedRoutes }),
+      testedSummaryText: t("priorContext.testedSummary", { routes: preview.routesKnown, cells: preview.cellsTotal, done: preview.testedCells }),
+      testedMoreText: preview.testedRoutes > preview.tested.length
+        ? tAll("portal.run.findings.shownOf", { shown: preview.tested.length, total: preview.testedRoutes })
+        : "",
+      notesTitleText: t("priorContext.notesTitle", { count: preview.notesTotal }),
+      notesMoreText: preview.notesTotal > preview.notes.length
+        ? tAll("portal.run.findings.shownOf", { shown: preview.notes.length, total: preview.notesTotal })
+        : "",
+    }];
   });
   const priorPreviewLabels = {
     view: t("priorContext.view"),
     hide: t("priorContext.hide"),
     title: t("priorContext.panelTitle"),
-    meta: t("priorContext.panelMeta"),
-    findingsTitle: t("priorContext.findingsTitle"),
-    testedTitle: t("priorContext.testedTitle"),
-    notesTitle: t("priorContext.notesTitle"),
     noFindings: t("priorContext.noFindings"),
-    testedSummary: t("priorContext.testedSummary"),
     testedNoDetail: t("priorContext.testedNoDetail"),
     disclaimer: t("priorContext.disclaimer"),
-    shownOf: tAll("portal.run.findings.shownOf"),
     close: tAll("chat.close"),
     severity: {
       critical: tAll("home.severity.critical"),

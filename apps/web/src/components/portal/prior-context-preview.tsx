@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
-import type { PriorContextPreview } from "@/lib/prior-context";
+import type { PriorContextView } from "@/lib/prior-context";
 
 // The context of the previous test on the chosen domain, readable next to the checkbox on the
 // new-test form: a link that opens a panel with the findings, the tested areas and the tested
@@ -13,17 +13,9 @@ export type PriorContextPreviewLabels = {
   view: string;
   hide: string;
   title: string;
-  /** "{date} op {host}" / "{date} on {host}" */
-  meta: string;
-  findingsTitle: string;
-  testedTitle: string;
-  notesTitle: string;
   noFindings: string;
-  testedSummary: string;
   testedNoDetail: string;
   disclaimer: string;
-  /** "{shown} of {total}" (portal.run.findings.shownOf) */
-  shownOf: string;
   close: string;
   severity: Record<string, string>;
   status: Record<string, string>;
@@ -37,17 +29,12 @@ const SEVERITY_DOT: Record<string, string> = {
   info: "bg-slate-400",
 };
 
-/** Fill the placeholders of a translated template ("{count}") with values. */
-function fill(template: string, values: Record<string, string | number> = {}): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
-}
-
 export function PriorContextPreview({
   items,
   labels,
   initialDomainId = "",
 }: {
-  items: PriorContextPreview[];
+  items: PriorContextView[];
   labels: PriorContextPreviewLabels;
   initialDomainId?: string;
 }) {
@@ -93,7 +80,7 @@ export function PriorContextPreview({
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-3 py-2">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-slate-900">{labels.title}</p>
-              <p className="text-[11px] leading-5 text-slate-500">{fill(labels.meta, { date: item.dateLabel, host: item.host })}</p>
+              <p className="text-[11px] leading-5 text-slate-500">{item.metaText}</p>
             </div>
             <button
               type="button"
@@ -106,9 +93,7 @@ export function PriorContextPreview({
             </button>
           </div>
           <div className="max-h-[24rem] overflow-y-auto px-3 py-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-              {fill(labels.findingsTitle, { count: item.findingsTotal })}
-            </p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">{item.findingsTitleText}</p>
             {item.findings.length ? (
               <ul className="mt-1.5 space-y-1.5">
                 {item.findings.map((finding, index) => (
@@ -130,13 +115,7 @@ export function PriorContextPreview({
             ) : (
               <p className="mt-1 text-[12px] text-slate-500">{labels.noFindings}</p>
             )}
-            {item.findingsTotal > item.findings.length ? (
-              <p className="mt-1 text-[11px] text-slate-500">{fill(labels.shownOf, { shown: item.findings.length, total: item.findingsTotal })}</p>
-            ) : null}
-
-            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-              {fill(labels.testedTitle, { count: item.testedRoutes })}
-            </p>
+            <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">{item.testedTitleText}</p>
             {item.hasTestedDetail ? (
               <>
                 <ul className="mt-1.5 space-y-1">
@@ -147,21 +126,17 @@ export function PriorContextPreview({
                     </li>
                   ))}
                 </ul>
-                {item.testedRoutes > item.tested.length ? (
-                  <p className="mt-1 text-[11px] text-slate-500">{fill(labels.shownOf, { shown: item.tested.length, total: item.testedRoutes })}</p>
-                ) : null}
-                <p className="mt-1 text-[11px] text-slate-500">{fill(labels.testedSummary, { routes: item.routesKnown, cells: item.cellsTotal, done: item.testedCells })}</p>
+                {item.testedMoreText ? <p className="mt-1 text-[11px] text-slate-500">{item.testedMoreText}</p> : null}
+                <p className="mt-1 text-[11px] text-slate-500">{item.testedSummaryText}</p>
               </>
             ) : item.routesKnown || item.cellsTotal || item.testedCells ? (
-              <p className="mt-1 text-[12px] text-slate-600">{fill(labels.testedSummary, { routes: item.routesKnown, cells: item.cellsTotal, done: item.testedCells })}</p>
+              <p className="mt-1 text-[12px] text-slate-600">{item.testedSummaryText}</p>
             ) : null}
             {!item.hasTestedDetail ? <p className="mt-1 text-[12px] text-slate-500">{labels.testedNoDetail}</p> : null}
 
             {item.notes.length ? (
               <>
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">
-                  {fill(labels.notesTitle, { count: item.notesTotal })}
-                </p>
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500">{item.notesTitleText}</p>
                 <ul className="mt-1.5 space-y-1">
                   {item.notes.map((note, index) => (
                     <li key={`${index}-${note}`} className="text-[12px] leading-5 text-slate-600">
@@ -169,9 +144,7 @@ export function PriorContextPreview({
                     </li>
                   ))}
                 </ul>
-                {item.notesTotal > item.notes.length ? (
-                  <p className="mt-1 text-[11px] text-slate-500">{fill(labels.shownOf, { shown: item.notes.length, total: item.notesTotal })}</p>
-                ) : null}
+                {item.notesMoreText ? <p className="mt-1 text-[11px] text-slate-500">{item.notesMoreText}</p> : null}
               </>
             ) : null}
 

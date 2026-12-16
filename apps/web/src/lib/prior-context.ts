@@ -31,6 +31,19 @@ export type PriorContextPreview = {
   hasTestedDetail: boolean;
 };
 
+/** The preview with the texts the page translated for it, ready to render on the client. */
+export type PriorContextView = PriorContextPreview & {
+  /** "13 Dec 2026 on example.com" */
+  metaText: string;
+  findingsTitleText: string;
+  testedTitleText: string;
+  testedSummaryText: string;
+  /** "80 of 120" when the list is longer than what the panel shows; empty otherwise. */
+  testedMoreText: string;
+  notesTitleText: string;
+  notesMoreText: string;
+};
+
 export type PriorContextRunRow = {
   domainId: string;
   host: string;
