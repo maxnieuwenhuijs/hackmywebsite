@@ -303,10 +303,11 @@ async function startGate(run: Run, now: Date): Promise<Gate> {
  * there is nothing to do, with a reason when the worker itself is the cause.
  * `demo` is for the in-process demo worker, which sends no traffic and needs no egress.
  * `hostMetrics` is the optional numbers block of the claim body (worker/host-metrics.mjs).
+ * `version` is what the worker says it runs: its client version and the commit it started from.
  */
 export async function claimNextRun(
   worker: Worker,
-  options: { demo?: boolean; scannerUserAgent?: unknown; hostMetrics?: unknown } = {},
+  options: { demo?: boolean; scannerUserAgent?: unknown; hostMetrics?: unknown; version?: unknown } = {},
 ) {
   const now = new Date();
   // The User-Agent this worker's scanner sends. Kept with the run for abuse replies.
@@ -314,11 +315,19 @@ export async function claimNextRun(
   // Host metrics ride on every claim, a busy one included: they feed the capacity view on
   // /admin/workers. Nonsense is dropped, never refused, so an old worker still gets its runs.
   const hostMetrics = sanitizeWorkerMetrics(options.hostMetrics);
-  if (hostMetrics) {
+  // What the worker runs comes with every claim, not only with a heartbeat: /admin/workers is then
+  // right for an idle worker too, and a worker that fell behind a release shows there. It is
+  // written when it changed, because a claim comes every few seconds.
+  const version = shortText(options.version, 100);
+  const versionChanged = version !== undefined && version !== worker.version;
+  if (hostMetrics || versionChanged) {
     await quietly("host metrics", () =>
       prisma.worker.updateMany({
         where: { id: worker.id, status: { not: "DISABLED" } },
-        data: { hostMetrics: hostMetrics as unknown as Prisma.InputJsonObject, hostMetricsAt: now },
+        data: {
+          ...(hostMetrics ? { hostMetrics: hostMetrics as unknown as Prisma.InputJsonObject, hostMetricsAt: now } : {}),
+          ...(versionChanged ? { version } : {}),
+        },
       }),
     );
   }

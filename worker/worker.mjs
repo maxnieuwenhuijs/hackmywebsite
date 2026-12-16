@@ -21,6 +21,9 @@
 //
 // The worker never names a price. It reports its internal cost; the portal derives
 // what the customer pays (see "What the customer pays" in docs/WORKER-API.md).
+//
+// The worker loads its code once. Between two runs it looks whether the checkout has moved to a
+// newer release, and stops for it so its service starts the new code (release.mjs).
 import { createCipheriv, createHash, createPublicKey, randomBytes, publicEncrypt, constants } from "node:crypto";
 import { promises as fs } from "node:fs";
 import net from "node:net";
@@ -33,6 +36,7 @@ import { runSwarmScan } from "./scan-adapter.mjs";
 import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
 import { pruneHandoffs, pruneOldScans, writeHandoff } from "../handoff.mjs";
+import { LOAD_CHECK_FLAG, LOAD_CHECK_OK, checkReleaseLoads, createReleaseWatch, selfRestartEnabled, shortCommit } from "./release.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
 const TOKEN = process.env.HMW_WORKER_TOKEN || "local-worker-token-2026";
@@ -104,6 +108,22 @@ function log(message, extra) {
   const suffix = extra ? ` ${JSON.stringify(extra)}` : "";
   console.log(`[worker] ${new Date().toISOString()} ${message}${suffix}`);
 }
+
+// The release this worker runs and the watch on a newer one (release.mjs). On under systemd, off
+// elsewhere unless HMW_SELF_RESTART says so: only where something starts the worker again.
+// HMW_RELEASE_SETTLE_MS is how long a new commit must have stood still before the worker acts.
+const RELEASE_SETTLE_MS = Number(process.env.HMW_RELEASE_SETTLE_MS || 20_000);
+const release = createReleaseWatch({
+  repoRoot: REPO_ROOT,
+  enabled: selfRestartEnabled(),
+  loads: () => checkReleaseLoads({ repoRoot: REPO_ROOT }),
+  settleMs: Number.isFinite(RELEASE_SETTLE_MS) && RELEASE_SETTLE_MS >= 0 ? RELEASE_SETTLE_MS : 20_000,
+  log,
+});
+// What the portal is told this worker runs: the client version and the commit it started from.
+const BUILD = release.started ? `${VERSION}+${shortCommit(release.started)}` : VERSION;
+// How long a stopped worker may take to leave by itself before it is made to.
+const EXIT_GRACE_MS = 5_000;
 
 class ApiError extends Error {
   constructor(method, pathname, status, body) {
@@ -250,14 +270,21 @@ function reportLangFor(run) {
 }
 
 /**
- * Everything the real scan and the report pipeline need in the environment before the engine is
- * imported: the DSH home (dsh-runtime falls back to a folder that need not exist), the pricing
- * file that matches the model actually used, and the request-log file `probe.mjs` appends to.
+ * What the engine needs in the environment before it is imported: the DSH home (dsh-runtime falls
+ * back to a folder that need not exist) and the pricing file the runner reads while it loads.
  * Values already set by the operator win.
  */
-function prepareScanEnv(run) {
+function prepareEngineEnv() {
   process.env.DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), ".dsh");
   process.env.DSH_PRICING_FILE = process.env.DSH_PRICING_FILE || path.join(REPO_ROOT, "pricing.deepseek.json");
+}
+
+/**
+ * Everything the real scan and the report pipeline need in the environment for one run: what the
+ * engine needs (above), and the request-log file `probe.mjs` appends to.
+ */
+function prepareScanEnv(run) {
+  prepareEngineEnv();
   // The egress proxy writes the request log; only the fallback path turns probe.mjs logging on.
   delete process.env.HMW_REQUEST_LOG;
   process.env.HMW_RUN_ID = run.id;
@@ -445,9 +472,11 @@ async function processRun(claim) {
 
   /** A heartbeat with the address this worker observes. Returns the portal's answer, or null. */
   async function beat() {
+    // Keep looking at the checkout during the run, so the worker can act the moment the run ends.
+    release.observe();
     const egressIp = await observeEgress();
     try {
-      const answer = await post(`/api/worker/runs/${run.id}/heartbeat`, { version: VERSION, ...(egressIp ? { egressIp } : {}), host: collectHostMetrics() });
+      const answer = await post(`/api/worker/runs/${run.id}/heartbeat`, { version: BUILD, ...(egressIp ? { egressIp } : {}), host: collectHostMetrics() });
       read(answer);
       return answer;
     } catch (error) {
@@ -636,7 +665,7 @@ async function processRun(claim) {
 }
 
 async function loop() {
-  log("started", { web: WEB, runs: RUNS_DIR, version: VERSION, scannerUserAgent: SCANNER_USER_AGENT });
+  log("started", { web: WEB, runs: RUNS_DIR, version: BUILD, selfRestart: release.active, scannerUserAgent: SCANNER_USER_AGENT });
   // Context from earlier tests is kept for 90 days (handoff.mjs): remove what passed it, and again
   // every half hour so an idle worker still erases expired context on time.
   const prune = () => {
@@ -650,9 +679,15 @@ async function loop() {
   setInterval(prune, 30 * 60 * 1000).unref?.();
   let lastReason = null;
   while (!stopping) {
+    // Between two runs, never during one: a newer release on disk means this process holds old code.
+    const next = await release.due();
+    if (next) {
+      log("new release on disk, stopping so the service starts it", { running: shortCommit(next.from), release: shortCommit(next.to) });
+      break;
+    }
     let claim = null;
     try {
-      claim = await post("/api/worker/claim", { scannerUserAgent: SCANNER_USER_AGENT, host: collectHostMetrics() });
+      claim = await post("/api/worker/claim", { version: BUILD, scannerUserAgent: SCANNER_USER_AGENT, host: collectHostMetrics() });
     } catch (error) {
       log("claim failed", { error: error instanceof Error ? error.message : String(error) });
     }
@@ -671,6 +706,36 @@ async function loop() {
   log("stopped");
 }
 
+// `node worker/worker.mjs --load-check`: load everything a run would load, say so and leave. A
+// running worker starts the file on disk this way before it stops for a new release (release.mjs),
+// so this must stay free of any call to the portal. The environment is prepared as the worker
+// prepares it for the engine: the runner reads its pricing file while it loads, and a check that
+// fails where the worker would not keeps the pool on old code for no reason.
+if (process.argv.includes(LOAD_CHECK_FLAG)) {
+  prepareEngineEnv();
+  await loadScanEngine();
+  await new Promise((resolve) => process.stdout.write(`${LOAD_CHECK_OK}\n`, resolve));
+  process.exit(0);
+}
+
 process.on("SIGINT", () => { stopping = true; });
 process.on("SIGTERM", () => { stopping = true; });
+
+// A worker holds one release. The engine is loaded here, with the rest of the code, and not at
+// the first run: by then the checkout may stand on another commit, and on one that does not load.
+// A worker that is running then keeps a whole, working engine whatever is released after it.
+if (SCAN_ADAPTER !== "mock") {
+  prepareEngineEnv();
+  try {
+    await loadScanEngine();
+    log("scan engine loaded", { engine: SCAN_ENGINE });
+  } catch (error) {
+    // Nothing is lost by going on: the run that needs the engine tries again and fails as it did before.
+    log("scan engine does not load, a run will fail on it", { engine: SCAN_ENGINE, error: error instanceof Error ? error.message : String(error) });
+  }
+}
+
 await loop();
+// Whatever a finished scan left open (a timer of the engine, an idle connection) must not keep a
+// stopped worker alive: it would claim nothing, and its service would never start it again.
+setTimeout(() => process.exit(0), EXIT_GRACE_MS).unref();

@@ -98,7 +98,7 @@ the worker log. The customer's choice is per run, not a host setting.
 
 ## What it does
 
-1. Polls `POST /api/worker/claim` and tells the portal which User-Agent its scanner sends (`scannerUserAgent`).
+1. Polls `POST /api/worker/claim` and tells the portal which User-Agent its scanner sends (`scannerUserAgent`) and which release it runs (`version`).
 2. For the run it is given: sends a heartbeat every 15 seconds. Before each one it asks the portal which address it sees this worker's requests come from (`GET /api/worker/egress`, through the normal route, the egress tunnel) and reports that as `egressIp`. The portal also measures the heartbeat itself (scenario S2).
 3. Sends no scan traffic before a heartbeat answer says the portal measured the run's assigned address (`sourceIpMeasured`). When the first heartbeat was not measured it sends a second one at once; the portal then ends the run ("egress address not measured"). Another address ends the run at once ("egress address mismatch").
 4. Sends notes for the customer's Swarm thinking panel (`events`), numbered from `nextEventSeq` of the claim.
@@ -109,6 +109,22 @@ the worker log. The customer's choice is per run, not a host setting.
 9. Uploads the request log (`POST /api/worker/runs/:id/request-log`) before every completion it makes: with the report, and also before it confirms a stop order or a failure, because the log is evidence for the abuse desk, not a report.
 10. Completes the run with its internal cost, the final findings and the coverage.
 11. Deletes its temporary run directory, the request log with it.
+
+## Following a release
+
+A worker loads its code once, when it starts: `worker/*.mjs` and the scan engine (`runner.mjs`, `swarm.mjs`; the log says `scan engine loaded`). So a running worker holds one whole release in memory, whatever is released after it. A release moves the checkout to another commit and restarts nothing, so the worker looks for itself (`release.mjs`):
+
+- Between two runs, never during one, it reads which commit the checkout stands on. It reads the files git keeps and does not start the git program: a pool worker runs as another user than the owner of the checkout, and git refuses to work in such a folder.
+- When that is another commit than the one it started from, and it has stood still for 20 seconds (`HMW_RELEASE_SETTLE_MS`), the worker starts the file on disk as `node worker/worker.mjs --load-check`. That prepares the environment as for a run, loads the worker's modules and the scan engine, and leaves. It is started with a portal that does not exist and without the token, so it cannot claim a run.
+- When that check passes, the worker logs `new release on disk, stopping so the service starts it` and stops. Its service starts it again on the new code.
+- A release that does not load is refused with one log line (`new release does not load, staying on the running code`, with the reason) and looked at again after ten minutes. A broken commit on main therefore does not take the pool down: the workers keep running what they have in memory. The steps a run starts as programs of their own (the report writer, the PDF typesetter, `probe.mjs`) are always read from disk.
+- A busy worker keeps looking during its run, with every heartbeat, and stops right after that run, before it claims the next one.
+
+It is on under systemd, where the units say `Restart=always`, and off for a worker somebody started by hand. `HMW_SELF_RESTART=1` or `0` decides otherwise. Under another service manager, set `HMW_SELF_RESTART=1` and let the service start the program again when it exits.
+
+The worker tells the portal what it runs with every claim and heartbeat: `version` is the client version and the commit it started from (`worker-service-0.5+1cf0d52`). `/admin/workers` shows it per worker, so a worker that fell behind a release is visible there.
+
+By hand, when a worker must take new code at once: ask its main process to stop (`SIGTERM`). It finishes a running scan first and its service starts it again. For the whole pool on the Linux host: `sudo systemctl kill --kill-whom=main -s TERM 'hmw-worker*'`. `systemctl restart` gives a running scan 30 seconds and then kills it.
 
 ## The request log
 
@@ -150,12 +166,16 @@ HMW_HEARTBEAT_MS=15000
 HMW_REQUEST_TIMEOUT_MS=60000
 HMW_UPLOAD_TIMEOUT_MS=300000
 HMW_MOCK_SCAN_MS=15000
+# Stop between two runs for a new release (default: only under systemd):
+# HMW_SELF_RESTART=1
+# HMW_RELEASE_SETTLE_MS=20000
 ```
 
 - `HMW_WORKER_TOKEN`: staff register the worker on `/admin/workers` of the portal and get the token there, once. Only its hash is stored. A new token from that page replaces the old one at once.
 - The source address is not configured on the worker. Staff register it with the worker on `/admin/workers`: the address the egress gateway gives this worker, inside an active egress pool, used by no other worker. A worker without one is given no runs (`egress_not_configured`). The worker observes its address through the portal and the portal measures it on every heartbeat; another address, or none on two heartbeats in a row, ends the run as inconclusive at no charge.
 - `HMW_EGRESS_IP`: only for a local test, where no egress tunnel stands in front of the portal. When `HMW_WEB_URL` is on `localhost` the worker says this address in `x-forwarded-for`, as the tunnel and the portal's proxy would; set it to the source IP the worker is registered with. It is never sent to any other portal and never reported as the observed address.
 - `HMW_SCANNER_USER_AGENT`: the User-Agent every request of the scan carries, at most 300 characters. The portal keeps it with the run (`Run.scannerUserAgent`) and staff quote it in the reply to an abuse notice, so the scan adapter must send exactly this value.
+- `HMW_SELF_RESTART`: `1` lets the worker stop between two runs when the checkout stands on a newer commit that loads, `0` forbids it. Left out, the worker does it only as a systemd service. `HMW_RELEASE_SETTLE_MS` is how long the new commit must have stood still first. See "Following a release".
 
 Twenty requests without a valid token from one address in ten minutes lock that address out of the worker API for the rest of the ten minutes (`429 too_many_attempts`). After fixing a wrong token, wait for that.
 
@@ -221,6 +241,8 @@ nssm set HMWWorker AppStderr C:\hmw\logs\worker.err.log
 nssm set HMWWorker Start SERVICE_AUTO_START
 nssm start HMWWorker
 ```
+
+Add `HMW_SELF_RESTART=1` to `AppEnvironmentExtra` to let the worker follow a release: NSSM starts the program again when it exits.
 
 ## What the portal does when the worker fails
 

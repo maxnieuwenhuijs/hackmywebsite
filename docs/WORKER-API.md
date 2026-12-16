@@ -49,10 +49,12 @@ POST /api/worker/claim
 ```
 
 ```json
-{ "scannerUserAgent": "hackmywebsite.ai-scanner/0.3 (+https://hackmywebsite.ai/abuse)" }
+{ "version": "worker-service-0.5+1cf0d52", "scannerUserAgent": "hackmywebsite.ai-scanner/0.3 (+https://hackmywebsite.ai/abuse)" }
 ```
 
 The body is optional. `scannerUserAgent` is the User-Agent the scanner of this worker sends with its traffic. The portal keeps it with the run that is handed out (`Run.scannerUserAgent`, one line, at most 300 characters) and staff quote it in the reply to an abuse notice, so the scanner must send exactly this value. A worker that learns it later may send it with a progress report instead.
+
+`version` says what the worker runs: the client version and, when it runs from a checkout, the commit it started from. The portal keeps it with the worker (`Worker.version`, one line, at most 100 characters) and shows it on `/admin/workers`. It comes with every claim and every heartbeat, so the page is right for an idle worker too, and a worker that fell behind a release is visible there.
 
 Hands out the oldest run that may start. A run may start when it has an authorization record of the customer, an active report key, a valid ownership proof and no hold. A run that fails one of these is skipped and the next customer is served.
 
@@ -124,7 +126,7 @@ POST /api/worker/runs/:id/heartbeat
 ```
 
 ```json
-{ "version": "worker-service-0.4", "egressIp": "203.0.113.10" }
+{ "version": "worker-service-0.5+1cf0d52", "egressIp": "203.0.113.10" }
 ```
 
 The body is optional. The portal measures the address this request comes from and keeps it with the run (`Run.sourceIpMeasured`, `Run.sourceIpMeasuredAt`). `egressIp` is the address the worker observes itself (see Source address). Both are compared with the run's assigned address, `egress.ip` of the claim (scenario S2, D2):

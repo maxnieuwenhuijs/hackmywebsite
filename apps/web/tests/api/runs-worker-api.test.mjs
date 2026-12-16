@@ -445,3 +445,36 @@ test("the worker says which User-Agent its scanner sends, and the portal keeps i
   assert.equal((await runRow(customer.runId)).scannerUserAgent, stored);
   assert.equal((await worker.complete(customer.runId, { status: "FAILED" })).status, 200);
 });
+
+test("the worker says which release it runs with every claim, and staff read that on the workers page while it is idle", async () => {
+  await drainQueue();
+  const extra = await createWorker({ egressIp: "203.0.113.9" });
+  extraWorkers.push(extra);
+  const version = async () => (await prisma.worker.findUniqueOrThrow({ where: { id: extra.id } })).version;
+  const claim = (body) => extra.call("POST", "/api/worker/claim", body);
+
+  // A worker that says nothing: nothing is known.
+  assert.deepEqual((await claim({})).body, { run: null });
+  assert.equal(await version(), null);
+
+  // An idle worker has no run and sends no heartbeat. The claim alone tells the portal what it runs.
+  assert.deepEqual((await claim({ version: "worker-service-0.5+aaaaaaa" })).body, { run: null });
+  assert.equal(await version(), "worker-service-0.5+aaaaaaa");
+  const admin = await adminClient();
+  assert.ok(textOf(await (await admin.get("/admin/workers")).text()).includes("worker-service-0.5+aaaaaaa"), "shown on /admin/workers");
+
+  // After a release the worker starts again and names the new commit.
+  assert.equal((await claim({ version: "worker-service-0.5+bbbbbbb" })).status, 200);
+  assert.equal(await version(), "worker-service-0.5+bbbbbbb");
+
+  // Anything that is not text is ignored, and what is known is kept.
+  for (const body of [{ version: 12345 }, { version: "   " }, { version: null }, {}]) assert.equal((await claim(body)).status, 200);
+  assert.equal(await version(), "worker-service-0.5+bbbbbbb");
+
+  // What a worker sends is kept as one line of at most 100 characters.
+  assert.equal((await claim({ version: `  next\r\nX-Injected: yes ${"x".repeat(200)}` })).status, 200);
+  const stored = await version();
+  assert.equal(stored.length, 100);
+  assert.ok(stored.startsWith("next X-Injected: yes x"), stored.slice(0, 40));
+  assert.ok(!/[\r\n]/.test(stored), "one line");
+});

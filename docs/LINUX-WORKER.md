@@ -180,6 +180,23 @@ sudo journalctl -u hmw-worker -f
 The token is copied inside `~/hmw-worker.env` and never has to be typed:
 `sudo grep -c '^HMW_WORKER_TOKEN=' /etc/hmw/worker.env` prints `1`.
 
+## A release reaches the workers by itself
+
+The host runs eight workers from the one checkout in `/opt/hackmywebsite`: `hmw-worker` (user `hmw`) and `hmw-worker@2`..`@8` (users `hmw2`..`hmw8`). A worker loads its code once, so a release, which only moves the checkout to another commit, reached a worker after a restart and not before. `sudo systemctl restart hmw-worker` restarts one of the eight: on 2026-12-15 the other seven still ran the code of the day before.
+
+A worker with `worker/release.mjs` follows the checkout by itself ("Following a release" in `worker/README.md`). Between two runs it sees the new commit, checks that the code on disk loads, and stops; systemd starts it again within seconds (`Restart=always`). There is nothing to do after a release and no scan is cut short.
+
+- **The first time**, a worker that started before this code was released cannot do this: restart the pool once by hand with the command below.
+- **Which code a worker runs**: `/admin/workers` shows it per worker (`worker-service-0.5+<commit>`). Without the portal: the start time per worker (`ps -eo user:10,pid,etime,args | grep worker/worker.mjs`) against `git -C /opt/hackmywebsite reflog --date=iso`.
+- **Off**: `HMW_SELF_RESTART=0` in the environment file of that instance.
+- **By hand**, for the whole pool, without cutting a scan short (a busy worker finishes its run first, then its service starts it again):
+
+```bash
+sudo systemctl kill --kill-whom=main -s TERM 'hmw-worker*'
+```
+
+`systemctl restart` gives a running scan 30 seconds and then kills it: keep that for a worker that hangs. The first worker runs as the login user, so `kill -TERM <its pid>` does the same for that one without sudo.
+
 ## Scan traffic from the scan address, never the website address
 
 On the LeaseWeb portal host the scan address (95.211.87.72/26) and the website address
