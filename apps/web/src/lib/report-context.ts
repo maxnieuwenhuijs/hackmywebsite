@@ -416,14 +416,17 @@ export function sanitizeReportContext(raw: unknown): ReportContext | null {
 }
 
 /** Within 90 days after the report was made, and not from the future (beyond a day of clock skew). */
-export function isReportContextFresh(context: Pick<ReportContext, "reportDate">, now = Date.now()): boolean {
-  const at = Date.parse(context.reportDate);
+export function isReportContextFresh(context: Pick<ReportContext, "reportDate"> | null | undefined, now = Date.now()): boolean {
+  const at = Date.parse(String(context?.reportDate ?? ""));
   if (!Number.isFinite(at)) return false;
   return at >= now - CONTEXT_MAX_AGE_DAYS * DAY_MS && at <= now + DAY_MS;
 }
 
 /** Whether the report is about this domain (with or without www.). */
 export function reportContextMatchesHost(context: Pick<ReportContext, "host">, hostname: string): boolean {
+  // Both sides without a leading "www." and in lower case: a report of www.example.com belongs to
+  // example.com, and an older run recorded the host as the report wrote it. Whatever is passed in
+  // (a report's own host, a run's host or an already stored context) is normalised here.
   const target = normalizeHost(hostname);
-  return Boolean(target) && context.host === target;
+  return Boolean(target) && normalizeHost(context.host) === target;
 }
