@@ -343,7 +343,9 @@ that are `done`, plus the agents' tested notes). The next run on that host reads
 carry it under "Previous engagement on this same target", with the warning that prior findings are
 leads, not proof. Benchmarks (`bench-*`), demo scans and `scan.demo` directories are not a previous
 customer run and are skipped; timestamps are compared as dates (epoch or ISO). Test:
-`node handoff-selftest.mjs` (49 passed, 0 failed).
+`node handoff-selftest.mjs` (50 passed, 0 failed). Hosts match without a leading "www." and
+without case: a test on the www. form and on the bare host share their context (an older run may
+have used the www. form before the domain was normalised).
 
 The context is there to **go deeper**, not to skip areas. A previous run's "done" is one pass at
 its depth, so a rerun seeds the coverage map with the previous run's routes and its tested cells as
