@@ -201,7 +201,11 @@ export function previousScan(host, excludeId) {
   }
 
   if (!candidates.length) return null;
-  candidates.sort((a, b) => epoch(b.scan.endedAt) - epoch(a.scan.endedAt) || epoch(b.scan.startedAt) - epoch(a.scan.startedAt));
+  // A handoff file is the worker's own record of a finished customer run and beats a scan
+  // directory that happens to be lying around (a local test or benchmark run on this machine).
+  candidates.sort((a, b) => (a.kind === "handoff" ? 0 : 1) - (b.kind === "handoff" ? 0 : 1)
+    || epoch(b.scan.endedAt) - epoch(a.scan.endedAt)
+    || epoch(b.scan.startedAt) - epoch(a.scan.startedAt));
   return candidates[0];
 }
 

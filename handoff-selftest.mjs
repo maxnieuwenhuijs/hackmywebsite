@@ -189,6 +189,15 @@ check("a handoff file for a newer run wins over older scan directories",
   previousScan("tijd.example", "run-next")?.kind === "handoff" && previousScan("tijd.example", "run-next")?.scan?.id === "run-nog-nieuw",
   JSON.stringify(previousScan("tijd.example", "run-next")?.scan));
 
+// A local test scan directory that happens to be newer must not replace the worker's handoff.
+const LOKAAL = path.join(SCANS, "run-lokaal");
+fs.mkdirSync(LOKAAL, { recursive: true });
+writeJson(path.join(LOKAAL, "scan.json"), { id: "run-lokaal", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-04T10:00:00.000Z", endedAt: "2026-12-04T11:00:00.000Z" });
+writeJson(path.join(LOKAAL, "findings.json"), { findings: [{ title: "lokale testrun", severity: "low", status: "CONFIRMED" }], tested: [] });
+check("the worker's handoff beats a newer leftover scan directory",
+  previousScan("tijd.example", "run-next")?.kind === "handoff" && previousScan("tijd.example", "run-next")?.scan?.id === "run-nog-nieuw",
+  JSON.stringify(previousScan("tijd.example", "run-next")?.scan));
+
 // Writing again for the same host replaces the old handoff (one file per host).
 check("a new run for the same host replaces the previous handoff",
   readJson(path.join(HANDOFFS, "klant.example.json")).scanId === "run-prev" && fs.readdirSync(HANDOFFS).filter((f) => f.startsWith("klant.example")).length === 1,
