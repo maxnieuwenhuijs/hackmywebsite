@@ -489,10 +489,16 @@ function teamYield(dir, state) {
   };
 }
 
-/** The cells for this role's lens: untested first, then the ones a previous run tried once. */
-function laneGaps(dir, roleId, limit = 24) {
+/**
+ * The cells for this role's lens: up to 8 fresh cells first, then up to 4 a previous run tried once.
+ * The split is made here, not left to the gap limit: when the previous run knew many routes there
+ * are hundreds of fresh cells, and the tried-before cells (the ones to go deeper on) would never
+ * make the cut of a plain top-N.
+ */
+export function laneGaps(dir, roleId) {
   try {
-    return gapsFor(readCoverage(dir).state, roleId, limit);
+    const gaps = gapsFor(readCoverage(dir).state, roleId, 100000);
+    return [...gaps.filter((gap) => !gap.triedBefore).slice(0, 8), ...gaps.filter((gap) => gap.triedBefore).slice(0, 4)];
   } catch {
     return [];
   }

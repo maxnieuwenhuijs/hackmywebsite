@@ -16,7 +16,7 @@ process.env.HMW_SCANS_DIR = SCANS;
 process.env.HMW_HANDOFF_DIR = HANDOFFS;
 const { writeHandoff, pruneHandoffs, pruneOldScans, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
 const { coverageState, gapsFor, noveltyByAgent } = await import("./coverage.mjs");
-const { seedPriorCoverage, rolePrompt, ROLES } = await import("./swarm.mjs");
+const { seedPriorCoverage, laneGaps, rolePrompt, ROLES } = await import("./swarm.mjs");
 
 const NOW = Date.now();
 const HOUR = 60 * 60 * 1000;
@@ -303,6 +303,19 @@ check("the lane prompt shows fresh cells and tried-before cells (go deeper) sepa
       && !prompt.includes("Untested surface for your lens");
   })(),
   "lane prompt misses the fresh/tried split");
+check("laneGaps keeps tried-before cells in the list even when there are many fresh cells",
+  (() => {
+    // The previous run knew many routes: fresh cells would fill any plain top-N. The split has to
+    // keep the tried-before cells (go deeper) in the lane's list.
+    const extra = Array.from({ length: 40 }, (_, i) => ({ op: "route", route: `/extra-${i + 1}`, agent: "mapper", at: new Date().toISOString() }));
+    fs.appendFileSync(path.join(SEED, "coverage.jsonl"), extra.map((row) => JSON.stringify(row)).join("\n") + "\n");
+    const gaps = laneGaps(SEED, "authz");
+    const fresh = gaps.filter((gap) => !gap.triedBefore);
+    const tried = gaps.filter((gap) => gap.triedBefore);
+    return gaps.length === 10 && fresh.length === 8 && tried.length === 2
+      && tried.some((gap) => gap.route === "/admin/alerts" && (gap.class === "idor" || gap.class === "authz-bypass"));
+  })(),
+  "tried-before cells dropped out of the lane gap list");
 fs.rmSync(SEED, { recursive: true, force: true });
 
 // ---------- a big run: every section survives the prompt budget ----------
