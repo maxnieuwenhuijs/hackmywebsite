@@ -26,7 +26,7 @@ This repository contains the web portal, worker API, report pipeline, deployment
 - Budget advice agent near the top of scan reports
 - Translated reports for Dutch, English, German, French, Spanish, Portuguese, Italian and Chinese
 - Download the complete HTML report as one file or download a PDF
-- Prior-run handoff for swarm reruns
+- Context from the customer's previous report for swarm reruns (opened or uploaded in their own browser; nothing of it is kept)
 - DSH launcher for Windows desktop and Linux headless
 - Local scan runner and a budget-tiered swarm of up to ten specialist lanes plus the Overseer
 - Docker, Compose, Caddy and migration configuration
@@ -66,7 +66,7 @@ evidence_build.mjs -> verify_claims.mjs -> report_ai.mjs -> verify_claims.mjs --
 
 The swarm has its own in-run gate before this pipeline: the Overseer re-proves every high and critical claim, and only `PROVEN` or `PARTIAL` findings reach `findings.json`. The roster scales with the budget, from three core lanes up to ten specialist lanes (see `INSTRUCTIONS.md` section 7.6), and the Overseer runs on every tier. A report needs both gates: the in-run Overseer and the deterministic claims/copy verification. See [Overseer and the proof law](docs/OVERSEER.md).
 
-The budget advice is written to `advice.json` and rendered near the top of the report. A rerun on the same target loads previous findings, tested areas and advice through `handoff.mjs`.
+The budget advice is written to `advice.json` and rendered near the top of the report. A rerun gets context only when the customer takes it out of their previous report in the browser on the new-test form (`report_context.mjs`); the worker keeps no context of earlier runs.
 
 ## Security and privacy
 

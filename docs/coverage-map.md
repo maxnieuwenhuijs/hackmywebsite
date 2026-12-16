@@ -62,25 +62,24 @@ again only when you mark them done with your own evidence.
 
 If the lists run out, the lane registers what it finds, so the map grows during the run.
 
-## 6. A rerun: the same map, one pass deeper
+## 6. A rerun: the places of the previous report are seeded
 
-A previous run's "done" means **one pass at that run's depth**, never "clean enough". So a rerun
-does not skip those cells:
+A rerun starts from the places the customer's previous report names:
 
-- `seedPriorCoverage()` (in `swarm.mjs`, called at the start of a run when the previous run's
-  context is on) writes the previous run's routes into `<scan>/coverage.jsonl` as `route` rows and
-  its tested cells as **`prior`** rows. A `prior` cell is `triedBefore`, not `done`: `gapsFor()`
-  keeps it in the list, after the fresh cells, with `triedBefore: true`.
-- The lane prompt then splits the two: fresh cells first ("nobody has tested these yet"), then the
-  tried-before cells ("do not skip them and do not repeat the same probe ... test them better").
-  The cell only leaves the gaps when this run marks it `done` with its own evidence.
-- The context block (`handoff.mjs`, `priorContext`) tells every lane and the Overseer how deep the
-  previous pass was (`mode recon (read-only)` / `pentest (active)` / `active, with write actions`)
-  and that a clean first pass is not proof that the area is clean. When the previous run was a
-  read-only Quick scan and the current run is a Pentest, it says so explicitly: those cells were
-  only probed GET/HEAD/OPTIONS and should be tested deeper first.
-- **Novelty** is not awarded for a tried-before cell: going deeper is work, not new surface.
-- The run summary counts `triedBefore` separately from `claimed` and `done`.
+- When the customer adds the context of their previous report on the new-test form (see
+  `docs/HOSTING-PLAN.md` section 16.2), `seedPriorCoverage()` (in `swarm.mjs`) writes the routes
+  taken from the findings' places (`report_context.mjs` > `reportEndpoints()`) into
+  `<scan>/coverage.jsonl` as `route` rows. The gap lists of every lane then start at those places
+  (crossed with the lane's lens classes) instead of only at what the mapper finds on the way.
+- The report does not say which test classes were tried, so no cell is marked "tried before" any
+  more. The coverage map still understands a `prior` row (`triedBefore`, kept in `gapsFor()` after
+  the fresh cells, not counted as novelty) for a source that ever supplies tried cells; the prompt
+  splits fresh and tried-before cells when both exist.
+- A run without a report context gets no seeded routes: the map starts empty, like a first run.
+- The prompt block for the report context (`report_context.mjs`, "Previous report on this same
+  target") tells every lane and the Overseer to verify the known findings with their own proof, to
+  go deeper at the places the report names, and to test what the report says was not tested.
+- The run summary still counts `triedBefore` separately from `claimed` and `done`.
 
 ## 7. The rival team
 

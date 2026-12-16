@@ -39,7 +39,7 @@ Working locally:
 - budget advice near the top of local scan reports
 - in-run Overseer gate that re-proves high and critical claims before the report
 - mandatory second-opinion verification of report claims before publish
-- prior-run handoff for a rerun of the same target
+- context from the customer's previous report for a rerun of the same target (opened or uploaded in the browser; nothing kept server-side)
 - worker API with token auth
 - standalone Windows worker client with a mock scanner
 - email outbox with Resend adapter and dev log mode
@@ -524,16 +524,7 @@ node report_kit_build.mjs scans/<scan-id> --lang nl
 node report-kit/bundle.mjs scans/<scan-id>/rapport.nl.src.html scans/<scan-id>/rapport.nl.html
 ```
 
-Before a rerun, `handoff.mjs` loads the previous run for the same host:
-
-- previous findings
-- tested areas
-- previous budget advice
-- previous scan id
-
-`runner.mjs` and `swarm.mjs` append that context to the new prompt. The swarm therefore knows what was already tested and starts from the previous result instead of zero.
-
-The report block also says that the next run will receive this context.
+A rerun gets context only from the customer's previous report, in the SaaS portal: on the new-test form the customer opens their sealed report (report key + passphrase) or uploads the downloaded report, and the browser takes the findings, the summary, the advice and what the report says was not tested out of it (`report_context.mjs` is the worker side; `src/lib/report-context.ts` the browser side). The context travels with the run and is cleared in the portal when the worker claims it; the worker keeps no context of earlier runs and there is no handoff file. A local run started without that context (the local runner's `reportContext` argument) starts fresh.
 
 ### 7.10 Translated reports
 

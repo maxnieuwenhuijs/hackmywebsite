@@ -394,8 +394,8 @@ export const FINAL_STATUSES = ["COMPLETE", "PARTIAL", "INCONCLUSIVE", "FAILED", 
 
 /**
  * How long a finished test's context stays usable for the next test on the same domain: 90 days
- * after the run, the same window as the sealed report and the findings (handoff.mjs keeps
- * handoff/<host>.json for exactly this long; the retention job erases the report and findings).
+ * after the run, the same window as the sealed report and the findings (the new-test form only
+ * offers the context block for a recent earlier test; the retention job erases the report and findings).
  */
 export const CONTEXT_RETENTION_DAYS = 90;
 
