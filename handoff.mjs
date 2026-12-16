@@ -132,7 +132,11 @@ export function pruneOldScans(now = Date.now()) {
   return removed;
 }
 
-const hostKey = (host) => String(host || "").trim().toLowerCase();
+// A host as it is matched: lower case and without a leading "www.", like verification, holds and
+// the abuse lookup compare hosts. A test on poortgenoten.nl and one on www.poortgenoten.nl are the
+// same site, so the context of one is offered to the other (a run created before the domain was
+// normalised may have run on the www. form).
+const hostKey = (host) => String(host || "").trim().toLowerCase().replace(/^www\./, "");
 const handoffFileFor = (host) => path.join(HANDOFF_DIR, `${hostKey(host).replace(/[^a-z0-9.-]/g, "_") || "unknown"}.json`);
 
 /** What the coverage map of a scan says was finished: routes and the classes tested on each. */

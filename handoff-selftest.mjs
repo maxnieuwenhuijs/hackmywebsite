@@ -119,6 +119,11 @@ check("priorPayload carries the tested areas from the coverage map",
   && prior.coverage.done.some((cell) => cell.route === "/admin/alerts" && cell.classes.includes("authz-bypass") && cell.classes.includes("idor")),
   JSON.stringify(prior?.coverage));
 check("priorPayload carries the tested notes", prior?.tested?.length === 25 && prior?.testedCount === 25, String(prior?.tested?.length));
+check("a run on the www. form and one on the bare host share their context",
+  priorPayload("www.klant.example", "next")?.scanId === "run-prev"
+  && priorPayload("KLANT.example", "next")?.scanId === "run-prev"
+  && priorContext("www.klant.example", "next").includes("scan run-prev on klant.example"),
+  JSON.stringify({ www: priorPayload("www.klant.example", "next")?.scanId, upper: priorPayload("KLANT.example", "next")?.scanId }));
 
 const context = priorContext("klant.example", "run-next");
 check("priorContext names the previous run and its depth, and tells the agent to go further, not skip",
