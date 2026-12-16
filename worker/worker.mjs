@@ -111,13 +111,14 @@ function log(message, extra) {
 
 // The release this worker runs and the watch on a newer one (release.mjs). On under systemd, off
 // elsewhere unless HMW_SELF_RESTART says so: only where something starts the worker again.
-// HMW_RELEASE_SETTLE_MS is how long a new commit must have stood still before the worker acts.
-const RELEASE_SETTLE_MS = Number(process.env.HMW_RELEASE_SETTLE_MS || 20_000);
+// HMW_RELEASE_SETTLE_MS is how long a new commit must have stood still before the worker acts:
+// five minutes, in which the release finishes on the host and the portal is rebuilt.
+const RELEASE_SETTLE_MS = Number(process.env.HMW_RELEASE_SETTLE_MS || 300_000);
 const release = createReleaseWatch({
   repoRoot: REPO_ROOT,
   enabled: selfRestartEnabled(),
   loads: () => checkReleaseLoads({ repoRoot: REPO_ROOT }),
-  settleMs: Number.isFinite(RELEASE_SETTLE_MS) && RELEASE_SETTLE_MS >= 0 ? RELEASE_SETTLE_MS : 20_000,
+  settleMs: Number.isFinite(RELEASE_SETTLE_MS) && RELEASE_SETTLE_MS >= 0 ? RELEASE_SETTLE_MS : 300_000,
   log,
 });
 // What the portal is told this worker runs: the client version and the commit it started from.

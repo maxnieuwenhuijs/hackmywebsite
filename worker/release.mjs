@@ -117,8 +117,10 @@ export function selfRestartEnabled(env = process.env) {
  *              release that stands on disk, else to null
  *
  * `loads(commit)` answers whether the code on disk loads: true or { ok, reason }.
- * `settleMs` is how long the new commit must have stood still, so a checkout that git is still
- * moving is left alone. `retryMs` is when a refused release is looked at again.
+ * `settleMs` is how long the new commit must have stood still. Five minutes, for three reasons: a
+ * checkout that git is still moving is left alone, a row of releases in a few minutes gives one
+ * restart and not one each, and the portal is rebuilt in those minutes, so a worker does not run
+ * ahead of the portal it talks to. `retryMs` is when a refused release is looked at again.
  */
 export function createReleaseWatch({
   repoRoot,
@@ -128,7 +130,7 @@ export function createReleaseWatch({
   // A clock that only runs forward: the waits below must not follow a correction of the host's time.
   now = () => performance.now(),
   readCommit = readCheckoutCommit,
-  settleMs = 20_000,
+  settleMs = 5 * 60_000,
   retryMs = 10 * 60_000,
 }) {
   const started = readCommit(repoRoot);

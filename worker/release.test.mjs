@@ -225,6 +225,20 @@ test("a new commit is left alone until it has stood still, then checked and answ
   assert.deepEqual(state.logs, [], "nothing to report: the worker says it stops");
 });
 
+test("left to itself the wait is five minutes: the release finishes on the host first", async () => {
+  let at = 1_000_000;
+  let commit = A;
+  const checked = [];
+  const watch = createReleaseWatch({ repoRoot: "/nowhere", enabled: true, readCommit: () => commit, now: () => at, loads: (seen) => { checked.push(seen); return true; } });
+  commit = B;
+  assert.equal(await watch.due(), null);
+  at += 5 * 60_000 - 1;
+  assert.equal(await watch.due(), null);
+  assert.deepEqual(checked, [], "no load check while it settles");
+  at += 1;
+  assert.deepEqual(await watch.due(), { from: A, to: B });
+});
+
 test("a checkout that keeps moving starts the wait again", async () => {
   const { state, watch } = pretend();
   state.commit = B;

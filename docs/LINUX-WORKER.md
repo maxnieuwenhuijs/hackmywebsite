@@ -184,7 +184,7 @@ The token is copied inside `~/hmw-worker.env` and never has to be typed:
 
 The host runs eight workers from the one checkout in `/opt/hackmywebsite`: `hmw-worker` (user `hmw`) and `hmw-worker@2`..`@8` (users `hmw2`..`hmw8`). A worker loads its code once, so a release, which only moves the checkout to another commit, reached a worker after a restart and not before. `sudo systemctl restart hmw-worker` restarts one of the eight: on 2026-12-15 the other seven still ran the code of the day before.
 
-A worker with `worker/release.mjs` follows the checkout by itself ("Following a release" in `worker/README.md`). Between two runs it sees the new commit, checks that the code on disk loads, and stops; systemd starts it again within seconds (`Restart=always`). There is nothing to do after a release and no scan is cut short.
+A worker with `worker/release.mjs` follows the checkout by itself ("Following a release" in `worker/README.md`). Between two runs it sees the new commit, waits until that has stood for five minutes (the portal is rebuilt first), checks that the code on disk loads, and stops; systemd starts it again within seconds (`Restart=always`). There is nothing to do after a release and no scan is cut short.
 
 - **The first time**, a worker that started before this code was released cannot do this: restart the pool once by hand with the command below.
 - **Which code a worker runs**: `/admin/workers` shows it per worker (`worker-service-0.5+<commit>`). Without the portal: the start time per worker (`ps -eo user:10,pid,etime,args | grep worker/worker.mjs`) against `git -C /opt/hackmywebsite reflog --date=iso`.

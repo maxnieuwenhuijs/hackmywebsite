@@ -115,7 +115,7 @@ the worker log. The customer's choice is per run, not a host setting.
 A worker loads its code once, when it starts: `worker/*.mjs` and the scan engine (`runner.mjs`, `swarm.mjs`; the log says `scan engine loaded`). So a running worker holds one whole release in memory, whatever is released after it. A release moves the checkout to another commit and restarts nothing, so the worker looks for itself (`release.mjs`):
 
 - Between two runs, never during one, it reads which commit the checkout stands on. It reads the files git keeps and does not start the git program: a pool worker runs as another user than the owner of the checkout, and git refuses to work in such a folder.
-- When that is another commit than the one it started from, and it has stood still for 20 seconds (`HMW_RELEASE_SETTLE_MS`), the worker starts the file on disk as `node worker/worker.mjs --load-check`. That prepares the environment as for a run, loads the worker's modules and the scan engine, and leaves. It is started with a portal that does not exist and without the token, so it cannot claim a run.
+- When that is another commit than the one it started from, and it has stood still for five minutes (`HMW_RELEASE_SETTLE_MS`), the worker starts the file on disk as `node worker/worker.mjs --load-check`. The wait lets the release finish on the host: the portal is rebuilt in those minutes, so a worker does not run ahead of the portal it talks to, and a row of releases gives one restart. That prepares the environment as for a run, loads the worker's modules and the scan engine, and leaves. It is started with a portal that does not exist and without the token, so it cannot claim a run.
 - When that check passes, the worker logs `new release on disk, stopping so the service starts it` and stops. Its service starts it again on the new code.
 - A release that does not load is refused with one log line (`new release does not load, staying on the running code`, with the reason) and looked at again after ten minutes. A broken commit on main therefore does not take the pool down: the workers keep running what they have in memory. The steps a run starts as programs of their own (the report writer, the PDF typesetter, `probe.mjs`) are always read from disk.
 - A busy worker keeps looking during its run, with every heartbeat, and stops right after that run, before it claims the next one.
@@ -168,7 +168,7 @@ HMW_UPLOAD_TIMEOUT_MS=300000
 HMW_MOCK_SCAN_MS=15000
 # Stop between two runs for a new release (default: only under systemd):
 # HMW_SELF_RESTART=1
-# HMW_RELEASE_SETTLE_MS=20000
+# HMW_RELEASE_SETTLE_MS=300000
 ```
 
 - `HMW_WORKER_TOKEN`: staff register the worker on `/admin/workers` of the portal and get the token there, once. Only its hash is stored. A new token from that page replaces the old one at once.
