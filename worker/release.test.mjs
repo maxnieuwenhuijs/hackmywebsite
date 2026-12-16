@@ -510,8 +510,10 @@ const release = (root, commit) => write(path.join(root, ".git", "refs", "heads",
 /** Start worker/worker.mjs of a checkout against the portal. The mock adapter: no run is ever handed out anyway. */
 function startWorker(t, root, portal, env = {}) {
   const base = { ...process.env };
-  // Nothing of the machine the test runs on may decide the outcome: not a service's id, not a pricing file elsewhere.
-  for (const name of ["INVOCATION_ID", "HMW_SELF_RESTART", "HMW_RELEASE_SETTLE_MS", "HMW_SCAN_ENGINE", "HMW_EGRESS_IP", "DSH_PRICING_FILE", "DSH_HOME"]) delete base[name];
+  // Nothing of the machine the test runs on may decide the outcome, and the worker under test may
+  // touch nothing outside its own checkout: not a service's id, not a pricing file elsewhere, not
+  // the folder a real worker keeps the context of earlier tests in (the worker prunes it when it starts).
+  for (const name of ["INVOCATION_ID", "HMW_SELF_RESTART", "HMW_RELEASE_SETTLE_MS", "HMW_SCAN_ENGINE", "HMW_EGRESS_IP", "DSH_PRICING_FILE", "DSH_HOME", "HMW_HANDOFF_DIR"]) delete base[name];
   const child = spawn(process.execPath, [path.join(root, "worker", "worker.mjs")], {
     cwd: root,
     env: {
