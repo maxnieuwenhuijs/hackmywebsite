@@ -40,7 +40,9 @@ function onEnd(t, step) {
       for (const each of steps.reverse()) {
         try {
           await each();
-        } catch {}
+        } catch (error) {
+          t.diagnostic(`not undone: ${error instanceof Error ? error.message : String(error)}`);
+        }
       }
     });
   }
@@ -50,7 +52,8 @@ function onEnd(t, step) {
 /** A folder of this test's own, removed afterwards. */
 function tmp(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hmw-release-"));
-  onEnd(t, () => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
+  // Patient: on Windows a folder stays locked for a moment after the program that stood in it was stopped.
+  onEnd(t, () => fs.promises.rm(dir, { recursive: true, force: true, maxRetries: 12, retryDelay: 200 }));
   return dir;
 }
 
