@@ -32,6 +32,7 @@ import { collectHostMetrics } from "./host-metrics.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
 import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
+import { writeHandoff } from "../handoff.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
 const TOKEN = process.env.HMW_WORKER_TOKEN || "local-worker-token-2026";
@@ -621,6 +622,13 @@ async function processRun(claim) {
     await stopEgressProxy(egressProxy);
     // The real scan's artifacts (evidence, dossier, verification) are not kept on the worker:
     // they go to the customer sealed, or they stay for staff review through the portal.
+    // What the next run on this host needs (findings, advice, tested areas) is kept compactly
+    // first: the report tells the customer that the next run receives it and does not start at zero.
+    if (scanDir) {
+      const kept = writeHandoff(scanDir, { lang: reportLangFor(run) });
+      if (kept) log("handoff kept", { run: run.id, host: run.host, findings: kept.findings, tested: kept.tested });
+      else log("handoff failed", { run: run.id, host: run.host });
+    }
     if (scanDir && !keepScanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(path.dirname(requestLogFileFor(run.id)), { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(runDir, { recursive: true, force: true }).catch(() => undefined);

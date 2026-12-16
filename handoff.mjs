@@ -1,9 +1,29 @@
 // handoff.mjs - compact history for a target, used by advisor and by a rerun.
+//
+// Two sources, both keyed by host:
+//   handoff/<host>.json  written by the worker just before the scan directory is removed: the
+//                        compact record of a finished run (findings, advice, tested areas).
+//   scans/<runId>/       a scan directory that is still on disk (a local engine run, or a scan
+//                        whose report was blocked and kept for staff review).
+//
+// Benchmarks and demo reports are not a previous engagement with a customer: their directories
+// are skipped. Every value is masked before it is written or put in a prompt (no PII or tokens).
 import fs from "node:fs";
 import path from "node:path";
+import { coverageState, readCoverageLog } from "./coverage.mjs";
 
 const HERE = import.meta.dirname;
-const SCANS = path.join(HERE, "scans");
+const SCANS = process.env.HMW_SCANS_DIR || path.join(HERE, "scans");
+const HANDOFF_DIR = process.env.HMW_HANDOFF_DIR || path.join(HERE, "handoff");
+const NOT_A_CUSTOMER_RUN = /^(bench-|demo-|elitetest-)/i;
+
+// How much of a previous run travels with the next one. The worker removes the scan directory
+// after the report is sealed, so this compact record is the only memory the next run can get.
+const MAX_FINDINGS = 300;
+const MAX_TESTED_STORED = 80;
+const MAX_TESTED_IN_PROMPT = 20;
+const MAX_DONE_CELLS_IN_PROMPT = 40;
+const PROMPT_MAX_CHARS = 16000;
 
 const readJson = (file, fallback) => {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return fallback; }
@@ -17,34 +37,203 @@ const short = (value, max = 280) => {
   return text.length > max ? `${text.slice(0, max)}...` : text;
 };
 
-export function previousScan(host, excludeId) {
-  let entries = [];
-  try {
-    entries = fs.readdirSync(SCANS, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => {
-        const dir = path.join(SCANS, entry.name);
-        const scan = readJson(path.join(dir, "scan.json"), null);
-        return scan ? { dir, scan } : null;
-      })
-      .filter(Boolean);
-  } catch { return null; }
+/** Timestamps are epoch milliseconds in a real scan and ISO strings in older or hand-made ones. */
+const epoch = (value) => {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  const parsed = Date.parse(String(value ?? ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+};
 
-  const candidates = entries
-    .filter(({ scan }) => scan.id !== excludeId
-      && String(scan.host || "").toLowerCase() === String(host || "").toLowerCase()
-      && !["running", "queued"].includes(String(scan.status || "").toLowerCase()))
-    .sort((a, b) => (b.scan.endedAt || b.scan.startedAt || 0) - (a.scan.endedAt || a.scan.startedAt || 0));
-  return candidates[0] || null;
+const hostKey = (host) => String(host || "").trim().toLowerCase();
+const handoffFileFor = (host) => path.join(HANDOFF_DIR, `${hostKey(host).replace(/[^a-z0-9.-]/g, "_") || "unknown"}.json`);
+
+/** What the coverage map of a scan says was finished: routes and the classes tested on each. */
+function coverageOf(dir) {
+  if (!fs.existsSync(path.join(dir, "coverage.jsonl"))) return null;
+  try {
+    const state = coverageState(readCoverageLog(path.join(dir, "coverage.jsonl")));
+    if (!state.routes.size && !state.cells.size) return null;
+    const done = [...state.cells.values()].filter((cell) => cell.state === "done");
+    const byRoute = new Map();
+    for (const cell of done) {
+      const list = byRoute.get(cell.route) || [];
+      list.push(cell.class);
+      byRoute.set(cell.route, list);
+    }
+    return {
+      routes: [...state.routes.keys()].slice(0, 120),
+      done: [...byRoute.entries()].slice(0, 120).map(([route, classes]) => ({ route, classes: classes.slice(0, 12) })),
+      cellsDone: done.length,
+      cellsTotal: state.cells.size,
+    };
+  } catch {
+    return null;
+  }
 }
 
+function adviceOf(dir, lang) {
+  const direct = readJson(path.join(dir, `advice.${lang}.json`), null) || readJson(path.join(dir, "advice.json"), null);
+  if (direct) return direct;
+  try {
+    const file = fs.readdirSync(dir).find((name) => /^advice\.[a-z]{2}\.json$/.test(name));
+    return file ? readJson(path.join(dir, file), null) : null;
+  } catch {
+    return null;
+  }
+}
+
+function compactAdvice(advice) {
+  if (!advice || typeof advice !== "object") return null;
+  return {
+    headline: short(advice.headline, 220),
+    summary: short(advice.summary, 500),
+    limits: short(advice.limits, 260),
+    items: Array.isArray(advice.items)
+      ? advice.items.slice(0, 8).map((item) => ({
+        title: short(item.title, 140),
+        what: short(item.what, 220),
+        why: short(item.why, 220),
+        expected: short(item.expected, 220),
+        extraBudgetUsd: item.extraBudgetUsd,
+      }))
+      : [],
+  };
+}
+
+/**
+ * Store the compact handoff of a finished scan for the next run on the same host. Called by the
+ * worker before it removes the scan directory. Returns null when there is nothing to keep.
+ */
+export function writeHandoff(scanDir, meta = {}) {
+  try {
+    const scan = readJson(path.join(scanDir, "scan.json"), null);
+    if (!scan || !scan.host) return null;
+    const data = readJson(path.join(scanDir, "findings.json"), { findings: [] });
+    const lang = String(meta.lang || "nl").toLowerCase().replace(/[^a-z]/g, "") || "nl";
+    const findings = Array.isArray(data.findings) ? data.findings : [];
+    const tested = Array.isArray(data.tested) ? data.tested : [];
+    const handoff = {
+      version: 1,
+      scanId: scan.id || path.basename(scanDir),
+      url: scan.url || "",
+      host: scan.host,
+      status: scan.status || "",
+      mode: scan.mode || "",
+      budgetUsd: Number(scan.budgetUsd || 0),
+      spentUsd: Number(scan.spentUsd || 0),
+      startedAt: epoch(scan.startedAt),
+      endedAt: epoch(scan.endedAt) || Date.now(),
+      writtenAt: Date.now(),
+      findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
+        n: index + 1,
+        title: short(f.title, 180),
+        severity: f.severity || "",
+        status: f.status || "",
+        endpoint: short(f.endpoint, 120),
+        observed: short(f.evidence?.observed || f.impact || "", 320),
+      })),
+      findingCount: findings.length,
+      advice: compactAdvice(adviceOf(scanDir, lang)),
+      tested: tested.slice(-MAX_TESTED_STORED).map((item) => short(item, 220)),
+      testedCount: tested.length,
+      coverage: coverageOf(scanDir),
+    };
+    fs.mkdirSync(HANDOFF_DIR, { recursive: true });
+    const file = handoffFileFor(scan.host);
+    fs.writeFileSync(`${file}.tmp`, JSON.stringify(handoff, null, 2));
+    fs.renameSync(`${file}.tmp`, file);
+    return { file, scanId: handoff.scanId, findings: handoff.findings.length, tested: handoff.tested.length };
+  } catch {
+    return null;
+  }
+}
+
+/** The most recent finished run on this host, from a handoff file or a scan directory still on disk. */
+export function previousScan(host, excludeId) {
+  const target = hostKey(host);
+  if (!target) return null;
+  const candidates = [];
+
+  // 1. Handoff files: the record the worker kept when it removed the scan directory.
+  try {
+    for (const file of fs.readdirSync(HANDOFF_DIR).filter((name) => name.endsWith(".json"))) {
+      const handoff = readJson(path.join(HANDOFF_DIR, file), null);
+      if (!handoff || hostKey(handoff.host) !== target) continue;
+      if (handoff.scanId === excludeId) continue;
+      if (["running", "queued"].includes(String(handoff.status || "").toLowerCase())) continue;
+      candidates.push({
+        kind: "handoff",
+        handoff,
+        scan: {
+          id: handoff.scanId, url: handoff.url, host: handoff.host, status: handoff.status,
+          startedAt: handoff.startedAt, endedAt: handoff.endedAt,
+          budgetUsd: handoff.budgetUsd, spentUsd: handoff.spentUsd,
+        },
+      });
+    }
+  } catch {
+    // no handoff directory yet
+  }
+
+  // 2. Scan directories that are still on disk (a local engine run, or a blocked report kept for staff).
+  try {
+    for (const entry of fs.readdirSync(SCANS, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      if (NOT_A_CUSTOMER_RUN.test(entry.name)) continue;
+      const dir = path.join(SCANS, entry.name);
+      const scan = readJson(path.join(dir, "scan.json"), null);
+      if (!scan || scan.demo === true) continue;
+      if (scan.id === excludeId) continue;
+      if (hostKey(scan.host) !== target) continue;
+      if (["running", "queued"].includes(String(scan.status || "").toLowerCase())) continue;
+      candidates.push({
+        kind: "scan",
+        dir,
+        scan: {
+          id: scan.id || entry.name, url: scan.url, host: scan.host, status: scan.status,
+          startedAt: scan.startedAt, endedAt: scan.endedAt,
+          budgetUsd: scan.budgetUsd, spentUsd: scan.spentUsd,
+        },
+      });
+    }
+  } catch {
+    // no scans directory
+  }
+
+  if (!candidates.length) return null;
+  candidates.sort((a, b) => epoch(b.scan.endedAt) - epoch(a.scan.endedAt) || epoch(b.scan.startedAt) - epoch(a.scan.startedAt));
+  return candidates[0];
+}
+
+/** The compact payload of the previous run: findings, advice, tested areas. Null when there was none. */
 export function priorPayload(host, excludeId) {
   const found = previousScan(host, excludeId);
   if (!found) return null;
+
+  if (found.kind === "handoff") {
+    const h = found.handoff;
+    const findings = Array.isArray(h.findings) ? h.findings : [];
+    return {
+      scanId: h.scanId,
+      url: h.url,
+      host: h.host,
+      budgetUsd: h.budgetUsd,
+      spentUsd: h.spentUsd,
+      status: h.status,
+      endedAt: h.endedAt,
+      findings,
+      findingCount: Number(h.findingCount ?? findings.length),
+      advice: h.advice || null,
+      tested: Array.isArray(h.tested) ? h.tested : [],
+      testedCount: Number(h.testedCount ?? 0),
+      coverage: h.coverage || null,
+    };
+  }
+
   const { dir, scan } = found;
   const data = readJson(path.join(dir, "findings.json"), { findings: [] });
-  const advice = readJson(path.join(dir, "advice.json"), null);
   const findings = Array.isArray(data.findings) ? data.findings : [];
+  const tested = Array.isArray(data.tested) ? data.tested : [];
   return {
     scanId: scan.id,
     url: scan.url,
@@ -52,8 +241,8 @@ export function priorPayload(host, excludeId) {
     budgetUsd: scan.budgetUsd,
     spentUsd: scan.spentUsd,
     status: scan.status,
-    endedAt: scan.endedAt,
-    findings: findings.slice(0, 12).map((f, index) => ({
+    endedAt: epoch(scan.endedAt),
+    findings: findings.slice(0, MAX_FINDINGS).map((f, index) => ({
       n: index + 1,
       title: short(f.title, 180),
       severity: f.severity,
@@ -61,41 +250,92 @@ export function priorPayload(host, excludeId) {
       endpoint: short(f.endpoint, 120),
       observed: short(f.evidence?.observed || f.impact || "", 320),
     })),
-    advice: advice ? {
-      headline: short(advice.headline, 220),
-      summary: short(advice.summary, 500),
-      items: Array.isArray(advice.items)
-        ? advice.items.slice(0, 4).map((item) => ({
-          title: short(item.title, 140),
-          extraBudgetUsd: item.extraBudgetUsd,
-          what: short(item.what, 220),
-        }))
-        : [],
-    } : null,
-    tested: Array.isArray(data.tested) ? data.tested.slice(0, 20) : [],
+    findingCount: findings.length,
+    advice: compactAdvice(adviceOf(dir, "nl")),
+    tested: tested.slice(-MAX_TESTED_STORED).map((item) => short(item, 220)),
+    testedCount: tested.length,
+    coverage: coverageOf(dir),
   };
 }
 
-export function priorContext(host, excludeId, maxChars = 5000) {
+/**
+ * The prompt block for the next run: the previous findings, the tested areas, the previous advice.
+ * Agents are told to use it to avoid repeating work and never to treat it as proof.
+ */
+export function priorContext(host, excludeId, maxChars = PROMPT_MAX_CHARS) {
   const prior = priorPayload(host, excludeId);
   if (!prior) return "";
+
   const lines = [
     "## Previous engagement on this same target",
     `A previous authorized run exists: scan ${prior.scanId} on ${prior.host}, budget $${Number(prior.budgetUsd || 0).toFixed(0)}, status ${prior.status}.`,
     "Use this context to avoid repeating work. Re-test only where the evidence is weak or the previous run stopped early.",
-    "Known findings from the previous run:",
-    ...prior.findings.map((f) => `- ${f.severity || "info"} / ${f.status || "unknown"}: ${f.title} (${f.endpoint || "no endpoint"})`),
   ];
-  if (prior.tested.length) {
-    lines.push("Previous tested areas:");
-    lines.push(...prior.tested.slice(0, 12).map((item) => `- ${short(item, 180)}`));
+  const tail = [
+    "These are leads from the previous run, not proof: every new finding still needs its own raw request and response in this run.",
+    "Do not claim a previous finding is fixed unless you verify it. Do not repeat a dead end unless the new budget enables a materially different test.",
+  ];
+  // Reserve room for the closing lines and the section headers; fill the rest greedily in order
+  // of importance (findings, tested areas, notes, advice).
+  let size = lines.join("\n").length + tail.join("\n").length + 2;
+  const limit = Math.max(1200, maxChars);
+  const push = (line) => {
+    if (size + line.length + 1 > limit) return false;
+    lines.push(line);
+    size += line.length + 1;
+    return true;
+  };
+
+  // 1. The findings of the previous report (the whole list, not a top-12 sample).
+  const findings = Array.isArray(prior.findings) ? prior.findings : [];
+  const totalFindings = Math.max(Number(prior.findingCount || 0), findings.length);
+  if (findings.length) {
+    push(`Known findings from the previous run (${totalFindings} in total):`);
+    let shown = 0;
+    for (const f of findings) {
+      if (!push(`- ${f.severity || "info"} / ${f.status || "unknown"}: ${f.title} (${f.endpoint || "no endpoint"})`)) break;
+      shown += 1;
+    }
+    if (shown < totalFindings) push(`- ... and ${totalFindings - shown} more findings from the same run`);
   }
+
+  // 2. Tested areas: what the previous coverage map finished, per route and test class.
+  const coverage = prior.coverage;
+  if (coverage && Array.isArray(coverage.done) && coverage.done.length) {
+    push(`Previous tested areas (coverage map: ${Number(coverage.cellsDone || coverage.done.length)} cells done):`);
+    let shown = 0;
+    for (const cell of coverage.done.slice(0, MAX_DONE_CELLS_IN_PROMPT)) {
+      if (!push(`- ${cell.route}: ${(cell.classes || []).join(", ")}`)) break;
+      shown += 1;
+    }
+    if (coverage.done.length > shown) push(`- ... and ${coverage.done.length - shown} more tested routes`);
+  } else if (coverage && Array.isArray(coverage.routes) && coverage.routes.length) {
+    push(`Previous probed routes (${coverage.routes.length}): ${coverage.routes.slice(0, 40).join(", ")}`);
+  }
+
+  // 3. The agents' own tested notes (what was tried and how it went).
+  const tested = Array.isArray(prior.tested) ? prior.tested : [];
+  const totalTested = Math.max(Number(prior.testedCount || 0), tested.length);
+  if (tested.length) {
+    push(`Previous tested notes (${totalTested} in total, the latest ${tested.length} here):`);
+    let shown = 0;
+    for (const item of tested.slice(-MAX_TESTED_IN_PROMPT)) {
+      if (!push(`- ${item}`)) break;
+      shown += 1;
+    }
+    if (tested.length > shown) push(`- ... and ${tested.length - shown} more tested notes`);
+  }
+
+  // 4. The previous advisor conclusion.
   if (prior.advice) {
-    lines.push(`Previous advisor conclusion: ${prior.advice.headline || ""}`);
+    push(`Previous advisor conclusion: ${prior.advice.headline || ""}`);
+    if (prior.advice.summary) push(`- ${prior.advice.summary}`);
     for (const item of prior.advice.items || []) {
-      lines.push(`- ${item.title || "next step"}${item.extraBudgetUsd ? ` (+$${item.extraBudgetUsd})` : ""}: ${item.what || ""}`);
+      push(`- ${item.title || "next step"}${item.extraBudgetUsd ? ` (+$${item.extraBudgetUsd})` : ""}: ${item.what || ""}`);
     }
   }
-  lines.push("Do not claim a previous finding is fixed unless you verify it. Do not repeat a dead end unless the new budget enables a materially different test.");
-  return lines.join("\n").slice(0, maxChars);
+
+  // Closing lines always fit: the size reserved them above.
+  lines.push(...tail);
+  return lines.join("\n");
 }

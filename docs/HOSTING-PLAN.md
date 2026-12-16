@@ -324,7 +324,18 @@ Acceptance:
 - the swarm does not blindly repeat the previous tests
 - no tokens, passwords or personal data enter the handoff context
 
-Status: implemented for `runner.mjs` and `swarm.mjs`. The SaaS worker still needs to pass the same handoff into a real worker run.
+Status: implemented for `runner.mjs`, `swarm.mjs` and the SaaS worker.
+
+The worker removes the scan directory after the report is sealed, so `handoff.mjs` keeps a compact
+record per host in `handoff/<host>.json` (written by `writeHandoff()` from `worker.mjs` in the
+`finally` block, before the scan directory is removed): every finding of the report (title,
+severity, status, endpoint, masked observation), the advisor output (headline, summary, items) and
+the tested areas (coverage map cells that are `done`, plus the agents' tested notes). The next run
+on that host reads it through `previousScan()` / `priorPayload()` / `priorContext()`; every lane
+prompt and the Overseer prompt carry it under "Previous engagement on this same target", with
+the warning that prior findings are leads, not proof. Benchmarks (`bench-*`), demo scans and
+`scan.demo` directories are not a previous customer run and are skipped; timestamps are compared
+as dates (epoch or ISO). Test: `node handoff-selftest.mjs` (23 passed, 0 failed).
 
 ### 16.3 Report accuracy corrections
 

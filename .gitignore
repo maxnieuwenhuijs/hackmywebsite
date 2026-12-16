@@ -15,6 +15,8 @@ out/
 # Runtime data
 data/
 scans/
+handoff/
+handoff-test/
 worker-runs/
 reports/
 tmp/

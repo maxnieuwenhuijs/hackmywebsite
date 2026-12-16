@@ -1,0 +1,220 @@
+// handoff-selftest.mjs - deterministic self-test for the rerun handoff (handoff.mjs).
+// Usage: node handoff-selftest.mjs   (exit 0 = all assertions passed, 1 = failure)
+//
+// No network, no swarm run. Builds a synthetic finished scan, lets the worker path persist the
+// handoff, deletes the scan directory as the worker does, and checks that the next run gets the
+// previous findings, advice and tested areas (and nothing from benchmarks or demo reports).
+import fs from "node:fs";
+import path from "node:path";
+
+const HERE = import.meta.dirname;
+const SCRATCH = path.join(HERE, "handoff-test");
+const SCANS = path.join(SCRATCH, "scans");
+const HANDOFFS = path.join(SCRATCH, "handoff");
+
+process.env.HMW_SCANS_DIR = SCANS;
+process.env.HMW_HANDOFF_DIR = HANDOFFS;
+const { writeHandoff, previousScan, priorPayload, priorContext } = await import("./handoff.mjs");
+
+let passed = 0;
+let failed = 0;
+function check(name, ok, detail = "") {
+  if (ok) {
+    passed += 1;
+    console.log(`PASS  ${name}`);
+  } else {
+    failed += 1;
+    console.log(`FAIL  ${name}${detail ? `\n      ${detail}` : ""}`);
+  }
+}
+
+const writeJson = (file, value) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(value, null, 2));
+};
+const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
+
+fs.rmSync(SCRATCH, { recursive: true, force: true });
+fs.mkdirSync(SCANS, { recursive: true });
+fs.mkdirSync(HANDOFFS, { recursive: true });
+
+// ---------- a finished scan, as the swarm leaves it behind ----------
+const SRC = path.join(SCANS, "run-prev");
+fs.mkdirSync(path.join(SRC, "agents"), { recursive: true });
+writeJson(path.join(SRC, "scan.json"), {
+  id: "run-prev", url: "https://klant.example/", host: "klant.example", status: "COMPLETE", mode: "pentest",
+  budgetUsd: 21.65, spentUsd: 18.4, startedAt: 1700000000000, endedAt: 1700003600000,
+});
+const prevFindings = Array.from({ length: 25 }, (_, i) => ({
+  id: `F-${String(i + 1).padStart(2, "0")}`,
+  title: i === 0 ? "Klanttabel met jan@klant.example is openbaar" : `Bevinding nummer ${i + 1} op de site`,
+  severity: ["high", "medium", "low"][i % 3],
+  status: i % 4 === 0 ? "SUSPECTED" : "CONFIRMED",
+  endpoint: `GET /pad/${i + 1}`,
+  evidence: { observed: `observatie ${i + 1}`, request: `GET /pad/${i + 1}`, response: "200 OK" },
+}));
+const prevTested = Array.from({ length: 25 }, (_, i) => `test ${i + 1}: /pad/${i + 1} geprobeerd met status ${200 + i}`);
+writeJson(path.join(SRC, "findings.json"), { findings: prevFindings, tested: prevTested, summary: "samenvatting" });
+writeJson(path.join(SRC, "advice.nl.json"), {
+  headline: "Beveilig eerst de adminpagina's",
+  summary: "Deze run vond veel ernstige problemen.",
+  limits: "Meer dekking geeft geen garantie.",
+  items: [
+    { title: "Sluit /admin af", what: "Zet auth voor de adminroutes.", why: "Iedereen kan nu meekijken.", expected: "Anonieme bezoeker krijgt 401.", extraBudgetUsd: 5 },
+    { title: "Beperk de alerts-API", what: "Rate limit op e-mail-keyed endpoints.", why: "Onbeperkt misbruik.", expected: "429 na 20 pogingen.", extraBudgetUsd: 4 },
+  ],
+});
+fs.writeFileSync(path.join(SRC, "coverage.jsonl"), [
+  { op: "route", route: "/admin/alerts", agent: "mapper" },
+  { op: "route", route: "/api/subscriber", agent: "mapper" },
+  { op: "route", route: "/admin", agent: "mapper" },
+  { op: "claim", route: "/admin/alerts", class: "authz-bypass", agent: "authz-r1" },
+  { op: "done", route: "/admin/alerts", class: "authz-bypass", agent: "authz-r1" },
+  { op: "done", route: "/admin/alerts", class: "idor", agent: "authz-r1" },
+  { op: "done", route: "/api/subscriber", class: "api-auth", agent: "api-r1" },
+  { op: "claim", route: "/admin", class: "authz-bypass", agent: "authz-r1" },
+].map((row) => JSON.stringify(row)).join("\n") + "\n");
+
+// ---------- the worker keeps the handoff, then removes the scan directory ----------
+const kept = writeHandoff(SRC, { lang: "nl" });
+check("writeHandoff keeps a handoff file for the host",
+  Boolean(kept) && fs.existsSync(path.join(HANDOFFS, "klant.example.json")) && kept.findings === 25,
+  JSON.stringify(kept));
+const handoffFile = readJson(path.join(HANDOFFS, "klant.example.json"));
+check("the handoff file masks personal data before it is written",
+  !fs.readFileSync(path.join(HANDOFFS, "klant.example.json"), "utf8").includes("jan@klant.example")
+  && handoffFile.findings[0].title.includes("j***@klant.example"),
+  handoffFile.findings[0].title);
+fs.rmSync(SRC, { recursive: true, force: true }); // what the worker does after sealing the report
+
+// ---------- the next run on the same host ----------
+const prior = priorPayload("klant.example", "run-next");
+check("priorPayload returns the previous run from the handoff file (the scan dir is gone)",
+  prior?.scanId === "run-prev" && prior?.status === "COMPLETE" && prior?.findings.length === 25,
+  JSON.stringify(prior && { scanId: prior.scanId, findings: prior.findings.length }));
+check("priorPayload carries every previous finding (not a top-12 sample)",
+  prior?.findings.length === 25 && prior?.findingCount === 25 && prior.findings.some((f) => f.title === "Bevinding nummer 25 op de site"),
+  JSON.stringify({ findings: prior?.findings?.length, count: prior?.findingCount }));
+check("priorPayload carries the previous advice",
+  prior?.advice?.headline === "Beveilig eerst de adminpagina's" && prior?.advice?.items?.length === 2,
+  JSON.stringify(prior?.advice));
+check("priorPayload carries the tested areas from the coverage map",
+  Array.isArray(prior?.coverage?.done) && prior?.coverage.done.length === 2
+  && prior.coverage.done.some((cell) => cell.route === "/admin/alerts" && cell.classes.includes("authz-bypass") && cell.classes.includes("idor")),
+  JSON.stringify(prior?.coverage));
+check("priorPayload carries the tested notes", prior?.tested?.length === 25 && prior?.testedCount === 25, String(prior?.tested?.length));
+
+const context = priorContext("klant.example", "run-next");
+check("priorContext names the previous scan and tells the agent to avoid repeating work",
+  context.includes("## Previous engagement on this same target")
+  && context.includes("scan run-prev on klant.example")
+  && /avoid repeating work/.test(context),
+  context.slice(0, 260));
+check("priorContext lists all 25 previous findings",
+  context.includes("Known findings from the previous run (25 in total)")
+  && context.includes("Bevinding nummer 2 op de site") && context.includes("Bevinding nummer 25 op de site"),
+  context.slice(0, 400));
+check("priorContext lists the tested areas per route and class",
+  context.includes("Previous tested areas (coverage map: 3 cells done)")
+  && context.includes("- /admin/alerts: authz-bypass, idor")
+  && context.includes("- /api/subscriber: api-auth"),
+  context.split("\n").filter((line) => line.includes("coverage map") || line.includes("- /admin/alerts") || line.includes("- /api/subscriber")).join(" | "));
+check("priorContext lists tested notes and the previous advice",
+  context.includes("Previous tested notes") && context.includes("test 25:")
+  && context.includes("Previous advisor conclusion: Beveilig eerst de adminpagina's")
+  && context.includes("Sluit /admin af"),
+  "tested notes or advice missing");
+check("priorContext masks personal data and warns that prior findings are not proof",
+  !context.includes("jan@klant.example")
+  && /not proof: every new finding still needs its own raw request and response/.test(context)
+  && /Do not claim a previous finding is fixed unless you verify it/.test(context),
+  "masking or proof warning missing");
+check("priorContext stays within its character budget", context.length <= 16200, `length=${context.length}`);
+check("priorContext still fits when the run has far more findings (the tail always fits)",
+  (() => {
+    const many = path.join(SCANS, "run-many");
+    fs.mkdirSync(many, { recursive: true });
+    writeJson(path.join(many, "scan.json"), { id: "run-many", host: "veel.example", url: "https://veel.example/", status: "COMPLETE", startedAt: 1, endedAt: 2 });
+    writeJson(path.join(many, "findings.json"), {
+      findings: Array.from({ length: 300 }, (_, i) => ({ title: `Lang bevindingstitel nummer ${i + 1} over een beveiligingsprobleem op de site`, severity: "medium", status: "CONFIRMED", endpoint: `GET /some/quite/long/endpoint/path/${i + 1}` })),
+      tested: [],
+    });
+    writeHandoff(many, { lang: "nl" });
+    fs.rmSync(many, { recursive: true, force: true });
+    const big = priorContext("veel.example", "next");
+    return big.length <= 16200 && big.includes("not proof: every new finding still needs its own raw request and response");
+  })(),
+  "priorContext over budget or tail cut off");
+
+// ---------- benchmarks and demo reports are not a previous customer run ----------
+const bench = path.join(SCANS, "bench-quick-flash-20261213");
+fs.mkdirSync(bench, { recursive: true });
+writeJson(path.join(bench, "scan.json"), { id: "bench-quick-flash-20261213", host: "ander.example", url: "https://ander.example/", status: "COMPLETE", endedAt: 9999999999999 });
+writeJson(path.join(bench, "findings.json"), { findings: [{ title: "benchmarkbevinding", severity: "low", status: "CONFIRMED" }], tested: [] });
+check("a benchmark directory is not picked as the previous run",
+  previousScan("ander.example", "next") === null && priorPayload("ander.example", "next") === null && priorContext("ander.example", "next") === "",
+  JSON.stringify(previousScan("ander.example", "next")));
+
+const demo = path.join(SCANS, "customer-demo-run");
+fs.mkdirSync(demo, { recursive: true });
+writeJson(path.join(demo, "scan.json"), { id: "customer-demo-run", host: "demo.example", url: "https://demo.example/", status: "COMPLETE", demo: true, endedAt: 9999999999999 });
+writeJson(path.join(demo, "findings.json"), { findings: [{ title: "demobevinding", severity: "low", status: "CONFIRMED" }], tested: [] });
+check("a scan marked as a demo is not picked as the previous run",
+  previousScan("demo.example", "next") === null, JSON.stringify(previousScan("demo.example", "next")));
+
+// ---------- the newest run wins, and ISO timestamps compare like epoch numbers ----------
+const OLD = path.join(SCANS, "run-oud");
+fs.mkdirSync(OLD, { recursive: true });
+writeJson(path.join(OLD, "scan.json"), { id: "run-oud", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-01T10:00:00.000Z", endedAt: "2026-12-01T11:00:00.000Z" });
+writeJson(path.join(OLD, "findings.json"), { findings: [{ title: "oud", severity: "low", status: "CONFIRMED" }], tested: [] });
+const NEW = path.join(SCANS, "run-nieuw");
+fs.mkdirSync(NEW, { recursive: true });
+writeJson(path.join(NEW, "scan.json"), { id: "run-nieuw", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-02T10:00:00.000Z", endedAt: "2026-12-02T11:00:00.000Z" });
+writeJson(path.join(NEW, "findings.json"), { findings: [{ title: "nieuw", severity: "low", status: "CONFIRMED" }], tested: [] });
+check("the newest previous run wins when timestamps are ISO strings",
+  previousScan("tijd.example", "run-next")?.scan?.id === "run-nieuw",
+  JSON.stringify(previousScan("tijd.example", "run-next")?.scan));
+check("excluding the current run falls back to the older one",
+  previousScan("tijd.example", "run-nieuw")?.scan?.id === "run-oud",
+  JSON.stringify(previousScan("tijd.example", "run-nieuw")?.scan));
+
+// A newer run that kept its handoff beats an older scan directory still on disk.
+const NEW_RUN = path.join(SCANS, "run-nog-nieuw");
+fs.mkdirSync(NEW_RUN, { recursive: true });
+writeJson(path.join(NEW_RUN, "scan.json"), { id: "run-nog-nieuw", host: "tijd.example", url: "https://tijd.example/", status: "COMPLETE", startedAt: "2026-12-03T10:00:00.000Z", endedAt: "2026-12-03T11:00:00.000Z" });
+writeJson(path.join(NEW_RUN, "findings.json"), { findings: [{ title: "nog nieuwer", severity: "high", status: "CONFIRMED" }], tested: ["nieuwe test"] });
+writeHandoff(NEW_RUN, { lang: "nl" });
+fs.rmSync(NEW_RUN, { recursive: true, force: true });
+check("a handoff file for a newer run wins over older scan directories",
+  previousScan("tijd.example", "run-next")?.kind === "handoff" && previousScan("tijd.example", "run-next")?.scan?.id === "run-nog-nieuw",
+  JSON.stringify(previousScan("tijd.example", "run-next")?.scan));
+
+// Writing again for the same host replaces the old handoff (one file per host).
+check("a new run for the same host replaces the previous handoff",
+  readJson(path.join(HANDOFFS, "klant.example.json")).scanId === "run-prev" && fs.readdirSync(HANDOFFS).filter((f) => f.startsWith("klant.example")).length === 1,
+  JSON.stringify(fs.readdirSync(HANDOFFS)));
+
+// ---------- a run without advice or coverage still hands off what it has ----------
+const BARE = path.join(SCANS, "run-bare");
+fs.mkdirSync(BARE, { recursive: true });
+writeJson(path.join(BARE, "scan.json"), { id: "run-bare", host: "kaal.example", url: "https://kaal.example/", status: "PARTIAL", startedAt: 1000, endedAt: 2000 });
+writeJson(path.join(BARE, "findings.json"), { findings: [{ title: "Kale bevinding", severity: "low", status: "SUSPECTED", endpoint: "GET /kaal" }], tested: [] });
+const bareKept = writeHandoff(BARE, { lang: "nl" });
+fs.rmSync(BARE, { recursive: true, force: true });
+const bare = priorPayload("kaal.example", "next");
+check("a run without advice or coverage still hands off its findings",
+  Boolean(bareKept) && bare?.advice === null && bare?.coverage === null && bare?.findings?.length === 1 && /Kale bevinding/.test(priorContext("kaal.example", "next")),
+  JSON.stringify({ kept: bareKept, advice: bare?.advice, coverage: bare?.coverage, findings: bare?.findings?.length }));
+check("writeHandoff returns null when there is no scan to keep",
+  writeHandoff(path.join(SCRATCH, "bestaat-niet"), { lang: "nl" }) === null,
+  "expected null for a missing scan directory");
+
+// ---------- a host with no history gets an empty handoff, not a crash ----------
+check("an unknown host gets no prior payload and an empty context",
+  priorPayload("nooit-gezien.example", "next") === null && priorContext("nooit-gezien.example", "next") === "",
+  "unexpected history for an unknown host");
+
+console.log("");
+console.log(`handoff-selftest: ${passed} passed, ${failed} failed`);
+console.log(`scratch: ${path.relative(HERE, SCRATCH)}`);
+process.exitCode = failed ? 1 : 0;

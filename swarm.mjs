@@ -661,8 +661,7 @@ export function rolePrompt(role, ctx) {
   return `You are ONE agent in a multi-agent engagement against ${ctx.url} (${ctx.host}).
 MODE: ${modeBrief(ctx)}
 Your role: ${role.title} (id: ${role.id})
-${ctx.history ? `## Previous engagement on this target
-${ctx.history}
+${ctx.history ? `${ctx.history}
 
 ` : ''}${ctx.retry ? `ATTEMPT ${ctx.retry + 1}. A previous pass by this role found nothing. Do not repeat
 the same checks. Use this angle instead: ${ctx.angle}` : ''}
@@ -795,8 +794,7 @@ Your role: ${role.title} (id: ${role.id}) - the swarm leader and the final gate.
 PASS: ${pass}${ctx.pass === 'mid-run'
   ? '. The swarm is still running: your verdicts decide what the rest of the engagement may still claim.'
   : '. This is the last check before the owner sees anything.'}
-${ctx.history ? `## Previous engagement on this target
-${ctx.history}
+${ctx.history ? `${ctx.history}
 
 ` : ''}${role.brief}
 
