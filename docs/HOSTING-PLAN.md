@@ -335,7 +335,16 @@ on that host reads it through `previousScan()` / `priorPayload()` / `priorContex
 prompt and the Overseer prompt carry it under "Previous engagement on this same target", with
 the warning that prior findings are leads, not proof. Benchmarks (`bench-*`), demo scans and
 `scan.demo` directories are not a previous customer run and are skipped; timestamps are compared
-as dates (epoch or ISO). Test: `node handoff-selftest.mjs` (23 passed, 0 failed).
+as dates (epoch or ISO). Test: `node handoff-selftest.mjs` (25 passed, 0 failed).
+
+The new-test form offers the choice when the selected domain has an earlier test: a checkbox
+"Include context from earlier tests" / "Neem context van eerdere tests mee", ticked by default. It
+is stored as `Run.priorContext` / `TestOrder.priorContext` (migration `20261216110000_run_prior_context`),
+passes the claim (`run.priorContext`) and the engine wrapper (`swarmEngineArgs`), and unticked the
+swarm passes no previous findings, advice or tested areas to the lanes and the Overseer
+(`startSwarm({ priorContext: false })` keeps `state.previousScanId` null). The form carries a
+`priorContextOffered` marker so an unticked box reads as "start fresh" while a form without the box
+(no earlier test, or an old page) keeps the default: on.
 
 ### 16.3 Report accuracy corrections
 

@@ -461,6 +461,9 @@ export async function claimNextRun(
           internalCapCents: run.internalCapCents,
           premium: run.premium,
           requestedModel: run.requestedModel,
+          // The customer's choice on the new-test form: take the previous run's findings, advice and
+          // tested areas along (handoff.mjs in the worker). Missing on an older portal: default on.
+          priorContext: run.priorContext !== false,
           briefingPlan: run.briefingPlan,
           queuedAt: run.queuedAt.toISOString(),
           startedAt: run.startedAt ? run.startedAt.toISOString() : null,

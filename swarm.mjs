@@ -1400,7 +1400,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   };
 }
 
-export async function startSwarm({ id, url, budgetUsd, aggressive, consent, premium = false, mode = 'swarm' }) {
+export async function startSwarm({ id, url, budgetUsd, aggressive, consent, premium = false, mode = 'swarm', priorContext: useContext = true }) {
   const runKey = String(id);
   cancelled.delete(runKey);
   const dir = path.join(SCANS, id);
@@ -1409,14 +1409,19 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   fs.writeFileSync(path.join(dir, 'dossier.jsonl'), '');
 
   const host = (() => { try { return new URL(url).hostname; } catch { return url; } })();
-  const prior = priorPayload(host, id);
-  const priorHistory = priorContext(host, id);
+  // The customer's choice on the new-test form: with the box unticked this run starts fresh, without
+  // the previous run's findings, advice and tested areas in the lane and gate prompts.
+  const prior = useContext ? priorPayload(host, id) : null;
+  const priorHistory = useContext ? priorContext(host, id) : '';
   const state = {
     id, url, host, budgetUsd, mode, aggressive: !!aggressive, premium: !!premium, consent: consent || null,
     allowWrite: !!aggressive, status: 'running', phase: 'swarm', swarm: true,
     startedAt: Date.now(), endedAt: null, spentUsd: 0, exploreSpentUsd: 0, steps: 0, rounds: 0,
     tokens: { input: 0, output: 0, cacheRead: 0 },
     agents: {}, findings: 0, dossier: 0, previousScanId: prior?.scanId || null,
+    // The customer's choice on the new-test form: whether this run takes the previous run's
+    // findings, advice and tested areas along. The advisor reads it too (advisor.mjs).
+    priorContext: useContext,
   };
   save(dir, state);
 

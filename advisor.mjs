@@ -117,7 +117,9 @@ const findings = (data.findings || []).map((finding, index) => ({
   impact: short(finding.evidence?.observed || finding.impact || "", 360),
 }));
 const tested = Array.isArray(data.tested) ? data.tested.slice(0, 30).map((item) => short(item, 300)) : [];
-const prior = priorPayload(scan.host, scan.id);
+// The customer can switch the context of earlier tests off on the new-test form (priorContext: false
+// in scan.json): then the advice is written without the previous run's findings and advice too.
+const prior = scan.priorContext === false ? null : priorPayload(scan.host, scan.id);
 const priorText = prior ? JSON.stringify({
   scanId: prior.scanId,
   budgetUsd: prior.budgetUsd,

@@ -883,6 +883,10 @@
       "waiting": "Praegu on uue käivituse ees {count, plural, one {# käivitus} other {# käivitust}}.",
       "afterQueue": "Pärast järjekorda panemist näitab käivituse leht teie kohta ja hinnangulist algust.",
       "reportLanguage": "Aruande keel",
+      "priorContext": {
+        "title": "Võta varasemate testide kontekst kaasa",
+        "note": "Parv saab sinu eelmise testi leiud, nõuande ja testitud alad sellel domeenil, et mitte alustada nullist."
+      },
       "authorizationNote": "Hoiame selle volituse kirjet iga käivitusega: kes selle andis, millal ning millise domeeni ja paketi jaoks.",
       "statement": {
         "standard": "Valitud domeen kuulub mulle või mul on õigus tegutseda selle omaniku nimel. Volitan hackmywebsite.ai-d tegema selle turvahindamise sellel domeenil ja selle www-hostil minu valitud paketis. Mõistan, et testiliiklus tuleb skanneri aadressidelt, mille hackmywebsite.ai avaldab, ja et paketi hind broneeritakse, kui hindamine järjekorda pannakse: lõpetatud hindamine maksab selle hinna ning hindamine, mis lõpeb varem osalise tulemusega või mille ma selle ajal tühistan, maksab tehtud töö eest, kuid mitte üle selle hinna. Tellin selle hindamise ettevõtte või kutsetegevuse jaoks, mitte tarbijana. Olen lugenud hackmywebsite.ai taga oleva ettevõtte Nerd B.V. järgmiste dokumentide versiooni 1.1 ja nõustun nendega: Üldtingimused, Testimisvolitus ja testimisreeglid, Lubatud kasutuse reeglid ning Andmetöötlusleping. Mõistan, et turvatest võib veebisaidi tööd häirida, et need dokumendid piiravad Nerd B.V. vastutust ja et hüvitan Nerd B.V.-le kolmandate isikute nõuded seoses selle hindamisega.",

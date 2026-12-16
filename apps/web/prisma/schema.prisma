@@ -428,6 +428,10 @@ model Run {
   // requestedModel is the provider model the worker must use; null on a normal run.
   premium             Boolean    @default(false)
   requestedModel      String?    @db.VarChar(120)
+  // Take the previous run's findings, advice and tested areas along (handoff.mjs, the worker's
+  // handoff/<host>.json). The customer ticks or unticks it on the new-test form when the domain has
+  // an earlier test; runs from before the choice keep the default: context on.
+  priorContext        Boolean    @default(true)
   status              RunStatus  @default(QUEUED)
   customerBudgetCents Int
   internalCapCents    Int
@@ -1099,6 +1103,9 @@ model TestOrder {
   premium       Boolean        @default(false)
   // The language of the report, as chosen on the new-test form (src/lib/report-languages.ts). The run takes it over.
   language      String         @default("en")
+  // Whether the run takes the previous run's findings, advice and tested areas along (handoff.mjs).
+  // Chosen on the new-test form; the run takes it over when the order is fulfilled.
+  priorContext  Boolean        @default(true)
   // The package price in euro cents when the order was made: the amount of its checkout.
   priceCents    Int
   // The Payment of its checkout.

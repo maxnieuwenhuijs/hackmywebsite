@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {Przed nowym testem jest teraz # test} few {Przed nowym testem są teraz # testy} many {Przed nowym testem jest teraz # testów} other {Przed nowym testem jest teraz # testu}}.",
       "afterQueue": "Po dodaniu do kolejki strona testu pokaże Twoją pozycję i szacowany start.",
       "reportLanguage": "Język raportu",
+      "priorContext": {
+        "title": "Uwzględnij kontekst wcześniejszych testów",
+        "note": "Rój otrzymuje ustalenia, porady i przetestowane obszary z poprzedniego testu tej domeny, dzięki czemu nie zaczyna od zera."
+      },
       "authorizationNote": "Przy każdym teście przechowujemy zapis tego upoważnienia: kto je udzielił, kiedy oraz dla jakiej domeny i pakietu.",
       "statement": {
         "standard": "Wybrana domena należy do mnie lub mam upoważnienie do działania w imieniu jej właściciela. Upoważniam hackmywebsite.ai do przeprowadzenia tego testu bezpieczeństwa na tej domenie i jej hoście www, w wybranym przeze mnie pakiecie. Rozumiem, że ruch testowy pochodzi z adresów skanera, które publikuje hackmywebsite.ai, oraz że cena pakietu zostaje zablokowana, gdy test trafia do kolejki: ukończony test kosztuje tę cenę, a test, który kończy się wcześniej z wynikiem częściowym lub który anuluję w trakcie, kosztuje wykonaną pracę, najwyżej tę cenę. Zamawiam ten test w ramach działalności gospodarczej lub zawodowej, a nie jako konsument. Potwierdzam zapoznanie się z wersją 1.1 następujących dokumentów Nerd B.V., firmy stojącej za hackmywebsite.ai, i akceptuję je: Ogólne warunki, Upoważnienie do testów i zasady testu, Zasady dopuszczalnego użytkowania oraz Umowa powierzenia przetwarzania danych. Rozumiem, że test bezpieczeństwa może zakłócić działanie strony, że te dokumenty ograniczają odpowiedzialność Nerd B.V. i że zwalniam Nerd B.V. z odpowiedzialności z tytułu roszczeń osób trzecich dotyczących tego testu.",

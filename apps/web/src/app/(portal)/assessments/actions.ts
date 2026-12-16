@@ -65,6 +65,11 @@ export async function createAssessmentAction(formData: FormData) {
   const priceCents = priceForTier(tier.id, premium);
   // The language of the report. A form without the choice takes the language of the portal.
   const language = reportLanguage(formData.get("language"), await getLocale());
+  // Context from earlier tests (handoff.mjs): the new-test form shows the box when the domain has an
+  // earlier test. A form without the box (no earlier test, or an old page) keeps the column's
+  // default: on. The marker says the box was offered, so an unticked box can be told from absent.
+  const priorContextOffered = formData.get("priorContextOffered") !== null;
+  const priorContext = priorContextOffered ? String(formData.get("priorContext") || "") === "on" : true;
 
   // Consent is required for every tier, and Deep has a box of its own.
   if (String(formData.get("consent") || "") !== "on") refuse("consent");
@@ -134,7 +139,7 @@ export async function createAssessmentAction(formData: FormData) {
     // Not enough credit: the customer pays for exactly this test, and it starts once the payment is in.
     let started: StartedOrder;
     try {
-      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, authorization, locale: statementLocale });
+      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, priorContext, authorization, locale: statementLocale });
     } catch (error) {
       const code = isWalletError(error) ? error.code : null;
       console.error("[assessments] checkout could not be started:", error instanceof Error ? error.message : error);
@@ -149,7 +154,7 @@ export async function createAssessmentAction(formData: FormData) {
   try {
     // The run, the hold of the price, the authorization record and the audit row, in one transaction
     // (contract D7, D8). If any of it fails, nothing is queued and nothing is held.
-    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, authorization });
+    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, priorContext, authorization });
   } catch (error) {
     const code = isWalletError(error) ? error.code : null;
     console.error("[assessments] queueing failed:", error instanceof Error ? error.message : error);

@@ -83,6 +83,7 @@ A run:
   "run": {
     "id": "...", "url": "https://example.com/", "host": "example.com",
     "tier": "PENTEST", "mode": "PENTEST", "engine": "SWARM", "language": "en",
+    "priorContext": true,
     "status": "RUNNING", "aggressive": false, "attempt": 1,
     "customerBudgetCents": 99000, "internalCapCents": 7920,
     "briefingPlan": { "thresholds": [33, 66], "version": 1 },
@@ -99,6 +100,7 @@ A run:
 
 - `aggressive` is true only for a Deep run, where the customer gave explicit consent for tests that change data. Without it the worker changes nothing on the target.
 - `language` is the language of the report, as the customer picked it before the test: one of the eight the report engine writes in (`LANGS` in `i18n.mjs`).
+- `priorContext` is the customer's choice on the new-test form (offered only when the domain has an earlier test): `true` means the worker takes the previous run's findings, advice and tested areas along (`handoff.mjs`, `handoff/<host>.json`); `false` means this run starts fresh, without that context in the lane and gate prompts. A claim from an older portal has no field; treat it as `true`.
 - `customerBudgetCents` is the price of the run's package in euro cents (`apps/web/src/lib/packages.ts`: Quick scan 24900, Pentest 99000, Deep 249000); the example is a Pentest. `internalCapCents` is the budget of the worker: that price divided by 12.5. It stops exploring when it is used up.
 - `egress` is the address this run's traffic must leave from. There is no fallback to another address. A run is only handed out with one: a worker without a usable address gets `egress_not_configured` or `egress_quarantined` (the in-process demo worker of a local preview, which sends no traffic, is the only exception).
 - `attempt` counts claims of this run. After a restart the worker numbers its events from `nextEventSeq`.

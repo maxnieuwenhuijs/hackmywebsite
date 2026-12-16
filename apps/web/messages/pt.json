@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {Neste momento está # execução} other {Neste momento estão # execuções}} à frente de uma nova.",
       "afterQueue": "Depois de colocar em fila, a página da execução mostra a sua posição e um início estimado.",
       "reportLanguage": "Idioma do relatório",
+      "priorContext": {
+        "title": "Incluir o contexto de testes anteriores",
+        "note": "O enxame recebe as conclusões, o conselho e as áreas testadas do seu teste anterior neste domínio, para não começar do zero."
+      },
       "authorizationNote": "Guardamos um registo desta autorização com cada execução: quem a deu, quando, e para que domínio e pacote.",
       "statement": {
         "standard": "O domínio selecionado é meu ou tenho autorização para agir em nome do seu proprietário. Autorizo a hackmywebsite.ai a realizar esta avaliação de segurança nesse domínio e no seu host www, com o pacote que escolhi. Compreendo que o tráfego do teste vem dos endereços do scanner que a hackmywebsite.ai publica e que o preço do pacote fica retido quando a avaliação entra na fila: uma avaliação concluída custa esse preço, e uma que termina mais cedo com um resultado parcial ou que cancelo enquanto decorre custa o trabalho feito, até esse preço. Encomendo esta avaliação para uma empresa ou uma profissão, e não como consumidor. Li e aceito a versão 1.1 destes documentos da Nerd B.V., a empresa por trás da hackmywebsite.ai: Condições gerais, Autorização de teste e regras do teste, Política de utilização aceitável e Acordo de tratamento de dados. Compreendo que um teste de segurança pode perturbar um site, que estes documentos limitam a responsabilidade da Nerd B.V. e que indemnizo a Nerd B.V. por reclamações de terceiros sobre esta avaliação.",

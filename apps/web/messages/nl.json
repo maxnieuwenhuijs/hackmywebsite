@@ -883,6 +883,10 @@
       "waiting": "Er {count, plural, one {staat nu # test} other {staan nu # tests}} voor een nieuwe test.",
       "afterQueue": "Nadat je de test in de wachtrij hebt gezet, toont de testpagina je plek en een verwachte start.",
       "reportLanguage": "Taal van het rapport",
+      "priorContext": {
+        "title": "Neem context van eerdere tests mee",
+        "note": "De swarm krijgt de bevindingen, het advies en de geteste gebieden van je vorige test op dit domein mee, zodat hij niet bij nul begint."
+      },
       "authorizationNote": "Bij elke test bewaren we een registratie van deze machtiging: wie hem gaf, wanneer, en voor welk domein en pakket.",
       "statement": {
         "standard": "Ik ben eigenaar van het gekozen domein of ik ben gemachtigd om namens de eigenaar te handelen. Ik machtig hackmywebsite.ai om deze beveiligingstest uit te voeren op dat domein en de bijbehorende www-host, met het pakket dat ik heb gekozen. Ik begrijp dat het testverkeer komt van de scanneradressen die hackmywebsite.ai publiceert, en dat de prijs van het pakket wordt gereserveerd zodra de test in de wachtrij staat: een voltooide test kost die prijs, en een test die eerder eindigt met een gedeeltelijk resultaat of die ik stop terwijl hij loopt, kost het gedane werk, tot maximaal die prijs. Ik bestel deze test voor een bedrijf of beroep, niet als consument. Ik heb versie 1.1 van deze documenten van Nerd B.V., het bedrijf achter hackmywebsite.ai, gelezen en ga ermee akkoord: Algemene voorwaarden, Testmachtiging en spelregels, Gebruiksregels en Verwerkersovereenkomst. Ik begrijp dat een beveiligingstest een website kan verstoren, dat deze documenten de aansprakelijkheid van Nerd B.V. beperken, en dat ik Nerd B.V. vrijwaar tegen aanspraken van derden over deze test.",
@@ -4186,9 +4190,9 @@
       "statementValidity": {
         "1": "90 dagen vanaf de datum van ondertekening",
         "2": "90 dagen vanaf de dag dat wij het bevestigen",
-        "3": "de periode van artikel 6, vanaf de dag dat wij het bevestigen"
-      ,
-        "4": "de periode van artikel 6, vanaf de dag dat wij het bevestigen"}
+        "3": "de periode van artikel 6, vanaf de dag dat wij het bevestigen",
+        "4": "de periode van artikel 6, vanaf de dag dat wij het bevestigen"
+      }
     },
     "holdCovers": {
       "run": "Test {runId} ({host}, {email})",

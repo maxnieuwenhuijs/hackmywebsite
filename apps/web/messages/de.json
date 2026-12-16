@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {# Lauf ist} other {# Läufe sind}} gerade vor einem neuen.",
       "afterQueue": "Nach dem Einreihen zeigt die Laufseite Ihre Position und einen geschätzten Start.",
       "reportLanguage": "Sprache des Berichts",
+      "priorContext": {
+        "title": "Kontext aus früheren Tests mitnehmen",
+        "note": "Der Schwarm erhält die Befunde, den Rat und die getesteten Bereiche deines vorherigen Tests auf dieser Domain und beginnt daher nicht bei null."
+      },
       "authorizationNote": "Wir speichern zu jedem Lauf einen Nachweis dieser Autorisierung: wer sie erteilt hat, wann und für welche Domain und welches Paket.",
       "statement": {
         "standard": "Die ausgewählte Domain gehört mir oder ich bin befugt, für ihren Inhaber zu handeln. Ich ermächtige hackmywebsite.ai, diese Sicherheitsprüfung an dieser Domain und ihrem www-Host im von mir gewählten Paket durchzuführen. Mir ist bekannt, dass der Testverkehr von den Scanner-Adressen kommt, die hackmywebsite.ai veröffentlicht, und dass der Preis des Pakets reserviert wird, sobald die Prüfung in der Warteschlange steht: Eine abgeschlossene Prüfung kostet diesen Preis, und eine Prüfung, die vorzeitig mit einem Teilergebnis endet oder die ich abbreche, während sie läuft, kostet die geleistete Arbeit, höchstens diesen Preis. Ich bestelle diese Prüfung für ein Unternehmen oder einen Beruf, nicht als Verbraucher. Ich habe Version 1.1 dieser Dokumente der Nerd B.V., des Unternehmens hinter hackmywebsite.ai, gelesen und akzeptiere sie: Allgemeine Geschäftsbedingungen, Testvollmacht und Testregeln, Nutzungsrichtlinie und Auftragsverarbeitungsvertrag. Mir ist bekannt, dass ein Sicherheitstest eine Website stören kann, dass diese Dokumente die Haftung der Nerd B.V. begrenzen und dass ich die Nerd B.V. von Ansprüchen Dritter aus dieser Prüfung freistelle.",

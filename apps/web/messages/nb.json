@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {# kjøring er} other {# kjøringer er}} foran en ny akkurat nå.",
       "afterQueue": "Når du har satt den i kø, viser kjøringssiden plassen din og en anslått starttid.",
       "reportLanguage": "Rapportens språk",
+      "priorContext": {
+        "title": "Ta med kontekst fra tidligere tester",
+        "note": "Svermen får funnene, rådene og de testede områdene fra din forrige test på dette domenet, så den ikke starter fra null."
+      },
       "authorizationNote": "Vi lagrer denne fullmakten med hver kjøring: hvem som ga den, når, og for hvilket domene og hvilken pakke.",
       "statement": {
         "standard": "Jeg eier det valgte domenet, eller jeg har fullmakt til å handle på vegne av eieren. Jeg gir hackmywebsite.ai fullmakt til å utføre denne sikkerhetsvurderingen på domenet og www-verten til domenet, med pakken jeg har valgt. Jeg forstår at testtrafikken kommer fra skanneradressene som hackmywebsite.ai publiserer, og at prisen på pakken reserveres når vurderingen settes i kø: En fullført vurdering koster den prisen, og en vurdering som slutter før tiden med et delvis resultat, eller som jeg avbryter mens den pågår, koster det utførte arbeidet, høyst den prisen. Jeg bestiller denne vurderingen for en virksomhet eller et yrke, ikke som forbruker. Jeg har lest og godtar versjon 1.1 av disse dokumentene fra Nerd B.V., selskapet bak hackmywebsite.ai: Generelle vilkår, Testfullmakt og testregler, Regler for akseptabel bruk og Databehandleravtale. Jeg forstår at en sikkerhetstest kan forstyrre et nettsted, at disse dokumentene begrenser ansvaret til Nerd B.V., og at jeg holder Nerd B.V. skadesløs for krav fra tredjeparter om denne vurderingen.",

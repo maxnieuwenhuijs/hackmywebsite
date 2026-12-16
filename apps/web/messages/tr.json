@@ -883,6 +883,10 @@
       "waiting": "Şu anda yeni bir testin önünde {count, plural, one {# test} other {# test}} var.",
       "afterQueue": "Sıraya aldıktan sonra test sayfası sıradaki yerinizi ve tahmini başlangıcı gösterir.",
       "reportLanguage": "Rapor dili",
+      "priorContext": {
+        "title": "Önceki testlerin bağlamını dahil et",
+        "note": "Sürü, bu alan adındaki önceki testinizin bulgularını, önerilerini ve test edilen alanlarını alır; böylece sıfırdan başlamaz."
+      },
       "authorizationNote": "Her testle birlikte bu yetkinin kaydını tutarız: kimin verdiği, ne zaman verdiği ve hangi alan adı ve paket için verdiği.",
       "statement": {
         "standard": "Seçilen alan adı bana ait veya sahibi adına hareket etme yetkim var. hackmywebsite.ai'ye, seçtiğim paketle bu alan adında ve www ana bilgisayarında bu güvenlik testini yapma yetkisi veriyorum. Test trafiğinin hackmywebsite.ai'nin yayımladığı tarayıcı adreslerinden geldiğini ve test sıraya alındığında paket fiyatının bloke edildiğini anlıyorum: tamamlanan bir test bu fiyata mal olur; kısmi sonuçla erken biten veya çalışırken iptal ettiğim bir test ise yapılan iş kadar, en fazla bu fiyat kadar tutar. Bu testi tüketici olarak değil, bir işletme veya meslek için sipariş ediyorum. hackmywebsite.ai'nin arkasındaki şirket olan Nerd B.V. tarafından yayımlanan şu belgelerin 1.1 sürümünü okudum ve kabul ediyorum: Genel hüküm ve koşullar, Test yetkisi ve test kuralları, Kabul edilebilir kullanım politikası ve Veri işleme sözleşmesi. Bir güvenlik testinin bir web sitesini aksatabileceğini, bu belgelerin Nerd B.V. şirketinin sorumluluğunu sınırladığını ve bu testle ilgili üçüncü taraf taleplerine karşı Nerd B.V. şirketini tazmin edeceğimi anlıyorum.",

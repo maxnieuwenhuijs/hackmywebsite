@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {Ispred novog testa trenutačno je # test} few {Ispred novog testa trenutačno su # testa} other {Ispred novog testa trenutačno je # testova}}.",
       "afterQueue": "Nakon što stavite test u red, stranica testa prikazuje vaše mjesto i procijenjeni početak.",
       "reportLanguage": "Jezik izvješća",
+      "priorContext": {
+        "title": "Uključi kontekst prethodnih testova",
+        "note": "Roj prima nalaze, savjet i testirana područja vašeg prethodnog testa na ovoj domeni pa ne počinje od nule."
+      },
       "authorizationNote": "Uz svaki test čuvamo zapis ovog ovlaštenja: tko ga je dao, kada te za koju domenu i paket.",
       "statement": {
         "standard": "Odabrana domena je moja ili imam ovlaštenje djelovati u ime njezina vlasnika. Ovlašćujem hackmywebsite.ai da provede ovu sigurnosnu procjenu na toj domeni i njezinu www hostu, u odabranom paketu. Razumijem da testni promet dolazi s adresa skenera koje hackmywebsite.ai objavljuje te da se cijena paketa rezervira kad procjena uđe u red: dovršena procjena stoji tu cijenu, a procjena koja završi ranije s djelomičnim rezultatom ili koju otkažem dok traje stoji obavljeni posao, najviše tu cijenu. Ovu procjenu naručujem za poduzeće ili profesiju, a ne kao potrošač. Potvrđujem čitanje i prihvaćanje verzije 1.1 ovih dokumenata društva Nerd B.V., koje stoji iza usluge hackmywebsite.ai: Opći uvjeti, Ovlaštenje za testiranje i pravila testiranja, Pravila prihvatljive uporabe i Ugovor o obradi podataka. Razumijem da sigurnosni test može poremetiti rad web-stranice, da ti dokumenti ograničavaju odgovornost društva Nerd B.V. i da ću društvo Nerd B.V. obeštetiti za zahtjeve trećih osoba u vezi s ovom procjenom.",

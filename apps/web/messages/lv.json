@@ -883,6 +883,10 @@
       "waiting": "{count, plural, zero {Pašlaik # testu ir} one {Pašlaik # tests ir} other {Pašlaik # testi ir}} rindā pirms jauna testa.",
       "afterQueue": "Pēc ievietošanas rindā testa lapā redzama jūsu vieta un aptuvenais sākums.",
       "reportLanguage": "Ziņojuma valoda",
+      "priorContext": {
+        "title": "Iekļaut kontekstu no iepriekšējiem testiem",
+        "note": "Spaits saņem iepriekšējā testa atradumus, padomu un pārbaudītās jomas šajā domēnā, tāpēc tas nesāk no nulles."
+      },
       "authorizationNote": "Mēs saglabājam šī pilnvarojuma ierakstu katram testam: kas to deva, kad un kuram domēnam un paketei.",
       "statement": {
         "standard": "Izvēlētais domēns pieder man, vai arī man ir pilnvaras rīkoties tā īpašnieka vārdā. Es pilnvaroju hackmywebsite.ai veikt šo drošības novērtējumu šim domēnam un tā www resursdatoram manis izvēlētajā paketē. Es saprotu, ka testa datplūsma nāk no skenera adresēm, ko hackmywebsite.ai publicē, un ka paketes cena tiek rezervēta, kad novērtējums tiek ievietots rindā: pabeigts novērtējums maksā šo cenu, bet novērtējums, kas beidzas agrāk ar daļēju rezultātu vai ko es atceļu tā norises laikā, maksā paveikto darbu, nepārsniedzot šo cenu. Es pasūtu šo novērtējumu uzņēmumam vai profesijai, nevis kā patērētājs. Es izlasīju un pieņemu versiju 1.1 šiem dokumentiem, ko izdevis Nerd B.V., uzņēmums aiz hackmywebsite.ai: Vispārīgie noteikumi, Testēšanas pilnvarojums un testēšanas noteikumi, Pieļaujamās lietošanas noteikumi un Datu apstrādes līgums. Es saprotu, ka drošības tests var traucēt vietnes darbību, ka šie dokumenti ierobežo Nerd B.V. atbildību un ka es atlīdzinu Nerd B.V. trešo personu prasības saistībā ar šo novērtējumu.",

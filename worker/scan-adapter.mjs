@@ -5,7 +5,7 @@
 //   await runSwarmScan({ run, signal, state, note, report, log, env })
 //
 //   run      the claimed run: { id, host, url, tier, mode, aggressive, premium,
-//            requestedModel, customerBudgetCents, internalCapCents, ... }
+//            requestedModel, priorContext, customerBudgetCents, internalCapCents, ... }
 //            `premium` and `requestedModel` choose the model of THIS run: a normal run goes to
 //            Orca Flash, a premium/Ultra run to Orca Ultra (see chooseRunModel() below).
 //   signal   the worker's AbortSignal. A stop order or a lost run aborts it: the scan is
@@ -734,7 +734,7 @@ async function runSwarmScanOnce({
   );
   let initial = null;
   try {
-    initial = runner.startScan({ id: runId, url, budgetUsd, mode, aggressive, premium: run?.premium === true });
+    initial = runner.startScan({ id: runId, url, budgetUsd, mode, aggressive, premium: run?.premium === true, priorContext: run?.priorContext !== false });
   } catch (error) {
     cleanup();
     const message = `scan adapter: starting the scan failed: ${messageOf(error)}`;

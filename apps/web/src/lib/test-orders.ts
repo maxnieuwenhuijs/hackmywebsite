@@ -108,6 +108,8 @@ export async function queueTestRun(input: {
   premium?: boolean;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
+  /** Take the previous run's findings, advice and tested areas along (handoff.mjs); default on. */
+  priorContext?: boolean;
   orderId?: string;
 }): Promise<Run> {
   const tier = getTier(input.tier);
@@ -132,6 +134,7 @@ export async function queueTestRun(input: {
     premium,
     requestedModel: premiumOption?.model ?? null,
     language: input.language,
+    priorContext: input.priorContext,
     customerBudgetCents: priceCents,
     // The swarm's internal budget: the price divided by the markup.
     internalCapCents: internalCapCents(priceCents),
@@ -342,6 +345,7 @@ export async function fulfilOrder(orderId: string, source: "webhook" | "provider
       authorization,
       premium: order.premium,
       language: order.language,
+      priorContext: order.priorContext,
       orderId: order.id,
     });
   } catch (error) {
@@ -424,6 +428,8 @@ export async function startTestOrder(input: {
   premium?: boolean;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
+  /** Take the previous run's findings, advice and tested areas along (handoff.mjs); default on. */
+  priorContext?: boolean;
   /** The language of the site, for the payment page and the invoice. */
   locale: Locale;
 }): Promise<StartedOrder> {
@@ -451,8 +457,11 @@ export async function startTestOrder(input: {
     if (recent) {
       const open = await openCheckoutUrlFor(recent.paymentId);
       if (open) {
-        // The same test, perhaps with its report in another language by now: the last choice counts.
-        await prisma.testOrder.updateMany({ where: { id: recent.id, runId: null }, data: { language: reportLanguage(input.language) } });
+        // The same test, perhaps with its report in another language or another context choice by now: the last choice counts.
+        await prisma.testOrder.updateMany({
+          where: { id: recent.id, runId: null },
+          data: { language: reportLanguage(input.language), priorContext: input.priorContext !== false },
+        });
         return { kind: "checkout", url: open, orderId: recent.id };
       }
     }
@@ -466,6 +475,7 @@ export async function startTestOrder(input: {
     tier: input.tier,
     premium,
     language: input.language,
+    priorContext: input.priorContext,
     authorization: input.authorization,
   });
   if (provider === "dev") {

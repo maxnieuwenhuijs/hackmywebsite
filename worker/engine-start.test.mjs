@@ -36,5 +36,11 @@ test("the old 'swarm' value can never select the Pentest roster again", () => {
 
 test("the other run arguments are forwarded unchanged", () => {
   const args = swarmEngineArgs({ id: "r", url: "https://x.test/", budgetUsd: 12.5, aggressive: true, premium: true, mode: "PENTEST" });
-  assert.deepEqual(args, { id: "r", url: "https://x.test/", budgetUsd: 12.5, aggressive: true, premium: true, mode: "pentest" });
+  assert.deepEqual(args, { id: "r", url: "https://x.test/", budgetUsd: 12.5, aggressive: true, premium: true, priorContext: true, mode: "pentest" });
+});
+
+test("context from earlier tests is on unless the customer unticked the box", () => {
+  assert.equal(swarmEngineArgs({ ...base }).priorContext, true, "an older claim without the field keeps context on");
+  assert.equal(swarmEngineArgs({ ...base, priorContext: true }).priorContext, true);
+  assert.equal(swarmEngineArgs({ ...base, priorContext: false }).priorContext, false, "an unticked box reaches the engine");
 });

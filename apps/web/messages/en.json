@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {# run is} other {# runs are}} in front of a new one right now.",
       "afterQueue": "After you queue, the run page shows your position and an estimated start.",
       "reportLanguage": "Report language",
+      "priorContext": {
+        "title": "Include context from earlier tests",
+        "note": "The swarm receives the findings, the advice and the tested areas of your previous test on this domain, so it does not start from zero."
+      },
       "authorizationNote": "We keep a record of this authorization with every run: who gave it, when, and for which domain and package.",
       "statement": {
         "standard": "I own the selected domain or I am authorized to act for its owner. I authorize hackmywebsite.ai to run this security assessment against that domain and its www host, in the package I selected. I understand that the test traffic comes from the scanner addresses hackmywebsite.ai publishes, and that the price of the package is held when the assessment is queued: a completed assessment costs that price, and one that ends early with a partial result or that I cancel while it is running costs the work done, up to that price. I order this assessment for a business or a profession, not as a consumer. I have read and I accept version 1.1 of the General terms and conditions, the Testing authorisation and rules of engagement, the Acceptable use policy and the Data processing agreement of Nerd B.V., the company behind hackmywebsite.ai. I understand that a security test can disrupt a website, that these documents limit the liability of Nerd B.V., and that I indemnify Nerd B.V. against claims of third parties about this assessment.",
@@ -4186,9 +4190,9 @@
       "statementValidity": {
         "1": "90 days from the date of signature",
         "2": "90 days from the day we confirm it",
-        "3": "the period of its article 6, from the day we confirm it"
-      ,
-        "4": "the period of its article 6, from the day we confirm it"}
+        "3": "the period of its article 6, from the day we confirm it",
+        "4": "the period of its article 6, from the day we confirm it"
+      }
     },
     "holdCovers": {
       "run": "Run {runId} ({host}, {email})",

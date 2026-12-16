@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {# ajo on} other {# ajoa on}} uuden edellä juuri nyt.",
       "afterQueue": "Kun olet asettanut ajon jonoon, ajosivu näyttää sijasi ja arvioidun alkamisajan.",
       "reportLanguage": "Raportin kieli",
+      "priorContext": {
+        "title": "Ota aiempien testien konteksti mukaan",
+        "note": "Parvi saa edellisen testisi havainnot, ohjeet ja testatut alueet tällä verkkotunnuksella, joten se ei aloita nollasta."
+      },
       "authorizationNote": "Säilytämme tiedon tästä valtuutuksesta jokaisen ajon yhteydessä: kuka sen antoi, milloin ja mille verkkotunnukselle ja paketille.",
       "statement": {
         "standard": "Omistan valitun verkkotunnuksen tai minulla on valtuudet toimia sen omistajan puolesta. Valtuutan hackmywebsite.ai:n tekemään tämän tietoturva-arvioinnin kyseiselle verkkotunnukselle ja sen www-isännälle valitsemassani paketissa. Ymmärrän, että testiliikenne tulee skannerin osoitteista, jotka hackmywebsite.ai julkaisee, ja että paketin hinta varataan, kun arviointi asetetaan jonoon: valmis arviointi maksaa tämän hinnan, ja arviointi, joka päättyy ennenaikaisesti osittaiseen tulokseen tai jonka peruutan sen ollessa käynnissä, maksaa tehdyn työn verran, enintään tämän hinnan. Tilaan tämän arvioinnin yritystä tai ammattia varten, en kuluttajana. Olen lukenut ja hyväksyn version 1.1 näistä Nerd B.V.:n, hackmywebsite.ai:n takana olevan yrityksen, asiakirjoista: Yleiset ehdot, Testausvaltuutus ja testaussäännöt, Hyväksyttävän käytön säännöt ja Tietojenkäsittelysopimus. Ymmärrän, että tietoturvatesti voi häiritä verkkosivustoa, että nämä asiakirjat rajoittavat Nerd B.V.:n vastuuta ja että vapautan Nerd B.V.:n vastuusta tätä arviointia koskevissa kolmansien osapuolten vaatimuksissa.",

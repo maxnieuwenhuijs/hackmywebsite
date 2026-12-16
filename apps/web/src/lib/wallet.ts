@@ -584,6 +584,8 @@ export async function openTestOrder(input: {
   premium?: boolean;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
+  /** Take the previous run's findings, advice and tested areas along (handoff.mjs); default on. */
+  priorContext?: boolean;
   authorization: Record<string, unknown>;
 }): Promise<{ payment: Payment; order: TestOrder }> {
   if (budgetProblem(input.cents)) throw new WalletError("BUDGET_OUT_OF_RANGE", "The price of a test must be between €50 and €10,000");
@@ -607,6 +609,7 @@ export async function openTestOrder(input: {
         tier: input.tier,
         premium: input.premium === true,
         language: reportLanguage(input.language),
+        priorContext: input.priorContext !== false,
         priceCents: input.cents,
         paymentId: payment.id,
         status: "pending",
@@ -708,6 +711,8 @@ export async function createRunWithHold(input: {
   requestedModel?: string | null;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
+  /** Take the previous run's findings, advice and tested areas along (handoff.mjs); default on. */
+  priorContext?: boolean;
   orderId?: string;
   inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
 }): Promise<Run> {
@@ -751,6 +756,7 @@ export async function createRunWithHold(input: {
         customerBudgetCents: input.customerBudgetCents,
         internalCapCents: cap,
         language: reportLanguage(input.language),
+        priorContext: input.priorContext !== false,
         briefingPlan: {},
       },
     });

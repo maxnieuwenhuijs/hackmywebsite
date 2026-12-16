@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {Al momento # test è} many {Al momento # test sono} other {Al momento # test sono}} davanti a uno nuovo.",
       "afterQueue": "Dopo averlo messo in coda, la pagina del test mostra la tua posizione e un avvio stimato.",
       "reportLanguage": "Lingua del report",
+      "priorContext": {
+        "title": "Includi il contesto dei test precedenti",
+        "note": "Lo swarm riceve i risultati, i consigli e le aree testate del tuo test precedente su questo dominio, così non riparte da zero."
+      },
       "authorizationNote": "Conserviamo una registrazione di questa autorizzazione con ogni test: chi l’ha data, quando, e per quale dominio e pacchetto.",
       "statement": {
         "standard": "Il dominio selezionato è mio o ho l’autorizzazione ad agire per conto del suo proprietario. Autorizzo hackmywebsite.ai a eseguire questa analisi di sicurezza su quel dominio e sul suo host www, con il pacchetto che ho scelto. So che il traffico del test proviene dagli indirizzi dello scanner pubblicati da hackmywebsite.ai e che il prezzo del pacchetto viene bloccato quando l’analisi entra in coda: un’analisi completata costa quel prezzo, e una che finisce prima con un risultato parziale o che annullo mentre è in corso costa il lavoro svolto, fino a quel prezzo. Ordino questa analisi per un’impresa o una professione, non come consumatore. Ho letto e accetto la versione 1.1 di questi documenti di Nerd B.V., la società dietro hackmywebsite.ai: Condizioni generali, Autorizzazione ai test e regole di ingaggio, Norme di uso accettabile e Accordo sul trattamento dei dati. So che un test di sicurezza può disturbare un sito web, che questi documenti limitano la responsabilità di Nerd B.V. e che terrò indenne Nerd B.V. da pretese di terzi relative a questa analisi.",

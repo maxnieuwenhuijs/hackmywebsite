@@ -17,6 +17,9 @@ export function swarmEngineArgs(args = {}) {
     budgetUsd: args.budgetUsd,
     aggressive: Boolean(args.aggressive),
     premium: Boolean(args.premium),
+    // The customer's choice on the new-test form: take the previous run's findings, advice and
+    // tested areas along (handoff.mjs). Missing on an older portal or worker: default on.
+    priorContext: args.priorContext !== false,
     mode: String(args.mode || "").toLowerCase() === "pentest" ? "pentest" : "recon",
   };
 }

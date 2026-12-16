@@ -883,6 +883,10 @@
       "waiting": "Pred novim testom {count, plural, one {je trenutno # test} two {sta trenutno # testa} few {so trenutno # testi} other {je trenutno # testov}}.",
       "afterQueue": "Ko test postavite v vrsto, stran testa prikaže vaše mesto in predviden začetek.",
       "reportLanguage": "Jezik poročila",
+      "priorContext": {
+        "title": "Vključi kontekst prejšnjih testov",
+        "note": "Roj prejme ugotovitve, nasvet in preizkušena področja vašega prejšnjega testa na tej domeni, zato ne začne od nič."
+      },
       "authorizationNote": "Pri vsakem testu hranimo zapis o tem pooblastilu: kdo ga je dal, kdaj ter za katero domeno in paket.",
       "statement": {
         "standard": "Izbrana domena je moja ali pa imam pooblastilo za ravnanje v imenu njenega lastnika. Pooblaščam hackmywebsite.ai, da izvede ta varnostni test na tej domeni in njenem gostitelju www v izbranem paketu. Razumem, da testni promet prihaja z naslovov pregledovalnika, ki jih objavlja hackmywebsite.ai, in da se cena paketa zadrži, ko je test postavljen v čakalno vrsto: dokončan test stane to ceno, test, ki se konča predčasno z delnim rezultatom ali ki ga med izvajanjem prekličem, pa stane opravljeno delo, vendar največ to ceno. Ta test naročam za podjetje ali poklic, ne kot potrošnik. Potrjujem seznanitev z različico 1.1 teh dokumentov družbe Nerd B.V., ki stoji za hackmywebsite.ai, in jih sprejemam: Splošni pogoji, Pooblastilo za testiranje in pravila testiranja, Pravila sprejemljive uporabe in Pogodba o obdelavi podatkov. Razumem, da lahko varnostni test moti delovanje spletnega mesta, da ti dokumenti omejujejo odgovornost družbe Nerd B.V. in da prevzemam odgovornost za zahtevke tretjih oseb do družbe Nerd B.V. v zvezi s tem testom.",

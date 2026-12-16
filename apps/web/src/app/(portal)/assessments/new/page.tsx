@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ClientMessages } from "@/i18n/client-messages";
 import { requireUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { ASSESSMENT_TIERS, availableWalletCents, durationBand } from "@/lib/assessments";
+import { ASSESSMENT_TIERS, FINAL_STATUSES, availableWalletCents, durationBand } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
 import { AGREEMENT_DOCS } from "@/lib/legal";
 import { PACKAGES, PACKAGE_CHOICE_COOKIE, packageChoiceFrom, priceForTier } from "@/lib/packages";
@@ -87,6 +87,16 @@ export default async function NewAssessmentPage({
   const underReview = holds.users.has(user.id);
   const reviewedHost = (hostname: string) => holds.hosts.has(holdHost(hostname));
   const freeDomains = domains.filter((domain) => !reviewedHost(domain.hostname));
+  // Domains with an earlier test: those runs kept a handoff (handoff.mjs: the previous findings, advice
+  // and tested areas per host), so the start step offers to take that context along.
+  const earlierRuns = domains.length
+    ? await prisma.run.findMany({
+      where: { userId: user.id, domainId: { in: domains.map((domain) => domain.id) }, status: { in: [...FINAL_STATUSES] } },
+      select: { domainId: true },
+      distinct: ["domainId"],
+    })
+    : [];
+  const domainsWithContext = new Set(earlierRuns.map((run) => run.domainId));
   const available = availableWalletCents(wallet);
   const provider = paymentProvider();
   // No balance is needed: a test that the balance does not cover is paid for at checkout.
@@ -204,6 +214,8 @@ export default async function NewAssessmentPage({
       <div className="mt-6 grid gap-3">
         {domains.map((domain) => {
           const reviewed = reviewedHost(domain.hostname);
+          // Marks the radio so the start step can show the context box only for a domain that has an earlier test.
+          const hasContext = domainsWithContext.has(domain.id);
           return (
             <label key={domain.id} className={`flex items-center gap-4 p-4 ${CHOICE} ${reviewed ? "opacity-60" : "cursor-pointer"}`}>
               <input
@@ -213,7 +225,7 @@ export default async function NewAssessmentPage({
                 required
                 disabled={reviewed}
                 defaultChecked={domain.id === chosenDomain?.id}
-                className={CHOICE_INPUT}
+                className={`${CHOICE_INPUT}${hasContext ? " has-prior-context" : ""}`}
               />
               <span className="min-w-0">
                 <span className="block text-base font-semibold break-all text-slate-900">{domain.hostname}</span>
@@ -343,6 +355,24 @@ export default async function NewAssessmentPage({
         </div>
       </div>
       <ReportLanguageField className="justify-between border-t border-slate-200 p-4 sm:px-5" label={t("reportLanguage")} locale={language} />
+      {/* Only for a domain with an earlier test: the next run gets that test's findings, advice and
+          tested areas (handoff.mjs). The marker tells the action the box was offered, so an unticked
+          box reads as "start fresh" and a form without the box keeps the default (context on). */}
+      {domainsWithContext.size > 0 ? (
+        <>
+          <label
+            className="hidden cursor-pointer items-start gap-3 border-t border-slate-200 p-4 text-[13px] leading-6 text-slate-700 group-has-[.has-prior-context:checked]:flex sm:px-5"
+            data-prior-context
+          >
+            <input name="priorContext" type="checkbox" value="on" defaultChecked className="mt-0.5" />
+            <span>
+              <span className="block text-sm font-semibold text-slate-900">{t("priorContext.title")}</span>
+              <span className="mt-0.5 block text-xs leading-5 text-slate-600">{t("priorContext.note")}</span>
+            </span>
+          </label>
+          <input type="hidden" name="priorContextOffered" value="1" />
+        </>
+      ) : null}
       <div className="border-t border-slate-200 p-4 sm:p-5">
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">
           <input name="consent" type="checkbox" required className="mt-0.5" />

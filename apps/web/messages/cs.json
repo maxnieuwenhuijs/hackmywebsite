@@ -883,6 +883,10 @@
       "waiting": "{count, plural, one {Před novým testem je teď # test} few {Před novým testem jsou teď # testy} many {Před novým testem je teď # testu} other {Před novým testem je teď # testů}}.",
       "afterQueue": "Po zařazení do fronty ukáže stránka testu vaše pořadí a odhadovaný začátek.",
       "reportLanguage": "Jazyk zprávy",
+      "priorContext": {
+        "title": "Zahrnout kontext předchozích testů",
+        "note": "Roj dostane zjištění, rady a testované oblasti z vašeho předchozího testu této domény, takže nezačíná od nuly."
+      },
       "authorizationNote": "U každého testu uchováváme záznam o tomto pověření: kdo ho dal, kdy a pro jakou doménu a balíček.",
       "statement": {
         "standard": "Vybraná doména patří mně, nebo mám oprávnění jednat jménem jejího vlastníka. Pověřuji hackmywebsite.ai provedením tohoto bezpečnostního testu na této doméně a jejím hostiteli www ve zvoleném balíčku. Rozumím, že testovací provoz přichází z adres skeneru, které hackmywebsite.ai zveřejňuje, a že cena balíčku se zablokuje, jakmile je test zařazen do fronty: dokončený test stojí tuto cenu a test, který skončí dříve s částečným výsledkem nebo který za běhu zruším, stojí odvedenou práci, nejvýše však tuto cenu. Tento test objednávám pro podnikání nebo povolání, nikoli jako spotřebitel. Potvrzuji přečtení a přijetí verze 1.1 těchto dokumentů společnosti Nerd B.V., která stojí za hackmywebsite.ai: Všeobecné obchodní podmínky, Pověření k testování a pravidla testu, Zásady přijatelného užívání a Smlouva o zpracování osobních údajů. Rozumím, že bezpečnostní test může narušit provoz webu, že tyto dokumenty omezují odpovědnost společnosti Nerd B.V. a že společnost Nerd B.V. odškodním za nároky třetích osob týkající se tohoto testu.",
