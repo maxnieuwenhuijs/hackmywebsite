@@ -118,10 +118,13 @@ export function gapsFor(state, roleId, limit = 8) {
       if (cell && cell.state === 'done') continue;
       // Admin and API surface first, then the rest; the mapper's routes are ordered by discovery.
       const surface = /admin|api|internal|private/i.test(route.route) ? 0 : 1;
+      // Build artifacts and static files are low-value places to spend a fresh attempt; they carry
+      // little business logic. Real pages and APIs come first.
+      const artifact = /^\/(?:_next|static|assets|build)\//i.test(route.route) ? 2 : 0;
       // A cell a previous run tried is still work: it was one pass and belongs in the list, after
       // the fresh cells, with the instruction to go deeper instead of repeating the same probe.
       const triedBefore = Boolean(cell && (cell.triedBefore || cell.state === 'prior'));
-      const weight = surface + (triedBefore ? 2 : 0);
+      const weight = surface + artifact + (triedBefore ? 2 : 0);
       // A claim is advisory: it says who is on it, not that the cell is finished. A stale claim
       // must never hide surface from the team.
       scored.push({ weight, route: route.route, class: klass, claimedBy: cell && cell.by ? cell.by : '', triedBefore });
