@@ -917,7 +917,27 @@
       "askDomain": "Minkä sivuston testaamme?",
       "askPackage": "Mikä paketti?",
       "priceShort": "Yksi kiinteä hinta testiä kohden, ilman arvonlisäveroa.",
-      "askStart": "Hyväksy ja aloita"
+      "askStart": "Hyväksy ja aloita",
+      "reportContext": {
+        "title": "Edellisen raportin konteksti (valinnainen)",
+        "note": "Seuraava testisi voi saada edellisen raporttisi havainnot, suositukset ja rajat. Raportti avataan vain selaimessasi; emme voi lukea sitä emmekä säilytä tätä kontekstia. Vain enintään 90 päivää vanhaa raporttia voi käyttää.",
+        "keyHelp": "Anna raporttiavain (rk_…) tai lataa palautustiedosto.",
+        "fetch": "Hae konteksti raportista",
+        "uploadLabel": "Tai lähetä lataamasi raportti (.html)",
+        "noReport": "Edellisestä testistäsi ei ole sinetöityä raporttia viimeisten 90 päivän ajalta. Voit lähettää lataamasi raportin.",
+        "added": "Konteksti haettu raportista: {count} havaintoa.",
+        "include": "Ota tämä konteksti mukaan tähän testiin",
+        "remove": "Poista konteksti",
+        "summaryTitle": "Yhteenveto raportista",
+        "adviceTitle": "Suositukset raportista",
+        "limitsTitle": "Mitä raportti ei testannut",
+        "statusPartial": "osittain vahvistettu",
+        "errors": {
+          "notReport": "Tämä tiedosto ei ole hackmywebsite.ai:n raportti.",
+          "wrongHost": "Tämä raportti koskee sivustoa {host}, ei sivustoa {domain}.",
+          "tooOld": "Tämä raportti on yli 90 päivää vanha; sen kontekstia ei voi enää käyttää."
+        }
+      }
     },
     "orders": {
       "all": "Kaikki arvioinnit",

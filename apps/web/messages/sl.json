@@ -917,7 +917,27 @@
       "askDomain": "Katero spletno mesto testiramo?",
       "askPackage": "Kateri paket?",
       "priceShort": "Ena fiksna cena na test, brez DDV.",
-      "askStart": "Potrdite in začnite"
+      "askStart": "Potrdite in začnite",
+      "reportContext": {
+        "title": "Kontekst iz tvojega prejšnjega poročila (neobvezno)",
+        "note": "Tvoj naslednji preizkus lahko dobi ugotovitve, nasvete in meje tvojega prejšnjega poročila. Poročilo se odpre samo v tvojem brskalniku; ne moremo ga prebrati in tega konteksta ne hranimo. Uporabiti je mogoče le poročilo, staro največ 90 dni.",
+        "keyHelp": "Vnesi ključ poročila (rk_…) ali naloži datoteko za obnovitev.",
+        "fetch": "Pridobi kontekst iz poročila",
+        "uploadLabel": "Ali naloži poročilo, ki si ga prenesel (.html)",
+        "noReport": "V zadnjih 90 dneh ni zapečatenega poročila tvojega prejšnjega preizkusa. Lahko naložiš preneseno poročilo.",
+        "added": "Kontekst pridobljen iz poročila: {count} ugotovitev.",
+        "include": "Vključi ta kontekst v ta preizkus",
+        "remove": "Odstrani kontekst",
+        "summaryTitle": "Povzetek iz poročila",
+        "adviceTitle": "Nasveti iz poročila",
+        "limitsTitle": "Česa poročilo ni preizkusilo",
+        "statusPartial": "delno potrjeno",
+        "errors": {
+          "notReport": "Ta datoteka ni poročilo hackmywebsite.ai.",
+          "wrongHost": "To poročilo govori o {host}, ne o {domain}.",
+          "tooOld": "To poročilo je staro več kot 90 dni; njegovega konteksta ni več mogoče uporabiti."
+        }
+      }
     },
     "orders": {
       "all": "Vsi testi",

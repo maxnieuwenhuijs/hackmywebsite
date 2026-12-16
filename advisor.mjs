@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { priorPayload } from "./handoff.mjs";
+import { advisorReportContext } from "./report_context.mjs";
 import { langByCode } from "./i18n.mjs";
 import { EXTRA_STEP, PACKAGE_HEADLINE, titleWithoutAmount, withoutAmounts } from "./no-amounts.mjs";
 import { translateJson } from "./translate-json.mjs";
@@ -117,15 +117,16 @@ const findings = (data.findings || []).map((finding, index) => ({
   impact: short(finding.evidence?.observed || finding.impact || "", 360),
 }));
 const tested = Array.isArray(data.tested) ? data.tested.slice(0, 30).map((item) => short(item, 300)) : [];
-// The customer can switch the context of earlier tests off on the new-test form (priorContext: false
-// in scan.json): then the advice is written without the previous run's findings and advice too.
-const prior = scan.priorContext === false ? null : priorPayload(scan.host, scan.id);
-const priorText = prior ? JSON.stringify({
-  scanId: prior.scanId,
-  budgetUsd: prior.budgetUsd,
-  status: prior.status,
-  findings: prior.findings.map((finding) => ({ title: finding.title, severity: finding.severity, status: finding.status })),
-}, null, 1) : "none";
+// The customer may have taken a context out of their previous report in the browser and added it
+// to this test; the swarm keeps it for the run in report-context.json (report_context.mjs). Without
+// it the advice is written without a previous report.
+let priorText = "none";
+try {
+  const priorFile = path.join(dir, "report-context.json");
+  if (fs.existsSync(priorFile)) priorText = advisorReportContext(JSON.parse(fs.readFileSync(priorFile, "utf8")));
+} catch {
+  priorText = "none";
+}
 
 const prompt = `Je bent een senior penetration test lead. Je schrijft een kort advies voor de eigenaar van ${scan.url} boven aan het rapport.
 ${LANG === "nl" ? "" : `CRITICAL LANGUAGE RULE: write every JSON string value in ${LANG_INFO.ai}. Do not write Dutch in the headline, summary, items, why, expected or limits.`}

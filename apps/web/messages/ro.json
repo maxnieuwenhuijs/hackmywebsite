@@ -917,7 +917,27 @@
       "askDomain": "Ce site testăm?",
       "askPackage": "Ce pachet?",
       "priceShort": "Un preț fix pe test, fără TVA.",
-      "askStart": "Acceptați și porniți"
+      "askStart": "Acceptați și porniți",
+      "reportContext": {
+        "title": "Context din raportul tău anterior (opțional)",
+        "note": "Următorul tău test poate primi constatările, sfaturile și limitele raportului tău anterior. Raportul se deschide doar în browserul tău; noi nu îl putem citi și nu păstrăm acest context. Se poate folosi doar un raport de cel mult 90 de zile.",
+        "keyHelp": "Introdu cheia raportului (rk_…) sau încarcă fișierul de recuperare.",
+        "fetch": "Obține context din raport",
+        "uploadLabel": "Sau încarcă raportul pe care l-ai descărcat (.html)",
+        "noReport": "Nu există niciun raport sigilat al testului tău anterior în ultimele 90 de zile. Poți încărca în schimb un raport descărcat.",
+        "added": "Context extras din raport: {count} constatări.",
+        "include": "Include acest context în acest test",
+        "remove": "Elimină contextul",
+        "summaryTitle": "Rezumat din raport",
+        "adviceTitle": "Sfaturi din raport",
+        "limitsTitle": "Ce nu a testat raportul",
+        "statusPartial": "parțial confirmat",
+        "errors": {
+          "notReport": "Acest fișier nu este un raport hackmywebsite.ai.",
+          "wrongHost": "Acest raport este despre {host}, nu despre {domain}.",
+          "tooOld": "Acest raport are peste 90 de zile; contextul său nu mai poate fi folosit."
+        }
+      }
     },
     "orders": {
       "all": "Toate evaluările",

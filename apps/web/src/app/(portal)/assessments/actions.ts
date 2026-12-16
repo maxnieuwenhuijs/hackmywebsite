@@ -6,7 +6,7 @@ import { RedirectType, redirect } from "next/navigation";
 import { audit, customerActor } from "@/lib/audit";
 import { requireWriter } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { availableWalletCents, getTier, isOpenStatus } from "@/lib/assessments";
+import { availableWalletCents, FINAL_STATUSES, getTier, isOpenStatus } from "@/lib/assessments";
 import { AUTHORIZATION_VERSION } from "@/lib/authorization";
 import { PACKAGE_CHOICE_COOKIE, packageForTier, premiumForTier, priceForTier } from "@/lib/packages";
 import { holdHost, holdIndex } from "@/lib/queue";
@@ -15,6 +15,7 @@ import { isReportLanguage, reportLanguage } from "@/lib/report-languages";
 import { requestMeta } from "@/lib/request-meta";
 import { reportKeyFor, stopRun } from "@/lib/run-lifecycle";
 import { queueTestRun, startTestOrder, tellQueued, testAuthorization } from "@/lib/test-orders";
+import { isReportContextFresh, reportContextMatchesHost, sanitizeReportContext } from "@/lib/report-context";
 import type { StartedOrder } from "@/lib/test-orders";
 import { isWalletError, walletForDisplay } from "@/lib/wallet";
 import { isLocale } from "@/i18n/config";
@@ -65,11 +66,12 @@ export async function createAssessmentAction(formData: FormData) {
   const priceCents = priceForTier(tier.id, premium);
   // The language of the report. A form without the choice takes the language of the portal.
   const language = reportLanguage(formData.get("language"), await getLocale());
-  // Context from earlier tests (handoff.mjs): the new-test form shows the box when the domain has an
-  // earlier test. A form without the box (no earlier test, or an old page) keeps the column's
-  // default: on. The marker says the box was offered, so an unticked box can be told from absent.
-  const priorContextOffered = formData.get("priorContextOffered") !== null;
-  const priorContext = priorContextOffered ? String(formData.get("priorContext") || "") === "on" : true;
+  // The context from a previous report, if the customer took one out of their report in the browser
+  // (the "context halen uit rapport" block on the new-test form; src/lib/report-context.ts). It is
+  // checked here again: known fields only, about the chosen domain, and at most 90 days old. Anything
+  // else is dropped, so a run without a valid context starts without one.
+  const rawReportContext = formData.get("reportContext");
+  let reportContext = typeof rawReportContext === "string" && rawReportContext.trim() ? sanitizeReportContext(rawReportContext) : null;
 
   // Consent is required for every tier, and Deep has a box of its own.
   if (String(formData.get("consent") || "") !== "on") refuse("consent");
@@ -87,6 +89,24 @@ export async function createAssessmentAction(formData: FormData) {
   const domain = domainId ? await prisma.domain.findFirst({ where: { id: domainId, userId: user.id } }) : null;
   if (!domain || (domain.status !== "VERIFIED" && domain.status !== "EXPIRED")) refuse("domain");
   if (domain.status === "EXPIRED" || (domain.expiresAt && domain.expiresAt.getTime() <= Date.now())) refuse("expired");
+  if (reportContext) {
+    if (!reportContextMatchesHost(reportContext, domain.hostname) || !isReportContextFresh(reportContext)) {
+      reportContext = null;
+    } else if (reportContext.source === "sealed") {
+      // The sealed path names the run whose report was opened: it must be this customer's run on this
+      // domain. A context that only claims to come from a sealed report is treated as an upload.
+      const prior = reportContext.runId
+        ? await prisma.run.findFirst({
+          where: { id: reportContext.runId, userId: user.id, domainId: domain.id, status: { in: [...FINAL_STATUSES] } },
+          select: { finishedAt: true },
+        })
+        : null;
+      if (!prior) {
+        const { runId: _dropped, ...rest } = reportContext;
+        reportContext = { ...rest, source: "upload" };
+      }
+    }
+  }
 
   // Contract D8: no new run while an open hold covers this customer or this host. Nothing
   // is queued and no balance is reserved. Runs that were queued before the hold stay
@@ -139,7 +159,7 @@ export async function createAssessmentAction(formData: FormData) {
     // Not enough credit: the customer pays for exactly this test, and it starts once the payment is in.
     let started: StartedOrder;
     try {
-      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, priorContext, authorization, locale: statementLocale });
+      started = await startTestOrder({ userId: user.id, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, reportContext, authorization, locale: statementLocale });
     } catch (error) {
       const code = isWalletError(error) ? error.code : null;
       console.error("[assessments] checkout could not be started:", error instanceof Error ? error.message : error);
@@ -154,7 +174,7 @@ export async function createAssessmentAction(formData: FormData) {
   try {
     // The run, the hold of the price, the authorization record and the audit row, in one transaction
     // (contract D7, D8). If any of it fails, nothing is queued and nothing is held.
-    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, priorContext, authorization });
+    run = await queueTestRun({ userId: user.id, accountEmail: user.email, domain: { id: domain.id, hostname: domain.hostname }, tier: tier.id, premium, language, reportContext, authorization });
   } catch (error) {
     const code = isWalletError(error) ? error.code : null;
     console.error("[assessments] queueing failed:", error instanceof Error ? error.message : error);

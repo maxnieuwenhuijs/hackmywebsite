@@ -917,7 +917,27 @@
       "askDomain": "Ktorý web otestujeme?",
       "askPackage": "Ktorý balík?",
       "priceShort": "Jedna pevná cena za test, bez DPH.",
-      "askStart": "Súhlasiť a spustiť"
+      "askStart": "Súhlasiť a spustiť",
+      "reportContext": {
+        "title": "Kontext z vášho predchádzajúceho reportu (voliteľné)",
+        "note": "Váš ďalší test môže prevziať zistenia, odporúčania a limity z vášho predchádzajúceho reportu. Report sa otvára len vo vašom prehliadači; nemôžeme ho prečítať a tento kontext neukladáme. Použiť možno len report starý najviac 90 dní.",
+        "keyHelp": "Zadajte kľúč reportu (rk_…) alebo načítajte súbor na obnovu.",
+        "fetch": "Získať kontext z reportu",
+        "uploadLabel": "Alebo nahrajte report, ktorý ste stiahli (.html)",
+        "noReport": "Za posledných 90 dní nie je zapečatený report z vášho predchádzajúceho testu. Môžete nahrať stiahnutý report.",
+        "added": "Kontext z reportu získaný: {count} zistení.",
+        "include": "Zahrnúť tento kontext do tohto testu",
+        "remove": "Odstrániť kontext",
+        "summaryTitle": "Zhrnutie z reportu",
+        "adviceTitle": "Odporúčania z reportu",
+        "limitsTitle": "Čo report netestoval",
+        "statusPartial": "čiastočne potvrdené",
+        "errors": {
+          "notReport": "Tento súbor nie je report hackmywebsite.ai.",
+          "wrongHost": "Tento report je o {host}, nie o {domain}.",
+          "tooOld": "Tento report je starší ako 90 dní; jeho kontext sa už nedá použiť."
+        }
+      }
     },
     "orders": {
       "all": "Všetky testy",

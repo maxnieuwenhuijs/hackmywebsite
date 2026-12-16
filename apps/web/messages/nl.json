@@ -917,7 +917,27 @@
       "askDomain": "Welke site testen we?",
       "askPackage": "Welk pakket?",
       "priceShort": "Een vaste prijs per test, exclusief btw.",
-      "askStart": "Akkoord en starten"
+      "askStart": "Akkoord en starten",
+      "reportContext": {
+        "title": "Context uit je vorige rapport (optioneel)",
+        "note": "Je volgende test kan de bevindingen, het advies en de grenzen van je vorige rapport meekrijgen. Het rapport wordt alleen in je browser geopend; wij kunnen het niet lezen en bewaren deze context niet. Alleen een rapport van maximaal 90 dagen oud kan gebruikt worden.",
+        "keyHelp": "Voer je rapportsleutel in (rk_…) of laad je herstelkit-bestand.",
+        "fetch": "Context halen uit rapport",
+        "uploadLabel": "Of upload het rapport dat je hebt gedownload (.html)",
+        "noReport": "Er is geen verzegeld rapport van je vorige test binnen 90 dagen. Je kunt wel een gedownload rapport uploaden.",
+        "added": "Context uit het rapport gehaald: {count} bevindingen.",
+        "include": "Neem deze context mee in deze test",
+        "remove": "Context verwijderen",
+        "summaryTitle": "Samenvatting uit het rapport",
+        "adviceTitle": "Advies uit het rapport",
+        "limitsTitle": "Wat het rapport niet heeft getest",
+        "statusPartial": "deels bevestigd",
+        "errors": {
+          "notReport": "Dit bestand is geen rapport van hackmywebsite.ai.",
+          "wrongHost": "Dit rapport gaat over {host}, niet over {domain}.",
+          "tooOld": "Dit rapport is ouder dan 90 dagen; de context kan niet meer gebruikt worden."
+        }
+      }
     },
     "orders": {
       "all": "Alle tests",

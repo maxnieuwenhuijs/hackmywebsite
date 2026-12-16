@@ -12,7 +12,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { costOf, bus } from './runner.mjs';
 import { dshLaunch } from './dsh-runtime.mjs';
-import { priorContext, priorPayload } from './handoff.mjs';
+import { normalizeReportContext, reportContextPrompt, reportEndpoints } from './report_context.mjs';
 import { readCoverageLog, coverageState, gapsFor, noveltyByAgent } from './coverage.mjs';
 
 const HERE = import.meta.dirname;
@@ -505,9 +505,10 @@ export function laneGaps(dir, roleId) {
 }
 
 /**
- * Put the previous run's tested surface into this run's map: its routes, and its tested cells as
- * `prior` cells ("tried once", not done). The lanes then start from the same map and find those
- * cells in their gaps as work to do deeper, instead of an area to skip.
+ * Put routes into this run's map before the lanes start: the places a previous report names (its
+ * findings' endpoints), so they show up in the gap lists. (A `prior` cell, "tried once, not done",
+ * is still understood by the coverage map; nothing seeds those any more, because the report does
+ * not say which test classes were tried.)
  */
 export function seedPriorCoverage(dir, prior) {
   const coverage = prior?.coverage;
@@ -1445,7 +1446,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   };
 }
 
-export async function startSwarm({ id, url, budgetUsd, aggressive, consent, premium = false, mode = 'swarm', priorContext: useContext = true }) {
+export async function startSwarm({ id, url, budgetUsd, aggressive, consent, premium = false, mode = 'swarm', reportContext = null }) {
   const runKey = String(id);
   cancelled.delete(runKey);
   const dir = path.join(SCANS, id);
@@ -1454,25 +1455,27 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   fs.writeFileSync(path.join(dir, 'dossier.jsonl'), '');
 
   const host = (() => { try { return new URL(url).hostname; } catch { return url; } })();
-  // The customer's choice on the new-test form: with the box unticked this run starts fresh, without
-  // the previous run's findings, advice and tested areas in the lane and gate prompts.
-  const currentMode = String(mode || '').toLowerCase() === 'pentest' ? 'pentest' : 'recon';
-  const prior = useContext ? priorPayload(host, id) : null;
-  const priorHistory = useContext ? priorContext(host, id, undefined, { mode: currentMode, aggressive: !!aggressive }) : '';
-  // The previous run's tested surface is the starting map: its cells come back as "tried once"
-  // gaps, so the lanes test them deeper instead of starting from zero or skipping them.
-  const priorCoverageRows = prior ? seedPriorCoverage(dir, prior) : 0;
+  // The context the customer took out of their previous report in the browser (report_context.mjs).
+  // It is the only context a run gets: without it this run starts fresh. Nothing is read from an
+  // earlier run by the worker itself, and nothing of the context outlives the run (scan directory).
+  const reportCtx = normalizeReportContext(reportContext);
+  const priorHistory = reportCtx ? reportContextPrompt(reportCtx) : '';
+  if (reportCtx) fs.writeFileSync(path.join(dir, 'report-context.json'), JSON.stringify(reportCtx), 'utf8');
+  // The places the previous report names are seeded as routes, so they show up in the gap lists.
+  const reportRoutes = reportCtx ? reportEndpoints(reportCtx) : [];
+  const priorCoverageRows = reportRoutes.length ? seedPriorCoverage(dir, { coverage: { routes: reportRoutes, done: [] } }) : 0;
   const state = {
     id, url, host, budgetUsd, mode, aggressive: !!aggressive, premium: !!premium, consent: consent || null,
     allowWrite: !!aggressive, status: 'running', phase: 'swarm', swarm: true,
     startedAt: Date.now(), endedAt: null, spentUsd: 0, exploreSpentUsd: 0, steps: 0, rounds: 0,
     tokens: { input: 0, output: 0, cacheRead: 0 },
-    agents: {}, findings: 0, dossier: 0, previousScanId: prior?.scanId || null,
-    // How many map rows came from the previous run (its routes and tried cells).
+    agents: {}, findings: 0, dossier: 0, previousScanId: reportCtx?.runId || null,
+    // How many map rows came from the places the previous report names (its routes).
     priorCoverageRows,
-    // The customer's choice on the new-test form: whether this run takes the previous run's
-    // findings and tested areas along. The advisor reads it too (advisor.mjs).
-    priorContext: useContext,
+    // Whether the customer added a context from a previous report to this run (its summary is in
+    // report-context.json in the scan directory for the advisor; the report itself we never had).
+    priorContext: Boolean(reportCtx),
+    reportContext: reportCtx ? { runId: reportCtx.runId || null, host: reportCtx.host, reportDate: reportCtx.reportDate, findings: reportCtx.findings.length } : null,
   };
   save(dir, state);
 

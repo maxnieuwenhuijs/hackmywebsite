@@ -36,11 +36,14 @@ test("the old 'swarm' value can never select the Pentest roster again", () => {
 
 test("the other run arguments are forwarded unchanged", () => {
   const args = swarmEngineArgs({ id: "r", url: "https://x.test/", budgetUsd: 12.5, aggressive: true, premium: true, mode: "PENTEST" });
-  assert.deepEqual(args, { id: "r", url: "https://x.test/", budgetUsd: 12.5, aggressive: true, premium: true, priorContext: true, mode: "pentest" });
+  assert.deepEqual(args, { id: "r", url: "https://x.test/", budgetUsd: 12.5, aggressive: true, premium: true, reportContext: null, mode: "pentest" });
 });
 
-test("context from earlier tests is on unless the customer unticked the box", () => {
-  assert.equal(swarmEngineArgs({ ...base }).priorContext, true, "an older claim without the field keeps context on");
-  assert.equal(swarmEngineArgs({ ...base, priorContext: true }).priorContext, true);
-  assert.equal(swarmEngineArgs({ ...base, priorContext: false }).priorContext, false, "an unticked box reaches the engine");
+test("the report context from the customer reaches the engine, and only a real context does", () => {
+  const context = { version: 1, source: "sealed", host: "example.test", reportDate: "2026-12-15T10:00:00.000Z", story: { title: "x", lede: "" }, findings: [], findingsTotal: 0, advice: null, limits: [] };
+  assert.deepEqual(swarmEngineArgs({ ...base, reportContext: context }).reportContext, context);
+  assert.equal(swarmEngineArgs({ ...base }).reportContext, null, "a claim without a context gives a run without one");
+  assert.equal(swarmEngineArgs({ ...base, priorContext: true }).reportContext, null, "a boolean is not a context");
+  assert.equal(swarmEngineArgs({ ...base, reportContext: "text" }).reportContext, null);
+  assert.equal(swarmEngineArgs({ ...base, reportContext: [] }).reportContext, null);
 });

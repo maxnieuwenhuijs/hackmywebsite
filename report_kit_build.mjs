@@ -515,6 +515,8 @@ const budgetNotice = budgetExhausted
 const glossHtml = glossary.map((g) => `<div id="woord-${g.id}"><dt>${esc(g.term)}</dt><dd>${esc(g.def)}</dd></div>`).join('\n              ');
 
 const started = scan.startedAt ? new Date(scan.startedAt).toLocaleString(LOCALE, { dateStyle: 'long', timeStyle: 'short' }) : '';
+const startIso = new Date(scan.startedAt || Date.now()).toISOString();
+const reportIso = new Date().toISOString();
 const host = scan.host || 'website';
 
 // ---------- proven attack chain (only when threat_demo.mjs has run) ----------
@@ -865,7 +867,11 @@ const adviceSection = adviceText ? `
 const head = headRaw
   .replace(/<title>[^<]*<\/title>/, `<title>Beveiligingsrapport ${esc(host)}</title>`)
   .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Beveiligingsrapport ${esc(host)}">`)
-  .replace('<link rel="stylesheet" href="hackmywebsite-report.css">', '<link rel="stylesheet" href="../../report-kit/hackmywebsite-report.css">');
+  .replace('<link rel="stylesheet" href="hackmywebsite-report.css">', '<link rel="stylesheet" href="../../report-kit/hackmywebsite-report.css">')
+  // Read by the new-test form when the customer uploads a report to take the context out of it
+  // (src/lib/report-context.ts): the site and when the report was made, in a fixed form. Older
+  // reports without this tag are read from the visible header ("Beveiligingsrapport · <date>").
+  .replace('</head>', `<meta name="hmw-report" content="host=${esc(host)};date=${esc(startIso)};report=${esc(reportIso)}">\n</head>`);
 
 const html = `${head}
 <body>

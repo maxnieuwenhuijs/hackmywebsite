@@ -17,9 +17,10 @@ export function swarmEngineArgs(args = {}) {
     budgetUsd: args.budgetUsd,
     aggressive: Boolean(args.aggressive),
     premium: Boolean(args.premium),
-    // The customer's choice on the new-test form: take the previous run's findings, advice and
-    // tested areas along (handoff.mjs). Missing on an older portal or worker: default on.
-    priorContext: args.priorContext !== false,
+    // The context the customer took out of their previous report in their browser
+    // (report_context.mjs); null: this run starts without context. The worker reads no previous
+    // run by itself, so a claim without a context gives a run without one.
+    reportContext: args.reportContext && typeof args.reportContext === "object" && !Array.isArray(args.reportContext) ? args.reportContext : null,
     mode: String(args.mode || "").toLowerCase() === "pentest" ? "pentest" : "recon",
   };
 }

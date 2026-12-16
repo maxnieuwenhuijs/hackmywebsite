@@ -917,7 +917,27 @@
       "askDomain": "Melyik oldalt teszteljük?",
       "askPackage": "Melyik csomag?",
       "priceShort": "Tesztenként egy fix ár, áfa nélkül.",
-      "askStart": "Elfogadás és indítás"
+      "askStart": "Elfogadás és indítás",
+      "reportContext": {
+        "title": "Kontextus az előző jelentésből (opcionális)",
+        "note": "A következő teszted megkaphatja az előző jelentésed megállapításait, tanácsait és korlátait. A jelentés csak a böngésződben nyílik meg; nem tudjuk elolvasni, és ezt a kontextust nem tároljuk. Csak legfeljebb 90 napos jelentés használható.",
+        "keyHelp": "Add meg a jelentés kulcsát (rk_…) vagy töltsd fel a helyreállítási fájlt.",
+        "fetch": "Kontextus kérése a jelentésből",
+        "uploadLabel": "Vagy töltsd fel a letöltött jelentést (.html)",
+        "noReport": "Az elmúlt 90 napban nincs lezárt jelentés az előző tesztedről. Helyette feltölthetsz egy letöltött jelentést.",
+        "added": "Kontextus kinyerve a jelentésből: {count} megállapítás.",
+        "include": "Vidd magaddal ezt a kontextust ebben a tesztben",
+        "remove": "Kontextus eltávolítása",
+        "summaryTitle": "Összefoglaló a jelentésből",
+        "adviceTitle": "Tanácsok a jelentésből",
+        "limitsTitle": "Amit a jelentés nem tesztelt",
+        "statusPartial": "részben igazolt",
+        "errors": {
+          "notReport": "Ez a fájl nem a hackmywebsite.ai jelentése.",
+          "wrongHost": "Ez a jelentés a(z) {host} oldalról szól, nem a(z) {domain} oldalról.",
+          "tooOld": "Ez a jelentés több mint 90 napos; a kontextusa már nem használható."
+        }
+      }
     },
     "orders": {
       "all": "Összes vizsgálat",

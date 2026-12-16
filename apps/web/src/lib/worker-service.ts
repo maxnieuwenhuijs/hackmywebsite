@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Prisma, Run, RunAuthorization, RunStatus, Worker } from "@prisma/client";
+import { Prisma, type Run, type RunAuthorization, type RunStatus, type Worker } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { isPublishableRange } from "@/lib/abuse-contact";
 import { audit } from "@/lib/audit";
@@ -454,6 +454,12 @@ export async function claimNextRun(
       }
 
       const lastEvent = await prisma.runEvent.aggregate({ where: { runId: run.id, seq: { gt: 0 } }, _max: { seq: true } });
+      // The context from the customer's previous report is handed over once, here. The portal keeps
+      // no copy of it after the claim; the worker keeps it only in the run's scan directory, which is
+      // removed when the run ends. (We never had the report itself.)
+      if (run.reportContext) {
+        await quietly("clear report context", () => prisma.run.update({ where: { id: run.id }, data: { reportContext: Prisma.DbNull } }));
+      }
       return {
         run: {
           id: run.id,
@@ -470,9 +476,10 @@ export async function claimNextRun(
           internalCapCents: run.internalCapCents,
           premium: run.premium,
           requestedModel: run.requestedModel,
-          // The customer's choice on the new-test form: take the previous run's findings, advice and
-          // tested areas along (handoff.mjs in the worker). Missing on an older portal: default on.
-          priorContext: run.priorContext !== false,
+          // The context the customer took out of their previous report in the browser (report_context.mjs
+          // in the worker). Handed over once, in this claim; the portal clears its copy right after.
+          priorContext: run.priorContext !== false && Boolean(run.reportContext),
+          reportContext: run.priorContext !== false && run.reportContext && typeof run.reportContext === "object" ? run.reportContext : null,
           briefingPlan: run.briefingPlan,
           queuedAt: run.queuedAt.toISOString(),
           startedAt: run.startedAt ? run.startedAt.toISOString() : null,

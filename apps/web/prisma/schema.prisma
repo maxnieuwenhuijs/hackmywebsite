@@ -428,10 +428,13 @@ model Run {
   // requestedModel is the provider model the worker must use; null on a normal run.
   premium             Boolean    @default(false)
   requestedModel      String?    @db.VarChar(120)
-  // Take the previous run's findings, advice and tested areas along (handoff.mjs, the worker's
-  // handoff/<host>.json). The customer ticks or unticks it on the new-test form when the domain has
-  // an earlier test; runs from before the choice keep the default: context on.
+  // Whether this run takes a context from a previous report along (the unlock block on the new-test
+  // form; true when reportContext is set). Keep the column for older runs and the worker claim.
   priorContext        Boolean    @default(true)
+  // The compact context the customer took out of their previous report in the browser
+  // (findings, summary, advice, limits; src/lib/report-context.ts). The worker receives it on the
+  // claim and the portal clears it at that moment: we keep nothing of the report ourselves.
+  reportContext       Json?
   status              RunStatus  @default(QUEUED)
   customerBudgetCents Int
   internalCapCents    Int
@@ -1103,9 +1106,12 @@ model TestOrder {
   premium       Boolean        @default(false)
   // The language of the report, as chosen on the new-test form (src/lib/report-languages.ts). The run takes it over.
   language      String         @default("en")
-  // Whether the run takes the previous run's findings, advice and tested areas along (handoff.mjs).
+  // Whether the run takes a context from a previous report along; true when reportContext is set.
   // Chosen on the new-test form; the run takes it over when the order is fulfilled.
   priorContext  Boolean        @default(true)
+  // The compact context taken from the customer's previous report in their browser; moves to the run
+  // when the order is fulfilled and is cleared there.
+  reportContext Json?
   // The package price in euro cents when the order was made: the amount of its checkout.
   priceCents    Int
   // The Payment of its checkout.

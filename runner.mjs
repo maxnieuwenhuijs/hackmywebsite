@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
 import { dshLaunch, dshPricingFile } from './dsh-runtime.mjs';
-import { priorContext, priorPayload } from './handoff.mjs';
+import { normalizeReportContext, reportContextPrompt } from './report_context.mjs';
 
 const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, '..');
@@ -241,7 +241,7 @@ export function stopScan(id) {
 /**
  * Start one scan: spawn the agent, stream NDJSON, meter cost, kill at budget.
  */
-export function startScan({ id, url, budgetUsd, mode = 'recon', aggressive = false }) {
+export function startScan({ id, url, budgetUsd, mode = 'recon', aggressive = false, reportContext = null }) {
   const dir = scanDir(id);
   fs.mkdirSync(dir, { recursive: true });
 
@@ -263,7 +263,8 @@ export function startScan({ id, url, budgetUsd, mode = 'recon', aggressive = fal
   const promptFile = wantPentest
     ? path.join(HERE, 'prompts', 'pentest.md')
     : path.join(HERE, 'prompts', 'scan.md');
-  const prior = priorPayload(host, id);
+  const reportCtx = normalizeReportContext(reportContext);
+  if (reportCtx) fs.writeFileSync(path.join(dir, 'report-context.json'), JSON.stringify(reportCtx), 'utf8');
   const prompt = fs.readFileSync(promptFile, 'utf8')
     .replaceAll('{{URL}}', url)
     .replaceAll('{{HOST}}', host)
@@ -272,11 +273,12 @@ export function startScan({ id, url, budgetUsd, mode = 'recon', aggressive = fal
       : (allowWrite ? 'ON (this is a local/private target)' : 'OFF (public host: read-only)'))
     .replaceAll('{{BUDGET_USD}}', budgetUsd.toFixed(2));
 
-  const history = priorContext(host, id, undefined, { mode: String(mode || '').toLowerCase() === 'pentest' ? 'pentest' : 'recon', aggressive: !!aggressive });
+  const history = reportCtx ? reportContextPrompt(reportCtx) : '';
   const promptWithHistory = history
     ? `${prompt}\n\n${history}`
     : prompt;
-  state.previousScanId = prior?.scanId || null;
+  state.previousScanId = reportCtx?.runId || null;
+  state.priorContext = Boolean(reportCtx);
   save(id, state);
 
   // an aggressive engagement is held to a higher coverage bar

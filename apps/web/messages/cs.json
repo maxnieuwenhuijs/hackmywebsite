@@ -917,7 +917,27 @@
       "askDomain": "Který web otestujeme?",
       "askPackage": "Který balíček?",
       "priceShort": "Jedna pevná cena za test, bez DPH.",
-      "askStart": "Souhlasit a spustit"
+      "askStart": "Souhlasit a spustit",
+      "reportContext": {
+        "title": "Kontext z vaší předchozí zprávy (volitelné)",
+        "note": "Váš další test může převzít zjištění, doporučení a limity z vaší předchozí zprávy. Zpráva se otevírá jen ve vašem prohlížeči; nemůžeme ji přečíst a tento kontext neukládáme. Použít lze jen zprávu starou nejvýše 90 dní.",
+        "keyHelp": "Zadejte klíč zprávy (rk_…) nebo načtěte soubor pro obnovu.",
+        "fetch": "Získat kontext ze zprávy",
+        "uploadLabel": "Nebo nahrajte zprávu, kterou jste stáhli (.html)",
+        "noReport": "V posledních 90 dnech není zapečetěná zpráva z vašeho předchozího testu. Můžete nahrát staženou zprávu.",
+        "added": "Kontext ze zprávy získán: {count} zjištění.",
+        "include": "Zahrnout tento kontext do tohoto testu",
+        "remove": "Odebrat kontext",
+        "summaryTitle": "Shrnutí ze zprávy",
+        "adviceTitle": "Doporučení ze zprávy",
+        "limitsTitle": "Co zpráva netestovala",
+        "statusPartial": "částečně potvrzeno",
+        "errors": {
+          "notReport": "Tento soubor není zpráva hackmywebsite.ai.",
+          "wrongHost": "Tato zpráva je o {host}, ne o {domain}.",
+          "tooOld": "Tato zpráva je starší než 90 dní; její kontext už nelze použít."
+        }
+      }
     },
     "orders": {
       "all": "Všechny testy",

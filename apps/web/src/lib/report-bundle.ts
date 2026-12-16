@@ -240,6 +240,98 @@ export async function readBundleCiphertext(bundle: { storageKey: string; sha256:
   return { ok: true, ciphertext };
 }
 
+// ------------------------------------------------------- context from a report
+
+export type ReportContextSourceResult =
+  | {
+    ok: true;
+    body: {
+      envelope: unknown;
+      ciphertext: string;
+      sha256: string;
+      bytes: number;
+      keyId: string;
+      key: { keyId: string; publicKeySpki: string; encryptedPrivateKey: string; kdfSalt: string; kdfIters: number; retired: boolean } | null;
+      run: { id: string; host: string; finishedAt: string | null };
+    };
+  }
+  | { ok: false; status: 400 | 403 | 404 | 410; reason: "invalid" | "not_owner" | "no_report" | "expired" | "key_mismatch" | "damaged"; error: string };
+
+/**
+ * The sealed report of one of the customer's earlier runs, for the context block on the new-test
+ * form. The browser opens it locally with the passphrase (and the key of the key id the customer
+ * named or the recovery kit they loaded) and takes the context out of it; the portal itself never
+ * decrypts anything here. The owner is signed in and the report is at most 90 days old; the
+ * response is the same ciphertext the delivery page hands out, plus the wrapped key of that key id
+ * when the account has it, so the browser can unwrap it with the passphrase. Audit-logged.
+ */
+export async function reportContextSource(input: {
+  user: { id: string; email: string | null };
+  runId: string;
+  keyId: string;
+  ip: string | null;
+  userAgent: string | null;
+}): Promise<ReportContextSourceResult> {
+  const runId = String(input.runId || "").trim();
+  const keyId = String(input.keyId || "").trim();
+  const invalid = (error: string): ReportContextSourceResult => ({ ok: false, status: 400, reason: "invalid", error });
+  if (!/^[a-z0-9]{8,64}$/i.test(runId)) return invalid("Run not found");
+  if (!/^rk_[a-z0-9]{6,64}$/i.test(keyId)) return invalid("Enter the report key (rk_…) or load your recovery kit");
+
+  const run = await prisma.run.findUnique({
+    where: { id: runId },
+    select: { id: true, userId: true, host: true, status: true, finishedAt: true },
+  });
+  if (!run || run.userId !== input.user.id) return { ok: false, status: 404, reason: "not_owner", error: "This report is not in your account" };
+  if (!runHasReport(run.status)) return { ok: false, status: 410, reason: "no_report", error: "This run has no report" };
+  const bundle = await prisma.reportBundle.findUnique({ where: { runId: run.id } });
+  if (!bundle) return { ok: false, status: 410, reason: "no_report", error: "This run has no report" };
+  // The same window as the report itself: 90 days after the run. Older reports are gone anyway.
+  const cutoff = new Date(Date.now() - REPORT_RETENTION_DAYS * DAY);
+  if (bundle.createdAt < cutoff || (run.finishedAt && run.finishedAt < cutoff)) {
+    return { ok: false, status: 410, reason: "expired", error: "This report is older than 90 days" };
+  }
+  if (bundle.keyId !== keyId) return { ok: false, status: 403, reason: "key_mismatch", error: "This report is sealed to another report key" };
+  const stored = await readBundleCiphertext(bundle);
+  if (!stored.ok) return { ok: false, status: 410, reason: "damaged", error: "The stored report could not be read" };
+
+  let key: { keyId: string; publicKeySpki: string; encryptedPrivateKey: string; kdfSalt: string; kdfIters: number; retired: boolean } | null = null;
+  const owned = await prisma.userKey.findFirst({ where: { keyId: bundle.keyId, userId: input.user.id } });
+  if (owned?.encryptedPrivateKey && owned.kdfSalt && owned.kdfIters) {
+    key = {
+      keyId: owned.keyId,
+      publicKeySpki: owned.publicKeySpki,
+      encryptedPrivateKey: owned.encryptedPrivateKey,
+      kdfSalt: owned.kdfSalt,
+      kdfIters: owned.kdfIters,
+      retired: Boolean(owned.revokedAt),
+    };
+  }
+
+  await audit({
+    actor: customerActor(input.user.email),
+    action: "report.context",
+    target: `run:${run.id}`,
+    userId: input.user.id,
+    meta: { keyId: bundle.keyId, host: run.host, hasKey: Boolean(key) },
+    ip: input.ip,
+    userAgent: input.userAgent,
+  }).catch((error) => console.error("[report-context] audit", error));
+
+  return {
+    ok: true,
+    body: {
+      envelope: bundle.envelope,
+      ciphertext: stored.ciphertext.toString("base64"),
+      sha256: bundle.sha256,
+      bytes: bundle.bytes,
+      keyId: bundle.keyId,
+      key,
+      run: { id: run.id, host: run.host, finishedAt: run.finishedAt ? run.finishedAt.toISOString() : null },
+    },
+  };
+}
+
 // ------------------------------------------------------------- delivery mail
 
 /** What became of the mail with the code. "failed" means it could not even be queued. */
@@ -849,8 +941,10 @@ export type RetentionResult = {
   purgedReportFiles: number;
   /** Runs, and briefing rows, whose stored findings were cleared after 90 days. */
   clearedFindings: number;
-  /** Runs whose stored coverage (the tested areas and notes the customer can preview) was cleared. */
+  /** Runs whose stored coverage was cleared. */
   clearedCoverage: number;
+  /** Runs and orders whose stored report context (taken from a previous report) was cleared. */
+  clearedContext: number;
   fixedNotifications: number;
   /** Files in the storage directory that no bundle row points at. Reported, never deleted. */
   orphanFiles: { count: number; sample: string[] };
@@ -899,6 +993,7 @@ export async function runRetention(): Promise<RetentionResult> {
   let purgedReportFiles = 0;
   let clearedFindings = 0;
   let clearedCoverage = 0;
+  let clearedContext = 0;
   const reportCutoff = new Date(now - REPORT_RETENTION_DAYS * DAY);
   const bundleRoot = reportStorageRoot();
   for (let round = 0; round < 20; round++) {
@@ -934,6 +1029,17 @@ export async function runRetention(): Promise<RetentionResult> {
     data: { coverage: Prisma.DbNull },
   });
   clearedCoverage += clearedCov.count;
+  // The context the customer took from a previous report is handed to the worker on the claim and
+  // dropped then; this is the belt for anything that never got claimed, and for old orders.
+  const clearedCtx = await prisma.run.updateMany({
+    where: { ...endedRun, reportContext: { not: Prisma.DbNull } },
+    data: { reportContext: Prisma.DbNull },
+  });
+  const clearedOrderCtx = await prisma.testOrder.updateMany({
+    where: { createdAt: { lt: reportCutoff }, reportContext: { not: Prisma.DbNull } },
+    data: { reportContext: Prisma.DbNull },
+  });
+  clearedContext += clearedCtx.count + clearedOrderCtx.count;
   const oldRuns = await prisma.run.findMany({ where: endedRun, select: { id: true } });
   if (oldRuns.length) {
     await prisma.runBriefing.updateMany({
@@ -1004,7 +1110,7 @@ export async function runRetention(): Promise<RetentionResult> {
       meta: {
         orphanFiles: orphans.length, missingFiles: missing.length,
         orphanSample: orphans.slice(0, 5), missingSample: missing.slice(0, 5),
-        purgedReports, purgedReportFiles, clearedFindings, clearedCoverage,
+        purgedReports, purgedReportFiles, clearedFindings, clearedCoverage, clearedContext,
       },
       ip: null,
       userAgent: null,
@@ -1017,6 +1123,7 @@ export async function runRetention(): Promise<RetentionResult> {
     purgedReportFiles,
     clearedFindings,
     clearedCoverage,
+    clearedContext,
     fixedNotifications,
     orphanFiles: { count: orphans.length, sample: orphans.slice(0, 20) },
     missingFiles: { count: missing.length, sample: missing.slice(0, 20) },

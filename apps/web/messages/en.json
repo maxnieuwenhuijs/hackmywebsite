@@ -917,7 +917,27 @@
       "askDomain": "Which site do we test?",
       "askPackage": "Which package?",
       "priceShort": "A fixed price per test, excluding VAT.",
-      "askStart": "Agree and start"
+      "askStart": "Agree and start",
+      "reportContext": {
+        "title": "Context from your previous report (optional)",
+        "note": "Your next test can receive the findings, the advice and the limits of your previous report. The report is opened only in your browser; we cannot read it and we do not keep this context. Only a report of up to 90 days old can be used.",
+        "keyHelp": "Enter your report key (rk_…) or load your recovery kit file.",
+        "fetch": "Get context from report",
+        "uploadLabel": "Or upload the report you downloaded (.html)",
+        "noReport": "There is no sealed report of your previous test within 90 days. You can upload a downloaded report instead.",
+        "added": "Context taken from the report: {count} findings.",
+        "include": "Include this context in this test",
+        "remove": "Remove context",
+        "summaryTitle": "Summary from the report",
+        "adviceTitle": "Advice from the report",
+        "limitsTitle": "What the report did not test",
+        "statusPartial": "partly confirmed",
+        "errors": {
+          "notReport": "This file is not a hackmywebsite.ai report.",
+          "wrongHost": "This report is about {host}, not about {domain}.",
+          "tooOld": "This report is older than 90 days; its context can no longer be used."
+        }
+      }
     },
     "orders": {
       "all": "All assessments",

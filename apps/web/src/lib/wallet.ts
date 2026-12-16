@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Payment, Prisma, Refund, Run, TestOrder, Wallet } from "@prisma/client";
+import { Prisma, type Payment, type Refund, type Run, type TestOrder, type Wallet } from "@prisma/client";
 import { audit } from "@/lib/audit";
 import { COMPANY } from "@/lib/company";
 import { prisma } from "@/lib/db";
@@ -584,8 +584,8 @@ export async function openTestOrder(input: {
   premium?: boolean;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
-  /** Take the previous run's findings, advice and tested areas along (handoff.mjs); default on. */
-  priorContext?: boolean;
+  /** The context the customer took out of their previous report in the browser (src/lib/report-context.ts). */
+  reportContext?: Prisma.InputJsonValue | null;
   authorization: Record<string, unknown>;
 }): Promise<{ payment: Payment; order: TestOrder }> {
   if (budgetProblem(input.cents)) throw new WalletError("BUDGET_OUT_OF_RANGE", "The price of a test must be between €50 and €10,000");
@@ -609,7 +609,8 @@ export async function openTestOrder(input: {
         tier: input.tier,
         premium: input.premium === true,
         language: reportLanguage(input.language),
-        priorContext: input.priorContext !== false,
+        priorContext: Boolean(input.reportContext),
+        reportContext: input.reportContext === undefined || input.reportContext === null ? Prisma.DbNull : input.reportContext,
         priceCents: input.cents,
         paymentId: payment.id,
         status: "pending",
@@ -711,8 +712,8 @@ export async function createRunWithHold(input: {
   requestedModel?: string | null;
   /** The language of the report (src/lib/report-languages.ts). */
   language?: string;
-  /** Take the previous run's findings, advice and tested areas along (handoff.mjs); default on. */
-  priorContext?: boolean;
+  /** The context the customer took out of their previous report in the browser; null: start without one. */
+  reportContext?: Prisma.InputJsonValue | null;
   orderId?: string;
   inTx?: (tx: Prisma.TransactionClient, run: Run) => Promise<void>;
 }): Promise<Run> {
@@ -756,7 +757,8 @@ export async function createRunWithHold(input: {
         customerBudgetCents: input.customerBudgetCents,
         internalCapCents: cap,
         language: reportLanguage(input.language),
-        priorContext: input.priorContext !== false,
+        priorContext: Boolean(input.reportContext),
+        reportContext: input.reportContext === undefined || input.reportContext === null ? Prisma.DbNull : input.reportContext,
         briefingPlan: {},
       },
     });
@@ -771,7 +773,8 @@ export async function createRunWithHold(input: {
     if (input.orderId) {
       const claimed = await tx.testOrder.updateMany({
         where: { id: input.orderId, runId: null, status: "pending" },
-        data: { runId: run.id, status: "queued", failReason: null },
+        // The run holds the context from here on; the order keeps no copy of it.
+        data: { runId: run.id, status: "queued", failReason: null, reportContext: Prisma.DbNull },
       });
       if (claimed.count !== 1) throw new WalletError("ORDER_CLOSED", "This order has no test left to queue");
     }

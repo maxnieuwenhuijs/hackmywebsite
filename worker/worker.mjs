@@ -35,7 +35,7 @@ import { collectHostMetrics } from "./host-metrics.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
 import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
-import { pruneHandoffs, pruneOldScans, writeHandoff } from "../handoff.mjs";
+import { pruneOldScans } from "../scan_retention.mjs";
 import { LOAD_CHECK_FLAG, LOAD_CHECK_OK, checkReleaseLoads, createReleaseWatch, selfRestartEnabled, shortCommit } from "./release.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
@@ -650,15 +650,10 @@ async function processRun(claim) {
     abort.abort();
     // The request log is uploaded before this runs; only then does the proxy go away.
     await stopEgressProxy(egressProxy);
-    // The real scan's artifacts (evidence, dossier, verification) are not kept on the worker:
-    // they go to the customer sealed, or they stay for staff review through the portal.
-    // What the next run on this host needs (findings, advice, tested areas) is kept compactly
-    // first: the report tells the customer that the next run receives it and does not start at zero.
-    if (scanDir) {
-      const kept = writeHandoff(scanDir, { lang: reportLangFor(run) });
-      if (kept) log("handoff kept", { run: run.id, host: run.host, findings: kept.findings, tested: kept.tested });
-      else log("handoff failed", { run: run.id, host: run.host });
-    }
+    // The real scan's artifacts (evidence, dossier, verification, the context from a previous
+    // report that the customer added) are not kept on the worker: they go to the customer sealed,
+    // or they stay for staff review through the portal. No context of a run is kept for a next one:
+    // the customer can take it out of their own report on the next new-test form.
     if (scanDir && !keepScanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(path.dirname(requestLogFileFor(run.id)), { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(runDir, { recursive: true, force: true }).catch(() => undefined);
@@ -667,13 +662,12 @@ async function processRun(claim) {
 
 async function loop() {
   log("started", { web: WEB, runs: RUNS_DIR, version: BUILD, selfRestart: release.active, scannerUserAgent: SCANNER_USER_AGENT });
-  // Context from earlier tests is kept for 90 days (handoff.mjs): remove what passed it, and again
-  // every half hour so an idle worker still erases expired context on time.
+  // A scan directory kept for staff review goes 90 days after the run (scan_retention.mjs): remove
+  // what passed it, and again every half hour so an idle worker still erases it on time.
   const prune = () => {
     try {
-      const handoffsRemoved = pruneHandoffs();
       const scansRemoved = pruneOldScans();
-      if (handoffsRemoved || scansRemoved) log("context pruned", { handoffsRemoved, scansRemoved });
+      if (scansRemoved) log("old scans pruned", { scansRemoved });
     } catch {}
   };
   prune();

@@ -917,7 +917,27 @@
       "askDomain": "Welche Website testen wir?",
       "askPackage": "Welches Paket?",
       "priceShort": "Ein Festpreis pro Test, zuzüglich MwSt.",
-      "askStart": "Zustimmen und starten"
+      "askStart": "Zustimmen und starten",
+      "reportContext": {
+        "title": "Kontext aus deinem vorherigen Bericht (optional)",
+        "note": "Dein nächster Test kann die Befunde, die Empfehlungen und die Grenzen deines vorherigen Berichts übernehmen. Der Bericht wird nur in deinem Browser geöffnet; wir können ihn nicht lesen und speichern diesen Kontext nicht. Nur ein Bericht, der höchstens 90 Tage alt ist, kann verwendet werden.",
+        "keyHelp": "Gib deinen Berichtsschlüssel ein (rk_…) oder lade deine Wiederherstellungsdatei.",
+        "fetch": "Kontext aus Bericht holen",
+        "uploadLabel": "Oder lade den heruntergeladenen Bericht hoch (.html)",
+        "noReport": "Es gibt keinen versiegelten Bericht deines vorherigen Tests innerhalb von 90 Tagen. Du kannst stattdessen einen heruntergeladenen Bericht hochladen.",
+        "added": "Kontext aus dem Bericht geholt: {count} Befunde.",
+        "include": "Diesen Kontext in diesem Test mitnehmen",
+        "remove": "Kontext entfernen",
+        "summaryTitle": "Zusammenfassung aus dem Bericht",
+        "adviceTitle": "Empfehlungen aus dem Bericht",
+        "limitsTitle": "Was der Bericht nicht getestet hat",
+        "statusPartial": "teilweise bestätigt",
+        "errors": {
+          "notReport": "Diese Datei ist kein Bericht von hackmywebsite.ai.",
+          "wrongHost": "Dieser Bericht handelt von {host}, nicht von {domain}.",
+          "tooOld": "Dieser Bericht ist älter als 90 Tage; sein Kontext kann nicht mehr verwendet werden."
+        }
+      }
     },
     "orders": {
       "all": "Alle Prüfungen",

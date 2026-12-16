@@ -917,7 +917,27 @@
       "askDomain": "¿Qué sitio probamos?",
       "askPackage": "¿Qué paquete?",
       "priceShort": "Un precio fijo por prueba, IVA no incluido.",
-      "askStart": "Aceptar y empezar"
+      "askStart": "Aceptar y empezar",
+      "reportContext": {
+        "title": "Contexto de tu informe anterior (opcional)",
+        "note": "Tu próxima prueba puede recibir los hallazgos, los consejos y los límites de tu informe anterior. El informe se abre solo en tu navegador; no podemos leerlo y no guardamos este contexto. Solo se puede usar un informe de hasta 90 días.",
+        "keyHelp": "Introduce tu clave de informe (rk_…) o carga tu archivo de recuperación.",
+        "fetch": "Obtener contexto del informe",
+        "uploadLabel": "O sube el informe que descargaste (.html)",
+        "noReport": "No hay ningún informe sellado de tu prueba anterior en los últimos 90 días. Puedes subir un informe descargado.",
+        "added": "Contexto extraído del informe: {count} hallazgos.",
+        "include": "Incluir este contexto en esta prueba",
+        "remove": "Eliminar contexto",
+        "summaryTitle": "Resumen del informe",
+        "adviceTitle": "Consejos del informe",
+        "limitsTitle": "Lo que el informe no probó",
+        "statusPartial": "confirmado en parte",
+        "errors": {
+          "notReport": "Este archivo no es un informe de hackmywebsite.ai.",
+          "wrongHost": "Este informe trata sobre {host}, no sobre {domain}.",
+          "tooOld": "Este informe tiene más de 90 días; su contexto ya no se puede usar."
+        }
+      }
     },
     "orders": {
       "all": "Todas las evaluaciones",

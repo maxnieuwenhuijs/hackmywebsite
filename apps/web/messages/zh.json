@@ -917,7 +917,27 @@
       "askDomain": "我们测试哪个网站？",
       "askPackage": "选择哪个套餐？",
       "priceShort": "每次测试一个固定价格，不含增值税。",
-      "askStart": "同意并开始"
+      "askStart": "同意并开始",
+      "reportContext": {
+        "title": "上一次报告的上下文（可选）",
+        "note": "下一次测试可以继承您上一次报告的发现、建议和局限。报告只在您的浏览器中打开；我们无法读取，也不会保存这些上下文。只能使用不超过 90 天的报告。",
+        "keyHelp": "输入您的报告密钥（rk_…）或加载恢复套件文件。",
+        "fetch": "从报告获取上下文",
+        "uploadLabel": "或上传您下载的报告（.html）",
+        "noReport": "最近 90 天内没有上一次测试的密封报告。您也可以上传已下载的报告。",
+        "added": "已从报告获取上下文：{count} 项发现。",
+        "include": "在本次测试中包含此上下文",
+        "remove": "移除上下文",
+        "summaryTitle": "报告摘要",
+        "adviceTitle": "报告中的建议",
+        "limitsTitle": "报告未测试的内容",
+        "statusPartial": "部分确认",
+        "errors": {
+          "notReport": "该文件不是 hackmywebsite.ai 的报告。",
+          "wrongHost": "该报告针对 {host}，而不是 {domain}。",
+          "tooOld": "该报告已超过 90 天，其上下文无法再使用。"
+        }
+      }
     },
     "orders": {
       "all": "所有评估",

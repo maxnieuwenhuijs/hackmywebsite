@@ -917,7 +917,27 @@
       "askDomain": "Koju stranicu testiramo?",
       "askPackage": "Koji paket?",
       "priceShort": "Jedna fiksna cijena po testu, bez PDV-a.",
-      "askStart": "Prihvati i započni"
+      "askStart": "Prihvati i započni",
+      "reportContext": {
+        "title": "Kontekst iz tvog prethodnog izvješća (neobavezno)",
+        "note": "Tvoj sljedeći test može dobiti nalaze, savjete i ograničenja iz tvog prethodnog izvješća. Izvješće se otvara samo u tvom pregledniku; ne možemo ga pročitati i ne čuvamo ovaj kontekst. Može se koristiti samo izvješće staro najviše 90 dana.",
+        "keyHelp": "Upiši ključ izvješća (rk_…) ili učitaj datoteku za oporavak.",
+        "fetch": "Dohvati kontekst iz izvješća",
+        "uploadLabel": "Ili učitaj izvješće koje si preuzeo (.html)",
+        "noReport": "Nema zapečaćenog izvješća tvog prethodnog testa u posljednjih 90 dana. Možeš umjesto toga učitati preuzeto izvješće.",
+        "added": "Kontekst preuzet iz izvješća: {count} nalaza.",
+        "include": "Uključi ovaj kontekst u ovaj test",
+        "remove": "Ukloni kontekst",
+        "summaryTitle": "Sažetak iz izvješća",
+        "adviceTitle": "Savjeti iz izvješća",
+        "limitsTitle": "Što izvješće nije testiralo",
+        "statusPartial": "djelomično potvrđeno",
+        "errors": {
+          "notReport": "Ova datoteka nije izvješće hackmywebsite.ai.",
+          "wrongHost": "Ovo izvješće govori o {host}, a ne o {domain}.",
+          "tooOld": "Ovo izvješće je starije od 90 dana; njegov kontekst se više ne može koristiti."
+        }
+      }
     },
     "orders": {
       "all": "Sve procjene",

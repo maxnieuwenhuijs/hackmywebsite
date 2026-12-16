@@ -917,7 +917,27 @@
       "askDomain": "Hvilket nettsted skal vi teste?",
       "askPackage": "Hvilken pakke?",
       "priceShort": "Én fast pris per test, eksklusiv mva.",
-      "askStart": "Godta og start"
+      "askStart": "Godta og start",
+      "reportContext": {
+        "title": "Kontekst fra den forrige rapporten din (valgfritt)",
+        "note": "Den neste testen din kan få funnene, rådene og grensene fra den forrige rapporten. Rapporten åpnes bare i nettleseren din; vi kan ikke lese den og lagrer ikke denne konteksten. Bare en rapport som er høyst 90 dager gammel kan brukes.",
+        "keyHelp": "Skriv inn rapportnøkkelen (rk_…) eller last opp gjenopprettingsfilen.",
+        "fetch": "Hent kontekst fra rapport",
+        "uploadLabel": "Eller last opp rapporten du lastet ned (.html)",
+        "noReport": "Det finnes ingen forseglet rapport fra den forrige testen din innen 90 dager. Du kan laste opp en nedlastet rapport i stedet.",
+        "added": "Kontekst hentet fra rapporten: {count} funn.",
+        "include": "Ta med denne konteksten i denne testen",
+        "remove": "Fjern kontekst",
+        "summaryTitle": "Sammendrag fra rapporten",
+        "adviceTitle": "Råd fra rapporten",
+        "limitsTitle": "Det rapporten ikke testet",
+        "statusPartial": "delvis bekreftet",
+        "errors": {
+          "notReport": "Denne filen er ikke en rapport fra hackmywebsite.ai.",
+          "wrongHost": "Denne rapporten handler om {host}, ikke om {domain}.",
+          "tooOld": "Denne rapporten er eldre enn 90 dager; konteksten kan ikke lenger brukes."
+        }
+      }
     },
     "orders": {
       "all": "Alle vurderinger",

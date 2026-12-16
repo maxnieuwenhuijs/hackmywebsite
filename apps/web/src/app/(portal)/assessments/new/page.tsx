@@ -21,9 +21,8 @@ import { CHOICE, CHOICE_ELITE, CHOICE_INPUT } from "@/lib/ui";
 import { walletForDisplay } from "@/lib/wallet";
 import { Icon } from "@/components/icon";
 import { MoreInfo } from "@/components/portal/more-info";
-import { PriorContextPreview } from "@/components/portal/prior-context-preview";
+import { ReportContextPanel, type ReportContextLabels, type ReportContextTarget } from "@/components/portal/report-context-panel";
 import { ReportLanguageField } from "@/components/portal/report-language";
-import { previewFromRun, type PriorContextView } from "@/lib/prior-context";
 import { Chosen, StepFlow, StepSubmit, TickWhen } from "@/components/portal/step-flow";
 import { createAssessmentAction } from "../actions";
 import { AllowlistNote } from "../allowlist-note";
@@ -89,26 +88,45 @@ export default async function NewAssessmentPage({
   const underReview = holds.users.has(user.id);
   const reviewedHost = (hostname: string) => holds.hosts.has(holdHost(hostname));
   const freeDomains = domains.filter((domain) => !reviewedHost(domain.hostname));
-  // Domains with a recent earlier test: those runs kept a handoff (handoff.mjs: the previous
-  // findings and tested areas per host), so the start step offers to take that context along, and
-  // lets the customer read it before choosing. The newest finished run per domain is the one the
-  // worker's previousScan() picks. Context is usable for 90 days after the run, the same window as
-  // the report and the findings: an older test gives no context, so the box does not appear for it.
+  // Domains with a recent earlier test get the context block in the start step: the customer can
+  // take the context out of their previous report there (in their own browser, with the report key
+  // and passphrase or by uploading the report file) and add it to this test. A report older than 90
+  // days is gone, so no context can be taken from it and the block is not offered for it. The newest
+  // sealed report per domain within the window is the one the customer can open.
   const contextCutoff = new Date(now.getTime() - CONTEXT_RETENTION_DAYS * 24 * 60 * 60 * 1000);
-  const earlierRuns = domains.length
-    ? await prisma.run.findMany({
-      where: {
-        userId: user.id,
-        domainId: { in: domains.map((domain) => domain.id) },
-        status: { in: [...FINAL_STATUSES] },
-        OR: [{ finishedAt: { gte: contextCutoff } }, { finishedAt: null, createdAt: { gte: contextCutoff } }],
-      },
-      orderBy: [{ finishedAt: "desc" }, { createdAt: "desc" }],
-      select: { id: true, domainId: true, host: true, status: true, finishedAt: true, createdAt: true, findings: true, coverage: true },
-    })
-    : [];
+  const [earlierRuns, earlierReports] = await Promise.all([
+    domains.length
+      ? prisma.run.findMany({
+        where: {
+          userId: user.id,
+          domainId: { in: domains.map((domain) => domain.id) },
+          status: { in: [...FINAL_STATUSES] },
+          OR: [{ finishedAt: { gte: contextCutoff } }, { finishedAt: null, createdAt: { gte: contextCutoff } }],
+        },
+        orderBy: [{ finishedAt: "desc" }, { createdAt: "desc" }],
+        select: { domainId: true, finishedAt: true, createdAt: true },
+      })
+      : [],
+    domains.length
+      ? prisma.reportBundle.findMany({
+        where: {
+          createdAt: { gte: contextCutoff },
+          run: {
+            userId: user.id,
+            domainId: { in: domains.map((domain) => domain.id) },
+            status: { in: [...FINAL_STATUSES] },
+            OR: [{ finishedAt: { gte: contextCutoff } }, { finishedAt: null, createdAt: { gte: contextCutoff } }],
+          },
+        },
+        orderBy: { createdAt: "desc" },
+        select: { runId: true, createdAt: true, run: { select: { id: true, domainId: true, host: true, finishedAt: true } } },
+      })
+      : [],
+  ]);
   const latestRunByDomain = new Map<string, (typeof earlierRuns)[number]>();
   for (const run of earlierRuns) if (!latestRunByDomain.has(run.domainId)) latestRunByDomain.set(run.domainId, run);
+  const latestReportByDomain = new Map<string, (typeof earlierReports)[number]>();
+  for (const bundle of earlierReports) if (bundle.run?.domainId && !latestReportByDomain.has(bundle.run.domainId)) latestReportByDomain.set(bundle.run.domainId, bundle);
   const domainsWithContext = new Set(latestRunByDomain.keys());
   const available = availableWalletCents(wallet);
   const provider = paymentProvider();
@@ -138,41 +156,71 @@ export default async function NewAssessmentPage({
   // How far the steps are open: the package after a domain, and paying after a package.
   const reach = !chosenDomain ? 1 : askedTier ? 3 : 2;
 
-  // What the visitor can read next to the context checkbox: the earlier test's findings, tested
-  // areas and tested notes for the chosen domain (lib/prior-context.ts + the worker's
-  // Run.coverage.context). Built and translated on the server, so the panel needs no fetch and
-  // holds no cost. The counts are per domain, so every title is formatted here as well.
-  const priorPreview: PriorContextView[] = freeDomains.flatMap((domain) => {
+  // What the customer sees in the context block: the domains with a recent earlier test, and for
+  // each the newest sealed report within 90 days (if any) they can open. The browser takes the
+  // context out of the report itself (or out of the report they upload); the server never has it.
+  const reportContextTargets: ReportContextTarget[] = freeDomains.flatMap((domain) => {
     const run = latestRunByDomain.get(domain.id);
     if (!run) return [];
-    const preview = previewFromRun({ ...run, domainId: domain.id });
-    const dateLabel = f.date(run.finishedAt ?? run.createdAt);
+    const bundle = latestReportByDomain.get(domain.id);
     return [{
-      ...preview,
-      dateLabel,
-      metaText: t("priorContext.panelMeta", { date: dateLabel, host: run.host }),
-      findingsTitleText: t("priorContext.findingsTitle", { count: preview.findingsTotal }),
-      // An old run has no per-route detail: the heading then names the routes the map knew, like
-      // the summary line under it.
-      testedTitleText: t("priorContext.testedTitle", { count: preview.testedRoutes || preview.routesKnown }),
-      testedSummaryText: t("priorContext.testedSummary", { routes: preview.routesKnown, cells: preview.cellsTotal, done: preview.testedCells }),
-      testedMoreText: preview.testedRoutes > preview.tested.length
-        ? tAll("portal.run.findings.shownOf", { shown: preview.tested.length, total: preview.testedRoutes })
-        : "",
-      notesTitleText: t("priorContext.notesTitle", { count: preview.notesTotal }),
-      notesMoreText: preview.notesTotal > preview.notes.length
-        ? tAll("portal.run.findings.shownOf", { shown: preview.notes.length, total: preview.notesTotal })
-        : "",
+      domainId: domain.id,
+      host: domain.hostname,
+      report: bundle
+        ? {
+          runId: bundle.runId,
+          host: bundle.run.host,
+          finishedAt: bundle.run.finishedAt ? bundle.run.finishedAt.toISOString() : null,
+          dateLabel: f.date(bundle.run.finishedAt ?? bundle.createdAt),
+        }
+        : null,
     }];
   });
-  const priorPreviewLabels = {
+  // Placeholders are passed back as their own names ({count}, {host}, {domain}) so the client can
+  // fill them per domain and per report: t() with a template and no values would fall back to the key.
+  const reportContextLabels: ReportContextLabels = {
+    title: t("reportContext.title"),
+    note: t("reportContext.note"),
+    limit: t("priorContext.limit"),
+    keyLabel: tAll("delivery.unlock.reportKey"),
+    keyHelp: t("reportContext.keyHelp"),
+    kitLabel: tAll("delivery.unlock.kitLabel"),
+    passphraseLabel: tAll("portal.reportKey.setup.passphrase"),
+    fetch: t("reportContext.fetch"),
+    uploadLabel: t("reportContext.uploadLabel"),
+    noReport: t("reportContext.noReport"),
+    added: t("reportContext.added", { count: "{count}" }),
+    include: t("reportContext.include"),
+    remove: t("reportContext.remove"),
+    panelTitle: t("priorContext.panelTitle"),
+    findingsTitle: t("priorContext.findingsTitle", { count: "{count}" }),
+    noFindings: t("priorContext.noFindings"),
+    summaryTitle: t("reportContext.summaryTitle"),
+    adviceTitle: t("reportContext.adviceTitle"),
+    limitsTitle: t("reportContext.limitsTitle"),
+    disclaimer: t("priorContext.disclaimer"),
     view: t("priorContext.view"),
     hide: t("priorContext.hide"),
-    title: t("priorContext.panelTitle"),
-    noFindings: t("priorContext.noFindings"),
-    testedNoDetail: t("priorContext.testedNoDetail"),
-    disclaimer: t("priorContext.disclaimer"),
     close: tAll("chat.close"),
+    notOpened: tAll("delivery.unlock.notOpened"),
+    enterPassphrase: tAll("delivery.unlock.enterPassphrase"),
+    unreachable: tAll("delivery.unlock.unreachable"),
+    errors: {
+      notReport: t("reportContext.errors.notReport"),
+      wrongHost: t("reportContext.errors.wrongHost", { host: "{host}", domain: "{domain}" }),
+      tooOld: t("reportContext.errors.tooOld"),
+    },
+    crypto: {
+      unsupported: tAll("delivery.unlock.crypto.unsupported"),
+      malformedData: tAll("delivery.unlock.crypto.malformedData"),
+      malformedKey: tAll("delivery.unlock.crypto.malformedKey"),
+      wrongPassphrase: tAll("delivery.unlock.crypto.wrongPassphrase"),
+      damaged: tAll("delivery.unlock.crypto.damaged"),
+      wrongKey: tAll("delivery.unlock.crypto.wrongKey"),
+      integrity: tAll("delivery.unlock.crypto.integrity"),
+      badKit: tAll("delivery.unlock.crypto.badKit"),
+      newerKit: tAll("delivery.unlock.crypto.newerKit"),
+    },
     severity: {
       critical: tAll("home.severity.critical"),
       high: tAll("home.severity.high"),
@@ -180,7 +228,11 @@ export default async function NewAssessmentPage({
       low: tAll("home.severity.low"),
       info: tAll("home.severity.info"),
     },
-    status: { confirmed: tAll("sampleReport.status.confirmed"), suspected: tAll("sampleReport.status.suspected") },
+    status: {
+      CONFIRMED: tAll("sampleReport.status.confirmed"),
+      SUSPECTED: tAll("sampleReport.status.suspected"),
+      PARTIAL: t("reportContext.statusPartial"),
+    },
   };
 
   const notice = error ? (
@@ -413,28 +465,16 @@ export default async function NewAssessmentPage({
         </div>
       </div>
       <ReportLanguageField className="justify-between border-t border-slate-200 p-4 sm:px-5" label={t("reportLanguage")} locale={language} />
-      {/* Only for a domain with an earlier test: the next run gets that test's findings and tested
-          areas (handoff.mjs), and the visitor can read that context right here before choosing. The
-          marker tells the action the box was offered, so an unticked box reads as "start fresh" and
-          a form without the box keeps the default (context on). */}
+      {/* Only for a domain with a recent earlier test: the customer can add the context of their
+          previous report to this test, taken out of the report in their own browser (report key +
+          passphrase, or upload the report). Without that the test starts with no context. */}
       {domainsWithContext.size > 0 ? (
-        <>
-          <div
-            className="hidden border-t border-slate-200 p-4 text-[13px] leading-6 text-slate-700 group-has-[.has-prior-context:checked]:block sm:px-5"
-            data-prior-context
-          >
-            <label className="flex cursor-pointer items-start gap-3">
-              <input name="priorContext" type="checkbox" value="on" defaultChecked className="mt-0.5" />
-              <span>
-                <span className="block text-sm font-semibold text-slate-900">{t("priorContext.title")}</span>
-                <span className="mt-0.5 block text-xs leading-5 text-slate-600">{t("priorContext.note")}</span>
-                <span className="mt-0.5 block text-xs leading-5 text-slate-500">{t("priorContext.limit")}</span>
-              </span>
-            </label>
-            <PriorContextPreview items={priorPreview} labels={priorPreviewLabels} initialDomainId={chosenDomain?.id ?? ""} />
-          </div>
-          <input type="hidden" name="priorContextOffered" value="1" />
-        </>
+        <div
+          className="hidden border-t border-slate-200 p-4 text-[13px] leading-6 text-slate-700 group-has-[.has-prior-context:checked]:block sm:px-5"
+          data-prior-context
+        >
+          <ReportContextPanel targets={reportContextTargets} labels={reportContextLabels} initialDomainId={chosenDomain?.id ?? ""} />
+        </div>
       ) : null}
       <div className="border-t border-slate-200 p-4 sm:p-5">
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-700">

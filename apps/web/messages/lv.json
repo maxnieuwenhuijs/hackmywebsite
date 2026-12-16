@@ -917,7 +917,27 @@
       "askDomain": "Kuru vietni testējam?",
       "askPackage": "Kura pakete?",
       "priceShort": "Viena fiksēta cena par testu, bez PVN.",
-      "askStart": "Piekrist un sākt"
+      "askStart": "Piekrist un sākt",
+      "reportContext": {
+        "title": "Iepriekšējā ziņojuma konteksts (neobligāti)",
+        "note": "Tavs nākamais tests var saņemt iepriekšējā ziņojuma atradumus, ieteikumus un robežas. Ziņojums tiek atvērts tikai tavā pārlūkā; mēs to nevaram izlasīt un šo kontekstu neglabājam. Var izmantot tikai ziņojumu, kas nav vecāks par 90 dienām.",
+        "keyHelp": "Ievadi ziņojuma atslēgu (rk_…) vai ielādē atjaunošanas failu.",
+        "fetch": "Iegūt kontekstu no ziņojuma",
+        "uploadLabel": "Vai augšupielādē lejupielādēto ziņojumu (.html)",
+        "noReport": "Pēdējo 90 dienu laikā nav aizzīmogota ziņojuma par tavu iepriekšējo testu. Tā vietā vari augšupielādēt lejupielādētu ziņojumu.",
+        "added": "Konteksts iegūts no ziņojuma: {count} atradumi.",
+        "include": "Iekļaut šo kontekstu šajā testā",
+        "remove": "Noņemt kontekstu",
+        "summaryTitle": "Kopsavilkums no ziņojuma",
+        "adviceTitle": "Ieteikumi no ziņojuma",
+        "limitsTitle": "Ko ziņojums nepārbaudīja",
+        "statusPartial": "daļēji apstiprināts",
+        "errors": {
+          "notReport": "Šis fails nav hackmywebsite.ai ziņojums.",
+          "wrongHost": "Šis ziņojums ir par {host}, nevis par {domain}.",
+          "tooOld": "Šis ziņojums ir vecāks par 90 dienām; tā kontekstu vairs nevar izmantot."
+        }
+      }
     },
     "orders": {
       "all": "Visi novērtējumi",

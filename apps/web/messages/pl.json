@@ -917,7 +917,27 @@
       "askDomain": "Którą stronę testujemy?",
       "askPackage": "Który pakiet?",
       "priceShort": "Jedna stała cena za test, bez VAT.",
-      "askStart": "Zaakceptuj i rozpocznij"
+      "askStart": "Zaakceptuj i rozpocznij",
+      "reportContext": {
+        "title": "Kontekst z poprzedniego raportu (opcjonalnie)",
+        "note": "Następny test może otrzymać ustalenia, zalecenia i ograniczenia z poprzedniego raportu. Raport jest otwierany tylko w Twojej przeglądarce; nie możemy go odczytać i nie przechowujemy tego kontekstu. Użyć można tylko raportu nie starszego niż 90 dni.",
+        "keyHelp": "Wpisz klucz raportu (rk_…) lub wczytaj plik odzyskiwania.",
+        "fetch": "Pobierz kontekst z raportu",
+        "uploadLabel": "Albo prześlij raport, który pobrałeś (.html)",
+        "noReport": "Brak zapieczętowanego raportu z poprzedniego testu w ciągu 90 dni. Możesz przesłać pobrany raport.",
+        "added": "Pobrano kontekst z raportu: {count} ustaleń.",
+        "include": "Uwzględnij ten kontekst w tym teście",
+        "remove": "Usuń kontekst",
+        "summaryTitle": "Podsumowanie z raportu",
+        "adviceTitle": "Zalecenia z raportu",
+        "limitsTitle": "Czego raport nie testował",
+        "statusPartial": "częściowo potwierdzone",
+        "errors": {
+          "notReport": "Ten plik nie jest raportem hackmywebsite.ai.",
+          "wrongHost": "Ten raport dotyczy {host}, a nie {domain}.",
+          "tooOld": "Ten raport ma ponad 90 dni; jego kontekstu nie można już użyć."
+        }
+      }
     },
     "orders": {
       "all": "Wszystkie testy",

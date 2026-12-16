@@ -917,7 +917,27 @@
       "askDomain": "Hangi siteyi test edelim?",
       "askPackage": "Hangi paket?",
       "priceShort": "Test başına tek bir sabit fiyat, KDV hariç.",
-      "askStart": "Kabul et ve başlat"
+      "askStart": "Kabul et ve başlat",
+      "reportContext": {
+        "title": "Önceki raporunuzun bağlamı (isteğe bağlı)",
+        "note": "Bir sonraki testiniz önceki raporunuzun bulgularını, önerilerini ve sınırlarını alabilir. Rapor yalnızca tarayıcınızda açılır; biz okuyamayız ve bu bağlamı saklamayız. Yalnızca en fazla 90 günlük bir rapor kullanılabilir.",
+        "keyHelp": "Rapor anahtarınızı (rk_…) girin veya kurtarma dosyanızı yükleyin.",
+        "fetch": "Rapordan bağlam al",
+        "uploadLabel": "Veya indirdiğiniz raporu yükleyin (.html)",
+        "noReport": "Son 90 gün içinde önceki testinize ait mühürlü bir rapor yok. Bunun yerine indirilmiş bir rapor yükleyebilirsiniz.",
+        "added": "Rapordan bağlam alındı: {count} bulgu.",
+        "include": "Bu bağlamı bu teste dahil et",
+        "remove": "Bağlamı kaldır",
+        "summaryTitle": "Rapordan özet",
+        "adviceTitle": "Rapordan öneriler",
+        "limitsTitle": "Raporun test etmedikleri",
+        "statusPartial": "kısmen doğrulandı",
+        "errors": {
+          "notReport": "Bu dosya bir hackmywebsite.ai raporu değil.",
+          "wrongHost": "Bu rapor {host} hakkında, {domain} hakkında değil.",
+          "tooOld": "Bu rapor 90 günden eski; bağlamı artık kullanılamaz."
+        }
+      }
     },
     "orders": {
       "all": "Tüm testler",
