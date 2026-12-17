@@ -18,11 +18,11 @@ aggressive in coverage, not reckless in action. The safety rail is unchanged:
 
 | Setting | Value |
 |---|---|
-| rounds | 8 |
+| rounds | 32 (a safety valve: a run stops when exploration has spent its share or no lane has work left) |
 | retries per lane | 5 |
 | retry slice | 0.65 of the lane share (floor $0.12) |
 | first attempt | lane share of the exploration 85% (floor $0.15) |
-| agent cap | 64, scaled as `min(64, max(16, ceil(budget * 2)))` |
+| agent cap | 256, scaled as `min(256, max(16, ceil(budget * 3)))` |
 | concurrency | 10, scaled as `min(10, max(4, ceil(budget / 3)))` |
 | budget stop | 99.5% |
 | stall timeout | 12 minutes |
@@ -43,8 +43,8 @@ and turns them into the shortest end-to-end story: enter, escalate, read, pivot,
 and state what a real attacker would take.
 
 `capacityFor(budget)` is exported and returns the exact settings for a budget.
-For a $5 run: concurrency 4, agent cap 16, 8 rounds, 5 retries, 99.5% stop.
-At $20: 7 concurrent agents and 40 attempts. At $500: 10 concurrent and 64
+For a $5 run: concurrency 4, agent cap 16, 32 rounds, 5 retries, 99.5% stop.
+At $20: 7 concurrent agents and 60 attempts. At $500: 10 concurrent and 256
 attempts, the hard caps.
 
 ## Real-goal prompt
@@ -110,7 +110,7 @@ The technical evidence remains in the finding cards and the Testbewijs section.
 ## Verification
 
 - `node --check swarm.mjs`, `dossier.mjs` and `report_kit_build.mjs` pass.
-- `node overseer-selftest.mjs` reports `87 passed, 0 failed` for the Overseer, roster-tier and capacity contract.
+- `node overseer-selftest.mjs` reports `0 failed` for the Overseer, roster-tier and capacity contract; `node swarm-gate-selftest.mjs` does the same for the schedule of the gate passes over whole runs.
 - `capacityFor(5)` returns concurrency 4, agent cap 16, 8 rounds, 5 retries, 0.65 retry slice, 0.995 stop.
 - `selectRoster()` returns the three-lane core roster below $8, eight lanes from $8, and the full ten lanes only on aggressive runs from $18; it never returns the Overseer.
 - `dossier.mjs post` and `read` work.

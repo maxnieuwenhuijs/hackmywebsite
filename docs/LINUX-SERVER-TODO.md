@@ -98,7 +98,7 @@ and verifies them. The rest of this section stays as the manual reference.
 - [ ] Install DeepSeek Harness CLI
 - [ ] Confirm the checkout contains `verify_claims.mjs`, `overseer-selftest.mjs`, `swarm.mjs`, `report_ai.mjs`, `advisor.mjs`, `report_kit_build.mjs` and `report-kit/bundle.mjs`
 - [ ] Run `node --check` on all scan/report scripts
-- [ ] Run `node overseer-selftest.mjs` and expect 87 passed / 0 failed
+- [ ] Run `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` and expect 0 failed
 
 Commands:
 
@@ -156,7 +156,7 @@ HMW_RUNS_DIR=/home/hmw/runs
 - [ ] Check out the intended release commit
 - [ ] Run `node --check` on the worker and report scripts
 - [ ] Confirm `verify_claims.mjs`, `overseer-selftest.mjs`, `swarm.mjs` and the report pipeline scripts are present and executable
-- [ ] Run `node overseer-selftest.mjs` (expect 87 passed / 0 failed)
+- [ ] Run `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` (expect 0 failed)
 - [ ] Run the two-gate report pipeline on a fixture scan (`evidence_build -> verify_claims -> report_ai -> verify_claims --copy --lang -> advisor -> report_kit_build -> bundle`)
 - [ ] Confirm a blocked fixture fails the copy phase and the builder refuses without `--force`
 - [ ] Install only the dependencies required by the worker
@@ -205,7 +205,7 @@ curl -fsS https://ifconfig.me
 - [ ] Confirm heartbeat and cancellation
 - [ ] Confirm encrypted upload
 - [ ] Confirm the portal decrypts the uploaded report
-- [ ] `node overseer-selftest.mjs` on Linux → 87 passed / 0 failed
+- [ ] `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` on Linux → 0 failed
 - [ ] Fixture scan: claims phase writes `verification.json`; copy phase blocks an overclaiming fixture (exit 1) and passes a clean one (exit 0)
 - [ ] Builder refuses without a fresh passing copy audit; with an internal `--force` rebuild the report contains no unearned `HMW{...}`
 - [ ] Full report pipeline runs in the Linux worker in the documented order

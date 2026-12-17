@@ -187,7 +187,7 @@ Money flow:
   - $1,000-$4,999: 1-3 business days (scheduled)
   - $5,000+: custom, up to 5-10 business days in waves
 - One active run per worker initially; later 2-3 workers. Deep runs (>=$250) can be scheduled outside peak so they do not block small tickets; state this in the wizard.
-- Big-budget scaling and persistence (updated 2026-11-13, see section 17): ten specialist lanes (mapper, frontend, api, cloud, authz, session, injector, logic, exploiter, chain) plus the in-run **Overseer** final gate; budget-aware roster tiers (`selectRoster`, core 3 < $8, standard 8, full 10 on aggressive >= $18); dynamic budget shares = weight / sum(active weights) of the 85% exploration budget, with 15% reserved for the Overseer; `max_agents = min(64, max(16, ceil(internalBudget * 2)))`; up to 8 rounds, up to 5 fresh-angle retries per role, retry slice 0.65, concurrency `min(10, max(4, ceil(internalBudget / 3)))`, 85% exploration cap, 99.5% budget guard, resumable waves, checkpointing, per-agent survival rule, 7-day wall-clock cap, daily progress email. Retries cover clean, no-report and test-failed outcomes. Each mode gets a `capacityFor(budget)` and `selectRoster(...)` unit test. The swarm also writes a short human dossier (`dossier.jsonl`) plus `overseer.json` and the Overseer's dossier verdicts for the report.
+- Big-budget scaling and persistence (updated 2026-11-13, see section 17): ten specialist lanes (mapper, frontend, api, cloud, authz, session, injector, logic, exploiter, chain) plus the in-run **Overseer** final gate; budget-aware roster tiers (`selectRoster`, core 3 < $8, standard 8, full 10 on aggressive >= $18); dynamic budget shares = weight / sum(active weights) of the 85% exploration budget, with 15% reserved for the Overseer; `max_agents = min(256, max(16, ceil(internalBudget * 3)))`; up to 32 rounds, up to 5 fresh-angle retries per role, retry slice 0.65, concurrency `min(10, max(4, ceil(internalBudget / 3)))`, 85% exploration cap, 99.5% budget guard, resumable waves, checkpointing, per-agent survival rule, 7-day wall-clock cap, daily progress email. Retries cover clean, no-report and test-failed outcomes. Each mode gets a `capacityFor(budget)` and `selectRoster(...)` unit test. The swarm also writes a short human dossier (`dossier.jsonl`) plus `overseer.json` and the Overseer's dossier verdicts for the report.
 - Report publication is gated twice: the in-run Overseer must re-prove/partially confirm every finding (rejected claims are removed), then the deterministic `verify_claims.mjs` claims + copy audit must pass before `report_kit_build.mjs` will publish. See section 17 for the full contract.
 - Notifications: queued (position + window), started, 50%, completed/partial/failed, report ready, credit expiry, refund settled.
 
@@ -228,7 +228,7 @@ Full contract in `docs/REPORT-DELIVERY.md`. Summary:
 - Windows worker: service auto-start after reboot, heartbeat, lease expiry, cancel, target policy, ciphertext-only upload, plaintext deletion, disk cleanup.
 - Cost test: one cheap real scan; ledger vs provider usage within 1%; `cost.json` matches; no internal fields in customer responses.
 - Isolation test: prompt-injected fixture tries to read the API key/write outside workspace; must fail.
-- Overseer gate (section 17): every active lane prompt contains the proof law and `proofLevel` requirement; a synthetic Overseer report keeps PROVEN→CONFIRMED and PARTIAL→SUSPECTED, removes REJECTED/unaudited, penalises/terminates agents, writes `overseer.json`, preserves report fields and renumbers ids (`node overseer-selftest.mjs` = 87/0).
+- Overseer gate (section 17): every active lane prompt contains the proof law and `proofLevel` requirement; a synthetic Overseer report keeps PROVEN→CONFIRMED and PARTIAL→SUSPECTED, removes REJECTED/unaudited, penalises/terminates agents, writes `overseer.json`, preserves report fields and renumbers ids (`node overseer-selftest.mjs` = 0 failed).
 - Verification gate (section 17): claims phase on a real scan marks the receipt finding partial, finds all 39 agent-written flags unearned and detects earned lab flags; copy phase blocks confirmed status where only partial evidence exists, unknown status, unhedged affect claims, flags in copy; negation/hedge probes pass; builder fails closed on stale/missing `publishable` and masks unearned flags in content.
 - Ten-lane roster and capacity: `selectRoster` tiers for $5/$10/$20 and aggressive/non-aggressive/recon, effective exploration shares sum to 0.85, `capacityFor($20)=7/40` and `capacityFor($500)=10/64`; report pipeline order enforced on a Linux fixture.
 
@@ -405,7 +405,7 @@ This supersedes the original Windows-only assumption in section 14, item 10 and 
 
 - full swarm test (see section 17: ten specialist lanes plus the Overseer, not the old five roles)
 - the two-gate report pipeline in the same order as `server.mjs`: `evidence_build -> verify_claims -> report_ai -> verify_claims --copy --lang -> advisor -> report_kit_build -> bundle`
-- `node overseer-selftest.mjs` (87/0) and `node --check` on all report scripts on the worker checkout
+- `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` (0 failed) and `node --check` on all report scripts on the worker checkout
 - Chromium and nuclei
 - controlled lab scan, including a full-tier (10-lane) run and a gate-refusal/gate-pass fixture
 - cost calibration for the dynamic roster tiers (85% exploration / 15% Overseer reserve)
@@ -509,7 +509,7 @@ This section records the post-16.x change set and the Linux worker build implica
 - **Overseer gate.** A firm proof law is in every agent prompt (raw request+response only; client code, board notes, own report JSON and self-written `HMW{...}` flags are not proof; access is not impact). The Overseer independently re-proves high/critical claims and returns PROVEN / PARTIAL / REJECTED. Rejected and unaudited findings are removed from `findings.json` and archived in `overseer.json`; fabricating agents are penalised and terminated, not retried.
 - **Deterministic second opinion.** `verify_claims.mjs` runs a claims phase (raw evidence vs claim; earned vs unearned flags; independent-agent/double-opinion check; recommended status) and a blocking copy phase (status may not exceed what was proven; partial claims need `status_note` and real hedging; negation-aware; unknown status blocks; flags in copy audited).
 - **Report pipeline gates.** `report_ai.mjs` refuses to run without `verification.json` and must follow the recommended statuses. `report_kit_build.mjs` refuses to publish without a passing, fresh copy-phase audit, fails closed when `publishable` is missing or the content changed after the audit, renders only target-returned flags, hides `Testbewijs`, and masks unearned flags in evidence and in generated content.
-- **Tests.** `node overseer-selftest.mjs` = 87 passed / 0 failed; deterministic verifier and copy-audit probes pass; gate refusal/pass paths are covered on synthetic scans.
+- **Tests.** `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` = 0 failed; deterministic verifier and copy-audit probes pass; gate refusal/pass paths are covered on synthetic scans.
 
 ### 17.2 Ten-lane roster, tiers and budget model
 
@@ -525,13 +525,13 @@ Weights (sum 133): mapper 14, frontend 10, api 12, cloud 9, authz 22, session 12
 | aggressive, `$8 - $17.99` | standard 8 |
 | aggressive, `>= $18` | full 10: standard 8 + exploiter, chain |
 
-Budget split: exploration gets 85% of the run budget, divided as `weight / sum(active weights)`; per-agent slice = `max($0.15, budget * 0.85 * share)`; retries are `0.65x` with a `$0.12` floor. Capacity: `maxConcurrent = min(10, max(4, ceil(budget / 3)))`, `agentCap = min(64, max(16, ceil(budget * 2)))`. Examples: $20 → 7 concurrent / 40 attempts / full tier; $500 → 10 / 64 / full tier; $5 → 4 / 16 / core tier.
+Budget split: exploration gets 85% of the run budget, divided as `weight / sum(active weights)`; per-agent slice = `max($0.15, budget * 0.85 * share)`; retries are `0.65x` with a `$0.12` floor. Capacity: `maxConcurrent = min(10, max(4, ceil(budget / 3)))`, `agentCap = min(256, max(16, ceil(budget * 3)))`. Examples: $20 → 7 concurrent / 60 attempts / full tier; $500 → 10 / 256 / full tier; $5 → 4 / 16 / core tier.
 
 The same total exploration spend buys breadth instead of depth: more lanes on the same budget means a smaller slice per lane. That trade-off is deliberate and must stay visible in customer-facing expectations.
 
 ### 17.3 In-run Overseer contract
 
-- Runs outside the concurrent queue, once mid-run (after round 2 when findings exist) and once as the final gate before COMPLETE; skipped only when there are no findings.
+- Runs outside the concurrent queue: a mid-run audit after round 2 when findings exist and the swarm goes on (and again after a round that leaves four or more claims waiting), and the final gate before COMPLETE, which goes on in up to two fresh passes when a pass is cut off; skipped only when there are no findings. See `docs/OVERSEER.md`.
 - Output contract: `overseer.verdicts[]` (findingId/title, PROVEN|PARTIAL|REJECTED, why, raw reproduced excerpt) and `overseer.penalties[]` (agent, reason, terminate).
 - `findings.json` after the final pass contains only Overseer-approved findings: PROVEN → `CONFIRMED`, PARTIAL → `SUSPECTED`, each with `overseer:{verdict,why,reproduced}`. REJECTED and unaudited findings are archived in `overseer.json` and never reach the writer or verifier.
 - `scan.json` records `state.overseer` (+ `rosterTier`, `rosterWeights`, `activeRoles`), so the portal can show tier, verdict counts and penalties.
@@ -569,7 +569,7 @@ evidence_build.mjs
 Add these to `docs/LINUX-SERVER-TODO.md` section 11 and the worker acceptance:
 
 - [ ] `node --check swarm.mjs verify_claims.mjs report_ai.mjs report_kit_build.mjs server.mjs` on the worker checkout.
-- [ ] `node overseer-selftest.mjs` → 87 passed, 0 failed on Linux.
+- [ ] `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` → 0 failed on Linux.
 - [ ] `verify_claims.mjs` claims + copy phases on a fixture scan: blocked content → exit 1; clean content → exit 0.
 - [ ] `report_kit_build.mjs` refuses without a fresh passing copy audit and with `--force` only for an internal rebuild; no unearned `HMW{...}` appears in the built report.
 - [ ] Full ten-lane swarm against the controlled lab target; confirm roster tier, `overseer.json`, PROVEN/PARTIAL/REJECTED counts, penalties/termination and dossier verdicts.

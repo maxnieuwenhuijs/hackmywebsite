@@ -110,6 +110,7 @@ Important boundaries:
 | `runner.mjs` | single-agent scan runner |
 | `swarm.mjs` | multi-agent scan runner |
 | `overseer-selftest.mjs` | deterministic self-test for the Overseer gate |
+| `swarm-gate-selftest.mjs` | whole swarm runs on a stand-in for DSH: the schedule of the gate passes |
 | `dsh-runtime.mjs` | Windows desktop or Linux DSH launcher |
 | `report_ai.mjs` | DeepSeek report copy generator |
 | `verify_claims.mjs` | report claim verifier and publish gate |
@@ -467,7 +468,7 @@ Budget shares are dynamic:
 - retry slice: `max($0.12, 0.65 * budget * share)`
 - the Overseer keeps the other 15% for its gate passes, so more lanes mean smaller slices, not more total exploration spend
 
-Capacity also scales with the budget: up to 10 agents run concurrently and a run can use up to 64 agent attempts (`capacityFor()`). Concurrency is `min(10, max(4, ceil(budget / 3)))`; the agent cap is `min(64, max(16, ceil(budget * 2)))`. For example $20 gives 7 concurrent agents and 40 attempts; $500 gives 10 and 64.
+Capacity also scales with the budget: up to 10 agents run concurrently and a run can use up to 256 agent attempts (`capacityFor()`). Concurrency is `min(10, max(4, ceil(budget / 3)))`; the agent cap is `min(256, max(16, ceil(budget * 3)))`: three attempts per dollar, so the exploration budget and not the cap decides when a run stops. For example $20 gives 7 concurrent agents and 60 attempts; $500 gives 10 and 256. A run has at most 32 rounds; that is a safety valve too.
 
 **More agents, same budget.** Adding lanes widens coverage but does not buy extra money: the 85% exploration budget is shared by weight, so on a full ten-lane run the authz lane gets about 14.1% of the budget, mapper 8.9% and chain 5.1%, while the same $20 with the core three-lane roster gives authz about 36%. Small budgets use fewer lanes on purpose; a bigger budget buys both more lanes and more depth.
 
@@ -674,13 +675,17 @@ Verdicts:
 | `PROVEN` | kept; status `CONFIRMED`; `finding.overseer = {verdict, why, reproduced}` |
 | `PARTIAL` | kept; status `SUSPECTED`; the missing step is named |
 | `REJECTED` | removed and archived in `overseer.json` |
-| no verdict | unaudited: removed and archived in `overseer.json` |
+| `DUPLICATE` of another finding | removed and folded into the primary finding |
+| no verdict in this pass | the verdict an earlier pass gave stands while the claim and its evidence are unchanged; otherwise the finding waits for the next pass |
+| no verdict when the final gate closes | unaudited: removed and archived in `overseer.json`; the run records how many and how severe (`state.overseer.unjudgedRemoved`) |
 
 Budget and schedule:
 
 - the Overseer holds 0.15 of the budget; exploration is hard-capped at 0.85 and split over the active lanes by weight (`weight / sum(active weights) * 0.85`); the Overseer's display weight 15 is not part of that split
-- mid-run pass after round 2 when there are findings and budget left; it may use up to 40% of the reserve
-- mandatory final pass before `COMPLETE` when there are findings; skipped when there are none
+- the gate is given the claims that wait for a verdict by severity, the most severe first, so a pass that is cut off has judged the top of the list
+- mid-run audit after round 2 (or the first later round with claims) when the swarm goes on, and again after any round that leaves four or more claims waiting; all mid-run audits together may use up to 40% of the reserve
+- mandatory final gate before `COMPLETE` when there are findings; skipped when there are none. A final pass that is cut off is followed by up to two fresh passes over what is left, inside the budget. When every claim already has a standing verdict the gate closes without another pass
+- a claim is reproduced once: a verdict stands for later passes while the claim and its evidence do not change (the gate ledger, kept in the memory of the swarm process and never read from the scan directory)
 - the Overseer is always read-only: safe probe requests only, no state changes, no writes and never real customer records
 
 Penalties and termination:
@@ -693,8 +698,8 @@ Penalties and termination:
 Output and state:
 
 - `overseer.json` holds `version`, `scanId`, `runs[]`, cumulative `verdicts`, `penalties`, `terminated` and `lastAt`; rejected and unaudited findings are archived here, never in `findings.json`
-- `scan.json.state.overseer`: `runs`, `verdicts {proven, partial, rejected, unaudited}`, `penalties`, `terminated`, `lastAt`, `lastPass`, `failed`, `failedReason`
-- additional `scan.json` state: `penalizedRoles`, `rosterTier`, `exploreRoster`, `rosterWeights`, `activeRoles`, `overseerReserveFraction`; totals also appear in `state.persistence.overseerPasses`, `overseerVerdicts`, `overseerTerminated`, `overseerReserveUsd`, `exploreCapUsd`, `rosterTier`, `activeRoles` and `rosterWeights`
+- `scan.json.state.overseer`: `runs`, `verdicts {proven, partial, rejected, unaudited, duplicate, carried}`, `penalties`, `terminated`, `lastAt`, `lastPass`, `failed`, `failedReason`, `open` (claims still waiting for a verdict) and, when the final gate closed on claims nobody judged, `unjudgedRemoved {total, highOrCritical}`
+- additional `scan.json` state: `penalizedRoles`, `rosterTier`, `exploreRoster`, `rosterWeights`, `activeRoles`, `overseerReserveFraction`; totals also appear in `state.persistence.overseerPasses`, `overseerMidRunPasses`, `overseerFinalPasses`, `overseerVerdicts`, `overseerUnjudgedRemoved`, `overseerTerminated`, `overseerReserveUsd`, `exploreCapUsd`, `rosterTier`, `activeRoles` and `rosterWeights`
 - a failed or empty gate report keeps the findings and sets `state.overseer.failed`; the deterministic `verify_claims.mjs` gate is then the only gate
 - an all-rejected run leaves `findings.json` empty; `report_ai.mjs` accepts a verified zero-findings scan so a clean report is still possible
 - the report "Tweede mening" block shows an `Overseer (eindcontrole)` line (proven, partial, rejected, unaudited, terminated) when `scan.json` has `state.overseer`; a failed gate shows `geen eindcontrole` in red
@@ -705,9 +710,10 @@ Self-test:
 ```powershell
 node --check swarm.mjs
 node overseer-selftest.mjs
+node swarm-gate-selftest.mjs
 ```
 
-Expected: `overseer-selftest: 87 passed, 0 failed`. Full reference: `docs/OVERSEER.md`.
+Expected: both end with `0 failed`. The first holds what one gate pass does to `findings.json`; the second runs whole swarm engagements on a stand-in for DSH and holds when the passes run and what is left at the end. Full reference: `docs/OVERSEER.md`.
 
 ## 8. Admin area
 
@@ -916,7 +922,8 @@ The ten-lane swarm and the two-gate report pipeline are documented in section 7.
 ```bash
 export DEEPSEEK_API_KEY=...
 node scripts/linux-dsh-smoke.mjs
-node overseer-selftest.mjs   # expect 87 passed / 0 failed
+node overseer-selftest.mjs   # expect 0 failed
+node swarm-gate-selftest.mjs # expect 0 failed
 ```
 
 Expected output includes:
@@ -1314,9 +1321,10 @@ Overseer gate smoke:
 ```powershell
 node --check swarm.mjs
 node overseer-selftest.mjs
+node swarm-gate-selftest.mjs
 ```
 
-Expected: `overseer-selftest: 87 passed, 0 failed`.
+Expected: both end with `0 failed`.
 
 Production container:
 

@@ -332,7 +332,7 @@ The portal tests were written on 2026-12-02 and live in `apps/web/tests` (see it
 - [x] Playwright E2E: sign in, top up, verify, queue, complete, deliver, decrypt. One spec per area (`tests/e2e/mail-signin`, `money-wallet`, `verify-domains`, `runs-customer`, `sealed-delivery`) and the whole journey in `tests/e2e/customer-journey.spec.mjs` (20 steps, from sign-up by magic link to the settled wallet, plus the unhappy paths). The staff side has its own story in `tests/e2e/admin-journey.spec.mjs`.
 - [ ] Authorization tests for every customer and admin route. Done for every admin route (`tests/api/admin-access.test.mjs`). The customer routes are tested per area, not from one list of all routes.
 - [x] Worker API contract tests. `tests/api/runs-worker-api.test.mjs`, with `runs-queue`, `runs-recovery`, `runs-stop` and `runs-gates` for the lifecycle.
-- [ ] `node overseer-selftest.mjs` (87/0) and `node --check` on all scan/report scripts in CI and on the worker checkout.
+- [ ] `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` (0 failed) and `node --check` on all scan/report scripts in CI and on the worker checkout.
 - [ ] Two-gate fixture: copy-blocked content exits 1, clean content exits 0, builder refuses without `--force`, and no unearned `HMW{...}` appears in the built report.
 - [ ] Roster-tier and capacity tests (core/standard/full across $5/$10/$20/$500) plus dynamic share sums.
 - [ ] Content masking test: an injected unearned HMW flag never appears in a customer report.

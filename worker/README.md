@@ -9,7 +9,7 @@
 | Variable | Meaning |
 |---|---|
 | `HMW_SCAN_ADAPTER` | `swarm` (default, real) or `mock` |
-| `HMW_SCAN_ENGINE` | `agent` (default: one DSH agent via `runner.mjs`) or `swarm` (the swarm via `swarm.mjs`: six read-only lanes for a Quick scan, eight for a Pentest, plus the in-run Overseer; the roster follows the run's mode and the budget, see below) |
+| `HMW_SCAN_ENGINE` | `swarm` (default: the swarm via `swarm.mjs`: six read-only lanes for a Quick scan, eight for a Pentest, plus the in-run Overseer; the roster follows the run's mode and the budget, see below) or `agent` (one DSH agent via `runner.mjs`, without lanes and without the Overseer: development only, and only when asked for by name; an unset or unknown value runs the swarm) |
 | `HMW_REPORT_LANG` | report language when the run carries none (default `en`) |
 | `DSH_HOME` | the DSH home with the profiles and `.credentials.yaml` (default `%USERPROFILE%\.dsh`) |
 | `ORCAROUTER_API_KEY` | the OrcaRouter key; normally stored in `~/.dsh/.credentials.yaml`, not exported. It is what enables the Orca models below |

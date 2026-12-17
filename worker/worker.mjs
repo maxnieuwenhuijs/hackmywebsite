@@ -5,10 +5,10 @@
 // This file is intentionally standalone: no database, no Next.js imports and no
 // customer secrets. The scan itself runs through an adapter:
 //   - HMW_SCAN_ADAPTER=swarm (default): the real scan. `scan-adapter.mjs` drives the
-//     repo's DSH engine (one agent via runner.mjs, or the ten-lane swarm via swarm.mjs
-//     with HMW_SCAN_ENGINE=swarm), meters real tokens and enforces the budget; the report
-//     is built by the gated pipeline in `report-pipeline.mjs` and only leaves this worker
-//     when that pipeline publishes.
+//     repo's DSH engine (the swarm with its Overseer via swarm.mjs, the default; or one
+//     agent via runner.mjs with HMW_SCAN_ENGINE=agent, for development), meters real
+//     tokens and enforces the budget; the report is built by the gated pipeline in
+//     `report-pipeline.mjs` and only leaves this worker when that pipeline publishes.
 //   - HMW_SCAN_ADAPTER=mock: the old hard-coded scan. It sends no traffic and invents its
 //     cost, and exists for local demos and a portal test without the DSH runtime.
 // The adapter must honour the same signals:
@@ -80,12 +80,14 @@ const PROXY_SKIP_HOSTS = ["localhost", "127.0.0.1", "::1", "api.orcarouter.ai", 
 const SCAN_ADAPTER = (process.env.HMW_SCAN_ADAPTER || "swarm").trim().toLowerCase() === "mock" ? "mock" : "swarm";
 
 /**
- * Which engine the adapter drives. `agent` starts one DSH agent through `runner.mjs` (the runner's
- * own coverage goal decides `coverage.complete`); `swarm` starts the ten-lane swarm with the in-run
- * Overseer through `swarm.mjs`. Both meter real tokens, enforce the budget and share the runner's
- * bus and scan files; the swarm is the production promise, the single agent the cheaper first test.
+ * Which engine the adapter drives. `swarm` (the default) starts the swarm with the in-run Overseer
+ * through `swarm.mjs`: that is the product, so a worker whose environment says nothing, or says
+ * something it does not know, runs the swarm and never falls back to less. `agent` starts one DSH
+ * agent through `runner.mjs` (the runner's own coverage goal decides `coverage.complete`): no lanes
+ * and no Overseer, for development only, and it has to be asked for by name. Both meter real
+ * tokens, enforce the budget and share the runner's bus and scan files.
  */
-const SCAN_ENGINE = (process.env.HMW_SCAN_ENGINE || "agent").trim().toLowerCase() === "swarm" ? "swarm" : "agent";
+const SCAN_ENGINE = (process.env.HMW_SCAN_ENGINE || "swarm").trim().toLowerCase() === "agent" ? "agent" : "swarm";
 
 /** The report language when the run did not ask for one (the run carries the customer's locale). */
 const REPORT_LANG = (process.env.HMW_REPORT_LANG || "en").trim().toLowerCase().replace(/[^a-z]/g, "").slice(0, 5) || "en";
@@ -415,10 +417,10 @@ async function stopEgressProxy(proxy) {
 }
 
 /**
- * The engine the adapter drives. Only the runner is imported for its bus and its readers; with
- * `HMW_SCAN_ENGINE=swarm` the start/stop calls go to the swarm (its roster depends on the run's
- * mode: six read-only lanes for a Quick scan, eight for a Pentest), which writes the same scan
- * files and emits on the same bus.
+ * The engine the adapter drives. Only the runner is imported for its bus and its readers; unless
+ * `HMW_SCAN_ENGINE=agent` asks for the single agent, the start/stop calls go to the swarm (its
+ * roster depends on the run's mode: six read-only lanes for a Quick scan, eight for a Pentest),
+ * which writes the same scan files and emits on the same bus.
  */
 async function loadScanEngine() {
   const runner = await import("../runner.mjs");
@@ -724,6 +726,8 @@ if (SCAN_ADAPTER !== "mock") {
   try {
     await loadScanEngine();
     log("scan engine loaded", { engine: SCAN_ENGINE });
+    // The single agent is not the product: say so where an operator who set it by mistake reads it.
+    if (SCAN_ENGINE === "agent") log("HMW_SCAN_ENGINE=agent: runs go to ONE agent, without the lanes and without the Overseer. Development only.");
   } catch (error) {
     // Nothing is lost by going on: the run that needs the engine tries again and fails as it did before.
     log("scan engine does not load, a run will fail on it", { engine: SCAN_ENGINE, error: error instanceof Error ? error.message : String(error) });
