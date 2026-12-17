@@ -1333,6 +1333,18 @@
       "download": "Descargar"
     }
   },
+  "reportZip": {
+    "title": "¿Qué hay en esta carpeta?",
+    "browserTitle": "Abre el informe en tu navegador",
+    "browserText": "El informe completo. Puedes hacer clic, filtrar y ver el mapa de riesgos. Es la mejor forma de leerlo.",
+    "pdfTitle": "El informe en PDF",
+    "pdfText": "El mismo informe como documento. Práctico para imprimir, enviar o guardar.",
+    "dataTitle": "Tus datos",
+    "dataText": "Datos sobre esta descarga: el sitio web, la fecha y una huella del informe. Son tuyos, así que guárdalos en un lugar seguro. No hace falta abrirlos.",
+    "safe": "No podemos leer este informe. Se abrió en tu propio navegador, con tu propia clave.",
+    "care": "En tu ordenador estos archivos ya no están bloqueados. Compártelos solo con las personas que arreglan tu sitio web.",
+    "help": "¿Preguntas? Escribe a {email}."
+  },
   "home": {
     "promises": {
       "permission": {

@@ -1333,6 +1333,18 @@
       "download": "Ladda ner"
     }
   },
+  "reportZip": {
+    "title": "Vad finns i den här mappen?",
+    "browserTitle": "Öppna rapporten i din webbläsare",
+    "browserText": "Hela rapporten. Du kan klicka, filtrera och se riskkartan. Så läser du den bäst.",
+    "pdfTitle": "Rapporten som PDF",
+    "pdfText": "Samma rapport som dokument. Praktiskt att skriva ut, skicka eller spara.",
+    "dataTitle": "Dina data",
+    "dataText": "Fakta om den här nedladdningen: webbplatsen, datumet och ett fingeravtryck av rapporten. De är dina, så förvara dem säkert. Du behöver inte öppna dem.",
+    "safe": "Vi kan inte läsa den här rapporten. Den öppnades i din egen webbläsare, med din egen nyckel.",
+    "care": "På din dator är de här filerna inte längre låsta. Dela dem bara med dem som lagar din webbplats.",
+    "help": "Frågor? Skriv till {email}."
+  },
   "home": {
     "promises": {
       "permission": {

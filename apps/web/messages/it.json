@@ -1333,6 +1333,18 @@
       "download": "Scarica"
     }
   },
+  "reportZip": {
+    "title": "Cosa c’è in questa cartella?",
+    "browserTitle": "Apri il report nel tuo browser",
+    "browserText": "Il report completo. Puoi fare clic, filtrare e vedere la mappa dei rischi. È il modo migliore per leggerlo.",
+    "pdfTitle": "Il report in PDF",
+    "pdfText": "Lo stesso report come documento. Comodo da stampare, inviare o conservare.",
+    "dataTitle": "I tuoi dati",
+    "dataText": "Informazioni su questo download: il sito, la data e un’impronta del report. Sono tuoi, quindi conservali in un luogo sicuro. Non serve aprirli.",
+    "safe": "Non possiamo leggere questo report. È stato aperto nel tuo browser, con la tua chiave.",
+    "care": "Sul tuo computer questi file non sono più bloccati. Condividili solo con le persone che sistemano il tuo sito.",
+    "help": "Domande? Scrivi a {email}."
+  },
   "home": {
     "promises": {
       "permission": {

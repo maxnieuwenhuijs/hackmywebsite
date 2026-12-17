@@ -1333,6 +1333,18 @@
       "download": "Laadi alla"
     }
   },
+  "reportZip": {
+    "title": "Mis selles kaustas on?",
+    "browserTitle": "Avage aruanne oma brauseris",
+    "browserText": "Täielik aruanne. Saate klõpsata, filtreerida ja vaadata riskikaarti. Nii on seda kõige parem lugeda.",
+    "pdfTitle": "Aruanne PDF-ina",
+    "pdfText": "Sama aruanne dokumendina. Mugav printida, saata või alles hoida.",
+    "dataTitle": "Teie andmed",
+    "dataText": "Faktid selle allalaadimise kohta: veebisait, kuupäev ja aruande sõrmejälg. Need on teie omad, seega hoidke neid kindlas kohas. Neid ei pea avama.",
+    "safe": "Meie seda aruannet lugeda ei saa. See avati teie enda brauseris, teie enda võtmega.",
+    "care": "Teie arvutis ei ole need failid enam lukus. Jagage neid ainult inimestega, kes teie veebisaiti parandavad.",
+    "help": "Küsimusi? Kirjutage aadressile {email}."
+  },
   "home": {
     "promises": {
       "permission": {

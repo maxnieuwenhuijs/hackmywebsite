@@ -1333,6 +1333,18 @@
       "download": "Downloaden"
     }
   },
+  "reportZip": {
+    "title": "Wat zit er in deze map?",
+    "browserTitle": "Open het rapport in je browser",
+    "browserText": "Het volledige rapport. Je kunt klikken, filteren en de risicokaart bekijken. Dit is de prettigste manier om het te lezen.",
+    "pdfTitle": "Het rapport als pdf",
+    "pdfText": "Hetzelfde rapport als document. Handig om te printen, te mailen of te bewaren.",
+    "dataTitle": "Jouw gegevens",
+    "dataText": "Feiten over deze download: de website, de datum en een vingerafdruk van het rapport. Het is van jou, dus bewaar het goed. Je hoeft het niet te openen.",
+    "safe": "Wij kunnen dit rapport niet lezen. Het is geopend in je eigen browser, met je eigen sleutel.",
+    "care": "Op je computer zijn deze bestanden niet meer vergrendeld. Deel ze alleen met de mensen die je website repareren.",
+    "help": "Vragen? Mail {email}."
+  },
   "home": {
     "promises": {
       "permission": {

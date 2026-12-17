@@ -1333,6 +1333,18 @@
       "download": "Herunterladen"
     }
   },
+  "reportZip": {
+    "title": "Was ist in diesem Ordner?",
+    "browserTitle": "Den Bericht im Browser öffnen",
+    "browserText": "Der vollständige Bericht. Sie können klicken, filtern und die Risikokarte ansehen. So liest er sich am besten.",
+    "pdfTitle": "Der Bericht als PDF",
+    "pdfText": "Derselbe Bericht als Dokument. Praktisch zum Drucken, Mailen oder Aufbewahren.",
+    "dataTitle": "Ihre Daten",
+    "dataText": "Fakten zu diesem Download: die Website, das Datum und ein Fingerabdruck des Berichts. Sie gehören Ihnen, bewahren Sie sie also sicher auf. Sie müssen die Datei nicht öffnen.",
+    "safe": "Wir können diesen Bericht nicht lesen. Er wurde in Ihrem eigenen Browser geöffnet, mit Ihrem eigenen Schlüssel.",
+    "care": "Auf Ihrem Computer sind diese Dateien nicht mehr gesperrt. Teilen Sie sie nur mit den Personen, die Ihre Website reparieren.",
+    "help": "Fragen? Schreiben Sie an {email}."
+  },
   "home": {
     "promises": {
       "permission": {

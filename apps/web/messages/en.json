@@ -1333,6 +1333,18 @@
       "download": "Download"
     }
   },
+  "reportZip": {
+    "title": "What is in this folder?",
+    "browserTitle": "Open the report in your browser",
+    "browserText": "The complete report. You can click, filter and see the risk map. This is the best way to read it.",
+    "pdfTitle": "The report as a PDF",
+    "pdfText": "The same report as a document. Handy to print, mail or keep.",
+    "dataTitle": "Your data",
+    "dataText": "Facts about this download: the website, the date and a fingerprint of the report. It is yours, so keep it safe. You do not need to open it.",
+    "safe": "We cannot read this report. It was opened in your own browser, with your own key.",
+    "care": "On your computer these files are no longer locked. Share them only with the people who fix your website.",
+    "help": "Questions? Mail {email}."
+  },
   "home": {
     "promises": {
       "permission": {

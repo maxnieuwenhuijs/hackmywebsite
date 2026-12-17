@@ -1333,6 +1333,18 @@
       "download": "İndir"
     }
   },
+  "reportZip": {
+    "title": "Bu klasörde ne var?",
+    "browserTitle": "Raporu tarayıcınızda açın",
+    "browserText": "Raporun tamamı. Tıklayabilir, filtreleyebilir ve risk haritasını görebilirsiniz. Okumanın en iyi yolu budur.",
+    "pdfTitle": "PDF olarak rapor",
+    "pdfText": "Aynı raporun belge hali. Yazdırmak, e-postayla göndermek veya saklamak için kullanışlıdır.",
+    "dataTitle": "Verileriniz",
+    "dataText": "Bu indirmeyle ilgili bilgiler: web sitesi, tarih ve raporun parmak izi. Size aittir, bu yüzden güvenli bir yerde saklayın. Açmanız gerekmez.",
+    "safe": "Biz bu raporu okuyamayız. Kendi tarayıcınızda, kendi anahtarınızla açıldı.",
+    "care": "Bilgisayarınızda bu dosyalar artık kilitli değildir. Yalnızca web sitenizi düzelten kişilerle paylaşın.",
+    "help": "Sorunuz mu var? {email} adresine yazın."
+  },
   "home": {
     "promises": {
       "permission": {

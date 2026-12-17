@@ -1333,6 +1333,18 @@
       "download": "Stiahnuť"
     }
   },
+  "reportZip": {
+    "title": "Čo je v tomto priečinku?",
+    "browserTitle": "Otvorte správu v prehliadači",
+    "browserText": "Úplná správa. Môžete klikať, filtrovať a pozrieť si mapu rizík. Takto sa číta najlepšie.",
+    "pdfTitle": "Správa ako PDF",
+    "pdfText": "Rovnaká správa ako dokument. Hodí sa na tlač, odoslanie alebo uloženie.",
+    "dataTitle": "Vaše údaje",
+    "dataText": "Fakty o tomto stiahnutí: web, dátum a odtlačok správy. Sú vaše, preto ich uchovajte v bezpečí. Nemusíte ich otvárať.",
+    "safe": "Túto správu nemôžeme prečítať. Bola otvorená vo vašom prehliadači, vaším kľúčom.",
+    "care": "Vo vašom počítači už tieto súbory nie sú zamknuté. Zdieľajte ich len s ľuďmi, ktorí váš web opravujú.",
+    "help": "Máte otázky? Napíšte na {email}."
+  },
   "home": {
     "promises": {
       "permission": {
