@@ -6,6 +6,7 @@ import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { BTN_PRIMARY, BTN_SECONDARY } from "@/lib/ui";
 import type { UnlockRefusal } from "@/lib/report-bundle";
+import { readmeWithoutPdf, zipPaths } from "@/lib/report-zip";
 import { cryptoText } from "@/app/delivery/_lib/crypto-text";
 import {
   FRAME_PRINT_MESSAGE,
@@ -74,6 +75,7 @@ export function DeliveryUnlock({
   ownerKey,
   keyRetired = false,
   devCode,
+  zipReadme,
 }: {
   token: string;
   host: string;
@@ -86,6 +88,8 @@ export function DeliveryUnlock({
   ownerKey: WrappedKey | null;
   keyRetired?: boolean;
   devCode?: string | null;
+  /** The page that explains the folders of the ZIP, in every language (src/lib/report-zip-readme.ts). */
+  zipReadme: string;
 }) {
   const t = useT("delivery.unlock");
   const root = useT();
@@ -268,20 +272,25 @@ export function DeliveryUnlock({
     const JSZip = (await import("jszip")).default;
     const zip = new JSZip();
     const base = result.filename.replace(/\.html?$/i, "") || "hackmywebsite-report";
-    zip.file(`${base}.html`, result.bytes);
-    if (pdf) zip.file(pdfFilename(result.host), pdf.bytes);
+    // Three folders and a page that explains them (src/lib/report-zip.ts): the report to open in a browser,
+    // its PDF document when it carries one, and the facts about this download.
+    const paths = zipPaths({ html: `${base}.html`, pdf: pdf ? pdfFilename(result.host) : null });
+    zip.file(paths.readme, pdf ? zipReadme : readmeWithoutPdf(zipReadme));
+    zip.file(paths.html, result.bytes);
+    if (pdf && paths.pdf) zip.file(paths.pdf, pdf.bytes);
     zip.file(
-      "manifest.json",
+      paths.manifest,
       JSON.stringify(
         {
           format: "hackmywebsite-sealed-report",
-          version: 1,
+          version: 2,
           host: result.host,
           createdAt: result.createdAt,
           downloadedAt: new Date().toISOString(),
           reportKeyId: result.keyId,
           sealedBundleSha256: result.sha256,
           reportSha256: result.plaintextSha256,
+          files: { explanation: paths.readme, report: paths.html, pdf: pdf ? paths.pdf : null },
           note: "Decrypted locally in the customer's browser. The portal stores the sealed bundle, not this file.",
         },
         null,

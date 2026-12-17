@@ -11,7 +11,7 @@ import screenSizes from "@/lib/guide-figures.json";
 import { anchorOf, figuresOf, plainText, screenPath, type CodeSample, type Guide, type GuideFigure, type GuideValueName } from "@/lib/guides";
 import { formatPrice, packagePriceCents, priceForTier, type PackageTier } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, CREDIT_EXPIRY_DAYS, ELITE_CLEAN_FEE_CENTS } from "@/lib/pricing";
-import { DELIVERY_CODE_TTL_MS } from "@/lib/report-delivery";
+import { DELIVERY_CODE_TTL_MS, REPORT_RETENTION_DAYS } from "@/lib/report-delivery";
 import { CODE_TTL_MINUTES, VERIFICATION_VALID_DAYS } from "@/lib/verification-core";
 
 type ScreenFile = { src: string; width: number; height: number };
@@ -129,6 +129,7 @@ export function guideValues(f: Formatters, bands: Translate): Record<GuideValueN
     proofDays: VERIFICATION_VALID_DAYS,
     codeHours: Math.round(DELIVERY_CODE_TTL_MS / (60 * 60 * 1000)),
     codeMinutes: CODE_TTL_MINUTES,
+    reportDays: REPORT_RETENTION_DAYS,
   };
 }
 

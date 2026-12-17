@@ -1333,6 +1333,18 @@
       "download": "Preuzmi"
     }
   },
+  "reportZip": {
+    "title": "Što se nalazi u ovoj mapi?",
+    "browserTitle": "Otvorite izvješće u svom pregledniku",
+    "browserText": "Cijelo izvješće. Možete klikati, filtrirati i vidjeti kartu rizika. Tako se najbolje čita.",
+    "pdfTitle": "Izvješće kao PDF",
+    "pdfText": "Isto izvješće kao dokument. Praktično za ispis, slanje ili čuvanje.",
+    "dataTitle": "Vaši podaci",
+    "dataText": "Činjenice o ovom preuzimanju: stranica, datum i otisak izvješća. Vaši su, zato ih čuvajte na sigurnom. Ne morate ih otvarati.",
+    "safe": "Mi ne možemo pročitati ovo izvješće. Otvoreno je u vašem pregledniku, vašim ključem.",
+    "care": "Na vašem računalu ove datoteke više nisu zaključane. Dijelite ih samo s ljudima koji popravljaju vašu stranicu.",
+    "help": "Pitanja? Pišite na {email}."
+  },
   "home": {
     "promises": {
       "permission": {

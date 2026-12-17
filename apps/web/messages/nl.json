@@ -1333,6 +1333,18 @@
       "download": "Downloaden"
     }
   },
+  "reportZip": {
+    "title": "Wat zit er in deze map?",
+    "browserTitle": "Open het rapport in je browser",
+    "browserText": "Het volledige rapport. Je kunt klikken, filteren en de risicokaart bekijken. Dit is de prettigste manier om het te lezen.",
+    "pdfTitle": "Het rapport als pdf",
+    "pdfText": "Hetzelfde rapport als document. Handig om te printen, te mailen of te bewaren.",
+    "dataTitle": "Jouw gegevens",
+    "dataText": "Feiten over deze download: de website, de datum en een vingerafdruk van het rapport. Het is van jou, dus bewaar het goed. Je hoeft het niet te openen.",
+    "safe": "Wij kunnen dit rapport niet lezen. Het is geopend in je eigen browser, met je eigen sleutel.",
+    "care": "Op je computer zijn deze bestanden niet meer vergrendeld. Deel ze alleen met de mensen die je website repareren.",
+    "help": "Vragen? Mail {email}."
+  },
   "home": {
     "promises": {
       "permission": {
@@ -2724,7 +2736,7 @@
         "faq": {
           "0": {
             "q": "Wie kan mijn rapport lezen?",
-            "a": "Alleen jij. Het eindrapport en het bewijs zijn verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang, zolang de leveringscode geldig is. De korte bevindingenlijst en de geteste gebieden bewaren we tot 90 dagen onversleuteld voor een volgende test; die gaat alleen mee als je dat bij het starten aanvinkt. Het verzegelde rapport blijft 90 dagen na de test beschikbaar; daarna wordt het automatisch gewist."
+            "a": "Alleen jij. Het eindrapport en het bewijs zijn verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang, zolang de leveringscode geldig is. De korte bevindingenlijst en de geteste gebieden bewaren we tot {reportDays} dagen onversleuteld voor een volgende test; die gaat alleen mee als je dat bij het starten aanvinkt. Het verzegelde rapport blijft {reportDays} dagen na de test beschikbaar; daarna wordt het automatisch gewist."
           },
           "1": {
             "q": "Kan ik het rapport delen met mijn developer?",

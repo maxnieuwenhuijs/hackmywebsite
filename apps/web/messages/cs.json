@@ -1333,6 +1333,18 @@
       "download": "Stáhnout"
     }
   },
+  "reportZip": {
+    "title": "Co je v této složce?",
+    "browserTitle": "Otevřete zprávu v prohlížeči",
+    "browserText": "Úplná zpráva. Můžete klikat, filtrovat a prohlédnout si mapu rizik. Takhle se čte nejlépe.",
+    "pdfTitle": "Zpráva jako PDF",
+    "pdfText": "Stejná zpráva jako dokument. Hodí se k tisku, odeslání nebo uložení.",
+    "dataTitle": "Vaše data",
+    "dataText": "Údaje o tomto stažení: web, datum a otisk zprávy. Jsou vaše, proto je uchovejte v bezpečí. Nemusíte je otevírat.",
+    "safe": "Tuto zprávu nemůžeme přečíst. Byla otevřena ve vašem prohlížeči, vaším klíčem.",
+    "care": "Ve vašem počítači už tyto soubory nejsou zamčené. Sdílejte je jen s lidmi, kteří váš web opravují.",
+    "help": "Máte otázky? Napište na {email}."
+  },
   "home": {
     "promises": {
       "permission": {

@@ -1333,6 +1333,18 @@
       "download": "Transferir"
     }
   },
+  "reportZip": {
+    "title": "O que está nesta pasta?",
+    "browserTitle": "Abrir o relatório no seu navegador",
+    "browserText": "O relatório completo. Pode clicar, filtrar e ver o mapa de riscos. É a melhor forma de o ler.",
+    "pdfTitle": "O relatório em PDF",
+    "pdfText": "O mesmo relatório como documento. Prático para imprimir, enviar ou guardar.",
+    "dataTitle": "Os seus dados",
+    "dataText": "Factos sobre esta transferência: o site, a data e uma impressão digital do relatório. São seus, por isso guarde-os em segurança. Não precisa de os abrir.",
+    "safe": "Não conseguimos ler este relatório. Foi aberto no seu próprio navegador, com a sua própria chave.",
+    "care": "No seu computador, estes ficheiros já não estão bloqueados. Partilhe-os apenas com as pessoas que corrigem o seu site.",
+    "help": "Dúvidas? Escreva para {email}."
+  },
   "home": {
     "promises": {
       "permission": {

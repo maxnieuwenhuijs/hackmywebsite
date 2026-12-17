@@ -20,6 +20,13 @@ import { embeddedPdf } from "../../../../report-kit/pdf.mjs";
 // jszip is the ZIP library the delivery page itself uses. Loaded the CommonJS way: the test runner cannot import it.
 const JSZip = createRequire(import.meta.url)("jszip");
 
+/** The files of a ZIP, without the entries of its folders, in order. */
+const zipFiles = (archive) =>
+  Object.values(archive.files)
+    .filter((entry) => !entry.dir)
+    .map((entry) => entry.name)
+    .sort();
+
 test.afterAll(async () => {
   await disconnect();
 });
@@ -81,6 +88,24 @@ test.describe("delivery page", () => {
     expect(fs.readFileSync(await download.path(), "utf8"), "the download is the report exactly as it was sealed").toBe(report.plaintext);
     const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ZIP", exact: true }).click()]);
     expect(zip.suggestedFilename()).toBe("hackmywebsite-report.zip");
+    // The ZIP unpacks to folders and a page that explains them (src/lib/report-zip.ts). This report has no PDF
+    // document, so there is no folder for one and the explanation does not name it.
+    const archive = await JSZip.loadAsync(fs.readFileSync(await zip.path()));
+    expect(zipFiles(archive)).toEqual(
+      ["1 - View in your browser (best experience, interactive)/hackmywebsite-report.html", "START HERE - what is in this folder.html", "_data (this is your data, keep it safe)/manifest.json"].sort(),
+    );
+    expect(await archive.file("1 - View in your browser (best experience, interactive)/hackmywebsite-report.html").async("string")).toBe(report.plaintext);
+    const explanation = await archive.file("START HERE - what is in this folder.html").async("string");
+    expect(explanation).toContain("What is in this folder?");
+    expect(explanation).toContain("Wat zit er in deze map?");
+    expect(explanation).not.toContain("2 - Report (PDF)");
+    const manifest = JSON.parse(await archive.file("_data (this is your data, keep it safe)/manifest.json").async("string"));
+    expect(manifest).toMatchObject({ format: "hackmywebsite-sealed-report", version: 2, host: report.domain.hostname, sealedBundleSha256: report.bundle.sha256 });
+    expect(manifest.files).toEqual({
+      explanation: "START HERE - what is in this folder.html",
+      report: "1 - View in your browser (best experience, interactive)/hackmywebsite-report.html",
+      pdf: null,
+    });
     expect(appErrors(errors)).toEqual([]);
   });
 
@@ -370,8 +395,15 @@ test.describe("a report with its PDF document", () => {
     expect(fs.readFileSync(await html.path(), "utf8")).toBe(plaintext);
     const [zip] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "ZIP", exact: true }).click()]);
     const archive = await JSZip.loadAsync(fs.readFileSync(await zip.path()));
-    expect(Object.keys(archive.files).sort()).toEqual(["hackmywebsite-report.html", name, "manifest.json"].sort());
-    expect(Buffer.from(await archive.file(name).async("uint8array")).equals(pdfFile)).toBe(true);
+    // A folder for the browser, a folder for the PDF, a folder for the data, and the page that explains them.
+    const pdfPath = `2 - Report (PDF)/${name}`;
+    expect(zipFiles(archive)).toEqual(
+      ["1 - View in your browser (best experience, interactive)/hackmywebsite-report.html", pdfPath, "START HERE - what is in this folder.html", "_data (this is your data, keep it safe)/manifest.json"].sort(),
+    );
+    expect(Buffer.from(await archive.file(pdfPath).async("uint8array")).equals(pdfFile)).toBe(true);
+    expect(await archive.file("1 - View in your browser (best experience, interactive)/hackmywebsite-report.html").async("string")).toBe(plaintext);
+    expect(await archive.file("START HERE - what is in this folder.html").async("string")).toContain("2 - Report (PDF)");
+    expect(JSON.parse(await archive.file("_data (this is your data, keep it safe)/manifest.json").async("string")).files.pdf).toBe(pdfPath);
 
     const fonts = (line) => line.includes("the stylesheet 'https://fonts.googleapis.com/");
     expect(appErrors(errors).filter((line) => !fonts(line))).toEqual([]);

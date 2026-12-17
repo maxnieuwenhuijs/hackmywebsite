@@ -32,6 +32,7 @@ const { systemPrompt } = await import("../../src/lib/chat-core.ts");
 const { CONTACT_EMAIL, CHAT_PAGES, chatPage } = await import("../../src/lib/chat-shared.ts");
 const { PACKAGES, formatPrice } = await import("../../src/lib/packages.ts");
 const { COMPANY } = await import("../../src/lib/company.ts");
+const { REPORT_RETENTION_DAYS } = await import("../../src/lib/report-delivery.ts");
 const { CLEAN_FEE_CENTS, ELITE_CLEAN_FEE_CENTS, MARKUP, MIN_TOPUP_CENTS } = await import("../../src/lib/pricing.ts");
 
 const facts = chatFacts();
@@ -98,8 +99,12 @@ test("the facts stay small enough to send along with every question", () => {
 test("on risk and on keeping a report the chat says what the legal documents say", () => {
   const legal = (file) => fs.readFileSync(new URL(`../../src/lib/legal/${file}.en.ts`, import.meta.url), "utf8");
   for (const text of [legal("terms"), facts]) assert.match(text, /never without risk/);
-  assert.match(legal("privacy"), /The report: until your account is deleted or until you ask us to delete it/);
-  assert.match(facts, /report is kept until the account is deleted, or until the customer asks/);
+  // The report goes after a fixed number of days (the retention job). The statement writes the number out,
+  // the chat reads it from the code: here the two are held together.
+  assert.match(legal("privacy"), new RegExp(`The report: up to ${REPORT_RETENTION_DAYS} days after the end of the test; after that it is erased automatically\\. You can have it erased earlier`));
+  assert.match(facts, new RegExp(`report stays available for ${REPORT_RETENTION_DAYS} days after the end of the test\\. After that it is erased automatically`));
+  assert.match(facts, /ask by mail to have it erased earlier/);
+  assert.doesNotMatch(facts, /kept until the account is deleted/);
 });
 
 test("a package goes by the name that the site gives it in that language", () => {

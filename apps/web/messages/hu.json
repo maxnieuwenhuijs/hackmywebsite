@@ -1333,6 +1333,18 @@
       "download": "Letöltés"
     }
   },
+  "reportZip": {
+    "title": "Mi van ebben a mappában?",
+    "browserTitle": "Nyissa meg a jelentést a böngészőjében",
+    "browserText": "A teljes jelentés. Kattinthat, szűrhet és megnézheti a kockázati térképet. Így a legjobb olvasni.",
+    "pdfTitle": "A jelentés PDF-ben",
+    "pdfText": "Ugyanaz a jelentés dokumentumként. Kényelmes nyomtatni, elküldeni vagy megőrizni.",
+    "dataTitle": "Az Ön adatai",
+    "dataText": "Tények erről a letöltésről: a webhely, a dátum és a jelentés ujjlenyomata. Az Öné, ezért őrizze biztonságos helyen. Nem kell megnyitnia.",
+    "safe": "Mi nem tudjuk elolvasni ezt a jelentést. A saját böngészőjében nyílt meg, a saját kulcsával.",
+    "care": "A számítógépén ezek a fájlok már nincsenek zárolva. Csak azokkal ossza meg, akik a webhelyét javítják.",
+    "help": "Kérdése van? Írjon a {email} címre."
+  },
   "home": {
     "promises": {
       "permission": {

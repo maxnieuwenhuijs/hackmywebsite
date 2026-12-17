@@ -17,6 +17,7 @@ import {
   MAX_REISSUES_PER_HOUR,
   MAX_WRONG_CODES,
   NEW_KEY_MODULUS_BITS,
+  REPORT_RETENTION_DAYS,
   bundleStorageKey,
   createDeliveryCode,
   normalizeDeliveryCode,
@@ -982,8 +983,8 @@ export type RetentionResult = {
 
 const CODE_RETENTION_DAYS = 90;
 // The portal and the data processing agreement say the sealed report and its findings stay 90 days
-// after the test. This is the job that keeps that promise: report, ciphertext and findings go.
-const REPORT_RETENTION_DAYS = 90;
+// after the test (REPORT_RETENTION_DAYS). This is the job that keeps that promise: report, ciphertext
+// and findings go.
 
 /**
  * The retention job (scheduler name "retention"). Safe to run twice at once: every

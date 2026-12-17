@@ -1333,6 +1333,18 @@
       "download": "Atsisiųsti"
     }
   },
+  "reportZip": {
+    "title": "Kas yra šiame aplanke?",
+    "browserTitle": "Atidarykite ataskaitą savo naršyklėje",
+    "browserText": "Visa ataskaita. Galite spustelėti, filtruoti ir peržiūrėti rizikų žemėlapį. Taip ją skaityti geriausia.",
+    "pdfTitle": "Ataskaita kaip PDF",
+    "pdfText": "Ta pati ataskaita kaip dokumentas. Patogu spausdinti, siųsti ar saugoti.",
+    "dataTitle": "Jūsų duomenys",
+    "dataText": "Faktai apie šį atsisiuntimą: svetainė, data ir ataskaitos piršto atspaudas. Jie yra jūsų, todėl laikykite juos saugiai. Jų atidaryti nereikia.",
+    "safe": "Mes šios ataskaitos perskaityti negalime. Ji buvo atidaryta jūsų naršyklėje, jūsų raktu.",
+    "care": "Jūsų kompiuteryje šie failai nebėra užrakinti. Dalykitės jais tik su žmonėmis, kurie taiso jūsų svetainę.",
+    "help": "Turite klausimų? Rašykite adresu {email}."
+  },
   "home": {
     "promises": {
       "permission": {

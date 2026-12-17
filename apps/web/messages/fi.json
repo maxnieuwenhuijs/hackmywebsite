@@ -1333,6 +1333,18 @@
       "download": "Lataa"
     }
   },
+  "reportZip": {
+    "title": "Mitä tässä kansiossa on?",
+    "browserTitle": "Avaa raportti selaimessasi",
+    "browserText": "Koko raportti. Voit napsauttaa, suodattaa ja katsoa riskikarttaa. Näin sitä on paras lukea.",
+    "pdfTitle": "Raportti PDF-tiedostona",
+    "pdfText": "Sama raportti asiakirjana. Kätevä tulostaa, lähettää tai säilyttää.",
+    "dataTitle": "Sinun tietosi",
+    "dataText": "Tietoja tästä latauksesta: sivusto, päivämäärä ja raportin sormenjälki. Ne ovat sinun, joten säilytä ne turvassa. Niitä ei tarvitse avata.",
+    "safe": "Me emme voi lukea tätä raporttia. Se avattiin omassa selaimessasi, omalla avaimellasi.",
+    "care": "Tietokoneellasi nämä tiedostot eivät ole enää lukittuja. Jaa ne vain niille, jotka korjaavat sivustoasi.",
+    "help": "Kysyttävää? Kirjoita osoitteeseen {email}."
+  },
   "home": {
     "promises": {
       "permission": {

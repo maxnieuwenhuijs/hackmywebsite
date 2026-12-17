@@ -1333,6 +1333,18 @@
       "download": "Télécharger"
     }
   },
+  "reportZip": {
+    "title": "Que contient ce dossier ?",
+    "browserTitle": "Ouvrir le rapport dans votre navigateur",
+    "browserText": "Le rapport complet. Vous pouvez cliquer, filtrer et voir la carte des risques. C’est la meilleure façon de le lire.",
+    "pdfTitle": "Le rapport en PDF",
+    "pdfText": "Le même rapport sous forme de document. Pratique pour l’imprimer, l’envoyer ou le conserver.",
+    "dataTitle": "Vos données",
+    "dataText": "Des faits sur ce téléchargement : le site, la date et une empreinte du rapport. Elles sont à vous, alors conservez-les en lieu sûr. Vous n’avez pas besoin de les ouvrir.",
+    "safe": "Nous ne pouvons pas lire ce rapport. Il a été ouvert dans votre propre navigateur, avec votre propre clé.",
+    "care": "Sur votre ordinateur, ces fichiers ne sont plus verrouillés. Partagez-les uniquement avec les personnes qui réparent votre site.",
+    "help": "Des questions ? Écrivez à {email}."
+  },
   "home": {
     "promises": {
       "permission": {

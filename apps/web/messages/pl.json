@@ -1333,6 +1333,18 @@
       "download": "Pobierz"
     }
   },
+  "reportZip": {
+    "title": "Co jest w tym folderze?",
+    "browserTitle": "Otwórz raport w przeglądarce",
+    "browserText": "Pełny raport. Możesz klikać, filtrować i oglądać mapę ryzyka. Tak czyta się go najlepiej.",
+    "pdfTitle": "Raport jako PDF",
+    "pdfText": "Ten sam raport jako dokument. Wygodny do wydruku, wysłania lub zachowania.",
+    "dataTitle": "Twoje dane",
+    "dataText": "Fakty o tym pobraniu: strona, data i odcisk raportu. Należą do Ciebie, więc przechowuj je w bezpiecznym miejscu. Nie trzeba ich otwierać.",
+    "safe": "Nie możemy przeczytać tego raportu. Został otwarty w Twojej przeglądarce, Twoim kluczem.",
+    "care": "Na Twoim komputerze te pliki nie są już zablokowane. Udostępniaj je tylko osobom, które naprawiają Twoją stronę.",
+    "help": "Pytania? Napisz na {email}."
+  },
   "home": {
     "promises": {
       "permission": {

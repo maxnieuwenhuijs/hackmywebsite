@@ -1333,6 +1333,18 @@
       "download": "Descărcați"
     }
   },
+  "reportZip": {
+    "title": "Ce se află în acest dosar?",
+    "browserTitle": "Deschideți raportul în browser",
+    "browserText": "Raportul complet. Puteți da clic, filtra și vedea harta riscurilor. Așa se citește cel mai bine.",
+    "pdfTitle": "Raportul ca PDF",
+    "pdfText": "Același raport ca document. Util pentru tipărit, trimis sau păstrat.",
+    "dataTitle": "Datele dvs.",
+    "dataText": "Informații despre această descărcare: site-ul, data și o amprentă a raportului. Sunt ale dvs., așa că păstrați-le în siguranță. Nu este nevoie să le deschideți.",
+    "safe": "Noi nu putem citi acest raport. A fost deschis în browserul dvs., cu cheia dvs.",
+    "care": "Pe computerul dvs. aceste fișiere nu mai sunt blocate. Trimiteți-le doar persoanelor care vă repară site-ul.",
+    "help": "Întrebări? Scrieți la {email}."
+  },
   "home": {
     "promises": {
       "permission": {

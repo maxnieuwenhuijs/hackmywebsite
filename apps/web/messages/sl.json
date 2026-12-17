@@ -1333,6 +1333,18 @@
       "download": "Prenesi"
     }
   },
+  "reportZip": {
+    "title": "Kaj je v tej mapi?",
+    "browserTitle": "Odprite poročilo v brskalniku",
+    "browserText": "Celotno poročilo. Lahko klikate, filtrirate in si ogledate zemljevid tveganj. Tako ga je najbolje brati.",
+    "pdfTitle": "Poročilo kot PDF",
+    "pdfText": "Isto poročilo kot dokument. Priročno za tiskanje, pošiljanje ali shranjevanje.",
+    "dataTitle": "Vaši podatki",
+    "dataText": "Dejstva o tem prenosu: spletno mesto, datum in prstni odtis poročila. So vaši, zato jih hranite na varnem. Ni jih treba odpirati.",
+    "safe": "Tega poročila ne moremo prebrati. Odprto je bilo v vašem brskalniku, z vašim ključem.",
+    "care": "V vašem računalniku te datoteke niso več zaklenjene. Delite jih samo z ljudmi, ki popravljajo vaše spletno mesto.",
+    "help": "Vprašanja? Pišite na {email}."
+  },
   "home": {
     "promises": {
       "permission": {

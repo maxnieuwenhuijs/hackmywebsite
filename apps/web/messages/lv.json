@@ -1333,6 +1333,18 @@
       "download": "Lejupielādēt"
     }
   },
+  "reportZip": {
+    "title": "Kas ir šajā mapē?",
+    "browserTitle": "Atveriet ziņojumu savā pārlūkprogrammā",
+    "browserText": "Pilns ziņojums. Varat klikšķināt, filtrēt un aplūkot risku karti. Tā to lasīt ir vislabāk.",
+    "pdfTitle": "Ziņojums kā PDF",
+    "pdfText": "Tas pats ziņojums kā dokuments. Ērti drukāt, nosūtīt vai saglabāt.",
+    "dataTitle": "Jūsu dati",
+    "dataText": "Fakti par šo lejupielādi: vietne, datums un ziņojuma pirkstu nospiedums. Tie ir jūsu, tāpēc glabājiet tos drošā vietā. Tos nav jāatver.",
+    "safe": "Mēs šo ziņojumu nevaram izlasīt. Tas tika atvērts jūsu pārlūkprogrammā ar jūsu atslēgu.",
+    "care": "Jūsu datorā šie faili vairs nav aizslēgti. Kopīgojiet tos tikai ar cilvēkiem, kuri labo jūsu vietni.",
+    "help": "Jautājumi? Rakstiet uz {email}."
+  },
   "home": {
     "promises": {
       "permission": {

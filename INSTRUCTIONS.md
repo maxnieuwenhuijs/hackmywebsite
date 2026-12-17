@@ -484,7 +484,7 @@ When the mock worker (or a real worker) completes:
 5. `/delivery/<token>` asks for the delivery code and the report passphrase. A visitor who is not signed in as the owner of the run also loads the recovery kit file, because the locked report key is only given to the owner.
 6. Decryption happens in the browser.
 7. The report preview is sandboxed.
-8. The customer can download the HTML, the PDF document of the report, or a ZIP with both. A report without a PDF document inside (the mock worker's test report, a report made before the typesetter existed, or a report in Chinese) offers Print / PDF instead.
+8. The customer can download the HTML, the PDF document of the report, or a ZIP with both. The ZIP unpacks to three folders and a page that explains them in every language of the site (`apps/web/src/lib/report-zip.ts`): `1 - View in your browser (best experience, interactive)` with the HTML, `2 - Report (PDF)` with the document, `_data (this is your data, keep it safe)` with `manifest.json`, and `START HERE - what is in this folder.html`. A report without a PDF document inside (the mock worker's test report, a report made before the typesetter existed, or a report in Chinese) offers Print / PDF instead.
 
 The report is only built after the in-run Overseer pass and the second-opinion verification in sections 7.12 and 7.13.
 

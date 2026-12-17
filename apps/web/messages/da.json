@@ -1333,6 +1333,18 @@
       "download": "Download"
     }
   },
+  "reportZip": {
+    "title": "Hvad er der i denne mappe?",
+    "browserTitle": "Åbn rapporten i din browser",
+    "browserText": "Den fulde rapport. Du kan klikke, filtrere og se risikokortet. Sådan læses den bedst.",
+    "pdfTitle": "Rapporten som PDF",
+    "pdfText": "Den samme rapport som dokument. Praktisk at udskrive, sende eller gemme.",
+    "dataTitle": "Dine data",
+    "dataText": "Fakta om denne download: webstedet, datoen og et fingeraftryk af rapporten. De er dine, så opbevar dem sikkert. Du behøver ikke åbne dem.",
+    "safe": "Vi kan ikke læse denne rapport. Den blev åbnet i din egen browser med din egen nøgle.",
+    "care": "På din computer er disse filer ikke længere låst. Del dem kun med dem, der reparerer dit websted.",
+    "help": "Spørgsmål? Skriv til {email}."
+  },
   "home": {
     "promises": {
       "permission": {

@@ -5,6 +5,7 @@ import { getSessionUser } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { formatUtc, localDeliveryCode, runHasReport } from "@/lib/report-bundle";
 import { MAX_WRONG_CODES, hashDeliveryToken } from "@/lib/report-delivery";
+import { reportZipReadme } from "@/lib/report-zip-readme";
 import { Icon } from "@/components/icon";
 import { Logo } from "@/components/logo";
 import { DeliveryUnlock } from "@/components/delivery-unlock";
@@ -129,6 +130,7 @@ export default async function DeliveryPage({ params }: { params: Promise<{ token
           }
           keyRetired={Boolean(ownerKey?.revokedAt)}
           devCode={localDeliveryCode()}
+          zipReadme={reportZipReadme()}
         />
         </ClientMessages>
       </div>
