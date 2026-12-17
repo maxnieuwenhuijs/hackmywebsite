@@ -219,7 +219,9 @@ async function runModel() {
   advice.costUsd = Number(costOf(body.usage || {}, advice.model).toFixed(6));
   advice.usage = body.usage || undefined;
   advice.scanId = scan.id;
-  advice.previousScanId = prior?.scanId || null;
+  // The run the customer's previous report was about, when they added that report as context:
+  // the engine keeps its id in scan.json. There is no other previous run to name.
+  advice.previousScanId = scan.previousScanId || null;
   return advice;
 }
 
@@ -229,7 +231,7 @@ try { advice = await runModel(); } catch (error) {
 }
 if (!advice) advice = fallbackAdvice("model unavailable, heuristic fallback");
 if (!advice.scanId) advice.scanId = scan.id;
-if (!advice.previousScanId) advice.previousScanId = prior?.scanId || null;
+if (!advice.previousScanId) advice.previousScanId = scan.previousScanId || null;
 advice.budgetUsd = Number(scan.budgetUsd || 0);
 advice.spentUsd = Number(scan.spentUsd || 0);
 advice.items = advice.items.slice(0, 4).map((item, index) => ({
