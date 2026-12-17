@@ -373,6 +373,18 @@ report was blocked for staff review, or left over from a local run): `scan_reten
 `pruneOldScans()` removes it on the same schedule (benchmark and demo directories are left alone),
 so no plaintext evidence or report content sits on the worker past the retention window.
 
+The agents' own DSH transcripts are not kept either. Every agent call writes a persisted session
+under the worker's DSH_HOME (`sessions/`, `storages/session_projcache/`, `attachments/`) with the
+prompts, the model's answers and the tool output (including the target's responses). The runner
+resumes the same session between the phases of a run, so it exists during the run; the worker
+removes the run's transcripts in its `finally` block (`pruneDshSessions()` in
+`scan_retention.mjs`), and at startup and every half hour removes anything a crash or a killed
+run left (during a run: only transcripts older than that run). `node dsh-retention-selftest.mjs`
+checks that. This is what makes "we keep nothing" true on our own side too. OrcaRouter's default
+already does not log prompt or response bodies unless request logging is switched on; the
+stronger per-workspace Zero Data Retention agreement is not active yet (see
+`docs/LINUX-WORKER.md` > Zero Data Retention at OrcaRouter).
+
 ### 16.3 Report accuracy corrections
 
 The report pipeline now treats confirmed access and unproven impact separately:

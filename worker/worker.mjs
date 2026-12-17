@@ -35,7 +35,7 @@ import { collectHostMetrics } from "./host-metrics.mjs";
 import { runSwarmScan } from "./scan-adapter.mjs";
 import { swarmEngineArgs } from "./engine-start.mjs";
 import { buildReportHtml as buildRealReportHtml } from "./report-pipeline.mjs";
-import { pruneOldScans } from "../scan_retention.mjs";
+import { pruneDshSessions, pruneOldScans } from "../scan_retention.mjs";
 import { LOAD_CHECK_FLAG, LOAD_CHECK_OK, checkReleaseLoads, createReleaseWatch, selfRestartEnabled, shortCommit } from "./release.mjs";
 
 const WEB = (process.env.HMW_WEB_URL || "http://localhost:3123").replace(/\/+$/, "");
@@ -105,6 +105,9 @@ const SCANNER_USER_AGENT = (process.env.HMW_SCANNER_USER_AGENT || "hackmywebsite
 const REQUEST_TIMEOUT_MS = Number(process.env.HMW_REQUEST_TIMEOUT_MS || 60_000);
 const UPLOAD_TIMEOUT_MS = Number(process.env.HMW_UPLOAD_TIMEOUT_MS || 300_000);
 let stopping = false;
+// Start of the run that is active right now (null between runs). The half-hourly prune may only
+// remove DSH transcripts older than this run: the runner resumes its own session between phases.
+let activeRunStartedAt = null;
 
 function log(message, extra) {
   const suffix = extra ? ` ${JSON.stringify(extra)}` : "";
@@ -443,8 +446,18 @@ async function loadScanEngine() {
 async function processRun(claim) {
   const run = claim.run;
   const runDir = path.join(RUNS_DIR, run.id);
+  const runStartedAt = Date.now();
+  activeRunStartedAt = runStartedAt;
   await fs.mkdir(runDir, { recursive: true });
   log("claimed", { run: run.id, host: run.host, tier: run.tier, attempt: run.attempt, egress: claim.egress?.ip ?? null });
+
+  // The DSH transcripts of earlier runs (agent prompts and tool output) are not kept: anything a
+  // crash or a killed run left in DSH_HOME goes before this run starts. This run's own sessions
+  // stay until its finally block, because the runner resumes them between phases.
+  try {
+    const leftovers = pruneDshSessions({ before: runStartedAt });
+    if (leftovers.sessions || leftovers.cacheRows || leftovers.attachments) log("leftover DSH transcripts pruned", leftovers);
+  } catch {}
 
   const abort = new AbortController();
   // stop: the order from the portal, if any. gone: the portal no longer lets us touch the run.
@@ -659,6 +672,14 @@ async function processRun(claim) {
     if (scanDir && !keepScanDir) await fs.rm(scanDir, { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(path.dirname(requestLogFileFor(run.id)), { recursive: true, force: true }).catch(() => undefined);
     await fs.rm(runDir, { recursive: true, force: true }).catch(() => undefined);
+    // The agents' DSH transcripts (prompts, model answers, tool output) go with the run. The runner
+    // has finished its continuation and debrief passes, so no session is resumed after this point.
+    // We keep nothing of a run: what the target answered is not left on the worker.
+    try {
+      const transcripts = pruneDshSessions({ before: Date.now() });
+      if (transcripts.sessions || transcripts.cacheRows || transcripts.attachments) log("DSH transcripts pruned", transcripts);
+    } catch {}
+    activeRunStartedAt = null;
   }
 }
 
@@ -670,6 +691,13 @@ async function loop() {
     try {
       const scansRemoved = pruneOldScans();
       if (scansRemoved) log("old scans pruned", { scansRemoved });
+    } catch {}
+    try {
+      // DSH transcripts are removed at the end of every run (and at startup); this pass takes what
+      // an interrupted run or a kill left. During a run only transcripts older than that run go,
+      // because the runner resumes its own session between phases.
+      const transcripts = pruneDshSessions({ before: activeRunStartedAt ?? Date.now() });
+      if (transcripts.sessions || transcripts.cacheRows || transcripts.attachments) log("old DSH transcripts pruned", transcripts);
     } catch {}
   };
   prune();

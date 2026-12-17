@@ -259,6 +259,45 @@ DeepSeek fallback. `DSH_PRICING_FILE` is likewise only the fallback price table.
 the worker uses Flash and for an Elite run Ultra automatically from `run.premium` — there is no
 `--model` / `--pricing` flag to pass and no DSH smoke test needed for the switch.
 
+## Zero Data Retention at OrcaRouter, and what the worker itself keeps
+
+OrcaRouter's default for every workspace is that prompt and response **bodies are not logged**
+unless the workspace owner turns request logging on in the console; only billing and security
+metadata is kept. A **Zero Data Retention agreement** is stronger: it is a per-workspace grant
+backed by an executed DPA, logging cannot be turned on, traffic goes only to zero-retention
+upstreams (no fallback), and every response carries `X-Orca-ZDR: active`.
+
+Status on 2026-12-17: the workspace of the `live` key (`workspace_id` 286893) has **no ZDR grant
+yet** - the header is absent. ZDR cannot be turned on from code or with an API key: it is not a
+console toggle and there is no per-request switch. The workspace owner signs the DPA under
+**Compliance -> Data Processing Agreement -> Review and sign** in the OrcaRouter console (the
+agreement shows `Awaiting countersignature` until OrcaRouter signs, then `Executed`), and asks the
+OrcaRouter account manager to enable ZDR. Once granted, the console shows `Zero Data Retention -
+Active` and nothing changes in the worker. Check it, and record the proof, with:
+
+```bash
+cd /opt/hackmywebsite
+node scripts/orca-zdr-check.mjs      # exit 0: X-Orca-ZDR: active; exit 2: header missing
+```
+
+That makes one tiny request to `orca/orcacyber-flash-1214` and prints the `X-Orca-ZDR` header (and
+the workspace id). Under ZDR a model with no zero-retention route fails closed with
+`503 model_not_found` (never a fallback to a non-ZDR upstream); the OrcaRouter model catalogue
+marks which models have one.
+
+**Our own worker must not keep the bodies either.** ZDR covers OrcaRouter and the upstream, not
+the worker. Every `dsh` agent call writes a persisted transcript under the worker's `DSH_HOME`
+(`/var/lib/hmw/.dsh`: `sessions/<project>/session-<id>/session.v4.jsonl.zstd`, a session row in
+`storages/session_projcache/sessions/` and attachments) with the prompts, the model's answers and
+the tool output, including what the target answered. The runner resumes the same session between
+phases of one run, so it is kept during the run; when the run ends the worker removes the run's
+transcripts (`pruneDshSessions()` in `scan_retention.mjs`, called in the run's `finally` block),
+and at startup and every half hour it removes anything a crash or a killed run left (during a run
+only transcripts older than that run). `node dsh-retention-selftest.mjs` checks that. Transcripts
+from manual benchmark runs in `/home/hmw/.dsh` are not touched by the worker: prune them by hand
+with `node -e "import('./scan_retention.mjs').then(m => console.log(m.pruneDshSessions({ home: '/home/hmw/.dsh' })))"`
+from `/opt/hackmywebsite`.
+
 ## Requirements if the spike passes
 
 - Ubuntu 24.04 LTS
