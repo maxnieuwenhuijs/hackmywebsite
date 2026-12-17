@@ -17,6 +17,7 @@ import { CONTACT_EMAIL } from "@/lib/chat-shared";
 import { COMPANY } from "@/lib/company";
 import { guideValues, loadGuide, type GuideContent } from "@/lib/guide-content";
 import { GUIDES, guidePath } from "@/lib/guides";
+import { REPORT_RETENTION_DAYS } from "@/lib/report-delivery";
 import { ON_REQUEST, PACKAGES, PREMIUM_NOTE, formatPrice, type PackageTier } from "@/lib/packages";
 import { CLEAN_FEE_CENTS, CLEAN_REVIEW_THRESHOLD_CENTS, ELITE_CLEAN_FEE_CENTS, MIN_TOPUP_CENTS } from "@/lib/pricing";
 import { CUSTOMER_IDLE_MINUTES, CUSTOMER_MAX_HOURS } from "@/lib/session-core";
@@ -115,7 +116,7 @@ function buildFacts(): string {
       [
         "Signing in needs no password: fill in your email address on /login. The mail we send has a link and a six-digit code, and either one is enough. A new customer starts on /start.",
         `A customer is signed out after ${CUSTOMER_IDLE_MINUTES} minutes without activity, and at most ${CUSTOMER_MAX_HOURS} hours after signing in.`,
-        "A report is kept until the account is deleted, or until the customer asks by mail to delete it.",
+        `A report stays available for ${REPORT_RETENTION_DAYS} days after the end of the test. After that it is erased automatically, so download it in time. The customer can ask by mail to have it erased earlier.`,
         `The sign-in address is changed on /account. The account is deleted there too: ${COOLING_OFF_DAYS} days after the request, and until then it can be cancelled.`,
         "The service is for businesses and professionals.",
         "The legal documents (terms, privacy, cookies, data processing agreement) are on /legal.",

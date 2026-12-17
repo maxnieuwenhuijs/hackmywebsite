@@ -2724,7 +2724,7 @@
         "faq": {
           "0": {
             "q": "Wie kan mijn rapport lezen?",
-            "a": "Alleen jij. Het eindrapport en het bewijs zijn verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang, zolang de leveringscode geldig is. De korte bevindingenlijst en de geteste gebieden bewaren we tot 90 dagen onversleuteld voor een volgende test; die gaat alleen mee als je dat bij het starten aanvinkt. Het verzegelde rapport blijft 90 dagen na de test beschikbaar; daarna wordt het automatisch gewist."
+            "a": "Alleen jij. Het eindrapport en het bewijs zijn verzegeld met jouw rapportsleutel, en alleen jouw wachtwoordzin ontgrendelt die sleutel. Onze medewerkers kunnen het verzegelde bestand verwerken, maar niet lezen. De pagina van je test toont wel de titels van bevindingen met hun ernst en endpoint, en de voortgang, zolang de leveringscode geldig is. De korte bevindingenlijst en de geteste gebieden bewaren we tot {reportDays} dagen onversleuteld voor een volgende test; die gaat alleen mee als je dat bij het starten aanvinkt. Het verzegelde rapport blijft {reportDays} dagen na de test beschikbaar; daarna wordt het automatisch gewist."
           },
           "1": {
             "q": "Kan ik het rapport delen met mijn developer?",

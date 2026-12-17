@@ -2724,7 +2724,7 @@
         "faq": {
           "0": {
             "q": "Who can read my report?",
-            "a": "Only you. The finished report and the evidence are sealed to your report key, and only your passphrase unlocks that key. Our staff can handle the sealed file, not read it. The page of your test does show finding titles with their severity and endpoint, and the progress, while the delivery code is valid. We keep the short list of findings and the tested areas unencrypted for up to 90 days for a next test; that context is only included if you tick the box when starting. The sealed report stays available for 90 days after the test; after that it is erased automatically."
+            "a": "Only you. The finished report and the evidence are sealed to your report key, and only your passphrase unlocks that key. Our staff can handle the sealed file, not read it. The page of your test does show finding titles with their severity and endpoint, and the progress, while the delivery code is valid. We keep the short list of findings and the tested areas unencrypted for up to {reportDays} days for a next test; that context is only included if you tick the box when starting. The sealed report stays available for {reportDays} days after the test; after that it is erased automatically."
           },
           "1": {
             "q": "Can I share the report with my developer?",

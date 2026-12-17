@@ -258,7 +258,7 @@ export const GUIDES: Guide[] = [
 /**
  * The placeholders a guide may use, each filled in from the code that enforces it (guideValues in
  * src/lib/guide-content.ts): the package prices, the clean-result amounts, the usual run times and
- * the periods a balance, a proof and a code stay valid.
+ * the periods a balance, a proof and a code stay valid, and the days a report is kept.
  */
 export const GUIDE_VALUE_NAMES = [
   "quick",
@@ -277,6 +277,7 @@ export const GUIDE_VALUE_NAMES = [
   "proofDays",
   "codeHours",
   "codeMinutes",
+  "reportDays",
 ] as const;
 export type GuideValueName = (typeof GUIDE_VALUE_NAMES)[number];
 

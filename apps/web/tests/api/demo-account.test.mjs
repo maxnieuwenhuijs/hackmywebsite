@@ -110,6 +110,9 @@ test("what a demo visitor sends is refused, and nothing is written", async () =>
     assert.match(location, READ_ONLY, `${page} ${form}`);
   }
   assert.equal((await visitor.postJson("/api/report-key", {})).status, 403);
+  // The route that hands a sealed report to the new-test form says no before it reads the domain or the code
+  // (a customer who sends nothing gets 400 there).
+  assert.equal((await visitor.postJson("/api/assessments/report-context", {})).status, 403);
   assert.deepEqual(await rows(), before);
 });
 

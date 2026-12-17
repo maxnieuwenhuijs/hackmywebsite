@@ -9,6 +9,12 @@ import path from "node:path";
 // know the deployment live in report-bundle.ts.
 
 export const DELIVERY_CODE_TTL_MS = 48 * 60 * 60 * 1000;
+/**
+ * Days a sealed report and the stored findings of its test stay after the test ended. Then the
+ * retention job (report-bundle.ts) erases them. The privacy statement, the data processing agreement
+ * and the portal say this number; the guides and the chat read it from here.
+ */
+export const REPORT_RETENTION_DAYS = 90;
 export const MAX_WRONG_CODES = 10;
 /** New codes a customer may request per report and hour. The code issued at sealing does not count. */
 export const MAX_REISSUES_PER_HOUR = 6;

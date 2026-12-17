@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/authz";
+import { isDemoEmail } from "@/lib/demo-account-core";
 import { checkRateLimit, getRequestIp, rateLimitResponse } from "@/lib/rate-limit";
 import { reportContextSource } from "@/lib/report-bundle";
 import { requestMetaFrom } from "@/lib/request-meta";
@@ -18,6 +19,9 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  // The shared demo account starts no test (requireWriter refuses the form this is part of) and has no
+  // pickup code, so it takes no report out here and leaves no line in the audit log either.
+  if (isDemoEmail(user.email)) return NextResponse.json({ error: "The demo account cannot change anything." }, { status: 403 });
   const limit = checkRateLimit({
     key: `report-context:${user.id}:${getRequestIp(request)}`,
     limit: 20,
