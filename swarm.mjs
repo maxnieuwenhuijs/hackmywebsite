@@ -9,7 +9,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { costOf, bus } from './runner.mjs';
 import { dshLaunch } from './dsh-runtime.mjs';
 import { normalizeReportContext, reportContextPrompt, reportEndpoints } from './report_context.mjs';
@@ -110,6 +110,22 @@ const AUTO_RIVAL_RATE_FLOOR = 0.6;
 const AUTO_RIVAL_MIN_CONFIRMED = 2;
 const OVERSEER_MIN_SLICE_USD = 0.15;
 const OVERSEER_TERMINATED_ERROR = 'terminated by the Overseer: unproven or fabricated claim';
+// The mid-run audit runs after round 2 (or the first later round that has claims) and again after
+// any round that leaves this many claims waiting for a verdict, so a lane that starts to fabricate
+// late is still taken off while the swarm runs. All mid-run passes together spend at most
+// OVERSEER_MID_RUN_SHARE of the reserve; the rest stays for the final gate.
+const MIDRUN_MIN_OPEN = 4;
+// The final gate goes on in a fresh pass (a new agent, an empty context) over what the previous
+// pass left unjudged: a gate that stalls, hits its time limit or fills its context no longer costs
+// the claims it had not reached. A follow-up spends only what is left of the budget, less a
+// margin, so it cannot push a finished run over its cap.
+const MAX_GATE_FOLLOWUPS = 2;
+const GATE_FOLLOWUP_MARGIN_USD = 0.25;
+// scan.json is written in full. A metered step waits at most this long for its write; a change of
+// state (a lane starts or ends, a gate pass, the end of the run) is written at once.
+const SAVE_THROTTLE_MS = 1000;
+// What a lane's stderr may add to scan.json: the tail is the part that explains a failure.
+const STDERR_KEEP = 4000;
 
 export function capacityFor(budgetUsd) {
   return {
@@ -446,8 +462,30 @@ const live = new Map();
 const cancelled = new Set();
 export const swarmBus = new Map(); // id -> EventEmitter-like via callback list
 
+const pendingSaves = new Map(); // scan directory -> the timer of a write that is still due
 function save(dir, state) {
+  const timer = pendingSaves.get(dir);
+  if (timer) {
+    clearTimeout(timer);
+    pendingSaves.delete(dir);
+  }
   fs.writeFileSync(path.join(dir, 'scan.json'), JSON.stringify(state, null, 2));
+}
+/**
+ * The write of a metered step. Ten lanes report a step several times a second and each write is
+ * the whole of scan.json, so these are gathered: at most one per SAVE_THROTTLE_MS. Nothing is
+ * lost by it: the write that is due takes the state as it is by then, and every save() in between
+ * writes at once and takes its place. The bus carries the live state, so nobody waits for the file.
+ */
+function saveSoon(dir, state) {
+  if (pendingSaves.has(dir)) return;
+  const timer = setTimeout(() => {
+    pendingSaves.delete(dir);
+    // The run may be over and its directory gone by now; then there is nothing left to write.
+    try { fs.writeFileSync(path.join(dir, 'scan.json'), JSON.stringify(state, null, 2)); } catch {}
+  }, SAVE_THROTTLE_MS);
+  timer.unref?.();
+  pendingSaves.set(dir, timer);
 }
 function readFindings(dir) {
   try { return JSON.parse(fs.readFileSync(path.join(dir, 'findings.json'), 'utf8')); } catch { return { findings: [] }; }
@@ -459,22 +497,83 @@ function readOverseerJson(dir) {
   } catch {}
   return {
     version: 1, scanId: null, runs: [],
-    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 },
+    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0, carried: 0 },
     penalties: [], terminated: [], lastAt: null,
   };
+}
+
+/**
+ * What the gate judged, as one value: the claim (title, place, severity) and its evidence. A later
+ * report that changes any of it makes the finding a new claim that needs a verdict of its own.
+ * The status, the id and the folded duplicates are not part of it: the gate sets or moves those.
+ */
+export function claimHash(finding) {
+  const evidence = (finding?.evidence && typeof finding.evidence === 'object' && !Array.isArray(finding.evidence))
+    ? finding.evidence
+    : (typeof finding?.evidence === 'string' && finding.evidence.trim() ? { observed: finding.evidence } : {});
+  // Key order must not matter: a merge can put the same evidence together in another order.
+  const stable = (value) => {
+    if (Array.isArray(value)) return value.map(stable);
+    if (value && typeof value === 'object') return Object.keys(value).sort().map((key) => [key, stable(value[key])]);
+    return value ?? null;
+  };
+  const claim = [
+    String(finding?.title || '').trim(),
+    String(finding?.endpoint || '').trim(),
+    String(finding?.severity || '').trim().toLowerCase(),
+    stable(evidence),
+  ];
+  return createHash('sha256').update(JSON.stringify(claim)).digest('hex').slice(0, 20);
+}
+
+/**
+ * The verdicts the gate has given in this engagement, by claim. The ledger lives in the memory of
+ * the process that runs the swarm and is never read back from the scan directory: the lanes can
+ * write there, and a verdict a lane wrote into findings.json itself must never count as one. It is
+ * kept off scan.json too (not enumerable), so a save does not grow with every reproduction.
+ */
+function gateLedger(state) {
+  if (!(state.gateLedger instanceof Map)) {
+    Object.defineProperty(state, 'gateLedger', { value: new Map(), enumerable: false, writable: true, configurable: true });
+  }
+  return state.gateLedger;
+}
+
+/** The verdict that stands for this finding as it is now; null when there is none or the claim changed since. */
+export function standingVerdict(state, finding) {
+  if (!state || typeof state !== 'object' || !finding) return null;
+  return gateLedger(state).get(claimHash(finding)) || null;
 }
 function coveragePath(dir) {
   return path.join(dir, 'coverage.jsonl');
 }
+// The coverage log only grows, so it is read and parsed again only when it did: its size says so
+// (an append always adds bytes), and the modification time covers a file that was replaced.
+// Nobody changes what this returns; every caller only reads the rows and the map.
+const coverageCache = new Map(); // log file -> { size, mtimeMs, rows, state }
 function readCoverage(dir) {
-  const rows = readCoverageLog(coveragePath(dir));
-  return { rows, state: coverageState(rows) };
+  const file = coveragePath(dir);
+  let stat = null;
+  try { stat = fs.statSync(file); } catch {}
+  const cached = coverageCache.get(file);
+  if (stat && cached && cached.size === stat.size && cached.mtimeMs === stat.mtimeMs) {
+    return { rows: cached.rows, state: cached.state };
+  }
+  const rows = readCoverageLog(file);
+  const state = coverageState(rows);
+  if (stat) coverageCache.set(file, { size: stat.size, mtimeMs: stat.mtimeMs, rows, state });
+  else coverageCache.delete(file);
+  return { rows, state };
 }
 /** Confirmed findings and dollars per team, for the adaptive rival decision. */
 function teamYield(dir, state) {
   const findings = readFindings(dir).findings || [];
   const isRival = (agent) => String(agent || '').startsWith('rival-');
-  const confirmed = findings.filter((finding) => /CONFIRMED/i.test(String(finding.status || '')));
+  // Once a gate pass has run, a claim counts when the gate proved it. What a pass did not reach
+  // stays on the table with the status its lane gave it, and that is not a confirmation.
+  const gateRan = Number(state.overseer?.runs || 0) > 0;
+  const confirmed = findings.filter((finding) => /CONFIRMED/i.test(String(finding.status || ''))
+    && (!gateRan || String(finding.overseer?.verdict || '').toUpperCase() === 'PROVEN'));
   const spent = { rival: 0, primary: 0 };
   for (const rec of Object.values(state.agents || {})) {
     if (!rec || !rec.role) continue;
@@ -822,18 +921,47 @@ function readOverseerMeta(file) {
 }
 
 function overseerPrompt(role, ctx) {
-  const pass = ctx.pass === 'mid-run' ? 'MID-RUN AUDIT' : 'FINAL GATE';
+  const midRun = ctx.pass === 'mid-run';
+  const pass = midRun ? 'MID-RUN AUDIT' : 'FINAL GATE';
   const findings = Array.isArray(ctx.findings) ? ctx.findings : [];
   const scanDir = ctx.scanDir || '';
-  const findingsText = findings.length
-    ? findings.map((f) => {
+  // standing: finding id -> the verdict an earlier pass gave, on a claim that has not changed since.
+  const standing = ctx.standing instanceof Map ? ctx.standing : new Map();
+  const idOf = (f) => String(f?.id || '').trim().toLowerCase();
+  // The claims that matter most come first: a pass that is cut off has then judged the top of the
+  // list, and what it did not reach is the least severe.
+  const open = findings
+    .map((finding, index) => ({ finding, index }))
+    .filter(({ finding }) => !standing.has(idOf(finding)))
+    .sort((a, b) => severityRank(b.finding.severity) - severityRank(a.finding.severity) || a.index - b.index)
+    .map(({ finding }) => finding);
+  const settled = findings.filter((finding) => standing.has(idOf(finding)));
+  const findingsText = open.length
+    ? open.map((f) => {
       const duplicates = Array.isArray(f.duplicates) ? f.duplicates.filter(Boolean) : [];
       const mergedLine = duplicates.length
         ? `\n  merged duplicates (same claim, reported in other words by ${duplicates.length === 1 ? 'another lane/round' : `${duplicates.length} other lanes/rounds`}): ${duplicates.slice(0, 6).map((title) => `"${String(title).slice(0, 110)}"`).join('; ')}${duplicates.length > 6 ? `; +${duplicates.length - 6} more` : ''}`
         : '';
-      return `- ${f.id || 'F-??'} | ${String(f.severity || 'info').toUpperCase()} | ${String(f.status || 'UNDECLARED').toUpperCase()} | reported by ${f.agent || 'unknown'} | ${f.endpoint || 'no endpoint'} | ${f.title || '(untitled)'}${mergedLine}\n  evidence: ${clipText(f.evidence, 420)}`;
+      // A verdict from an earlier pass that no longer stands: a later report changed the claim.
+      const earlier = String(f?.overseer?.verdict || '').toUpperCase();
+      const earlierLine = (earlier === 'PROVEN' || earlier === 'PARTIAL')
+        ? `\n  judged ${earlier} in an earlier pass, but the claim or its evidence changed since: judge it again as it stands now`
+        : '';
+      return `- ${f.id || 'F-??'} | ${String(f.severity || 'info').toUpperCase()} | ${String(f.status || 'UNDECLARED').toUpperCase()} | reported by ${f.agent || 'unknown'} | ${f.endpoint || 'no endpoint'} | ${f.title || '(untitled)'}${mergedLine}${earlierLine}\n  evidence: ${clipText(f.evidence, 420)}`;
     }).join('\n')
-    : '- no findings on the table';
+    : '- nothing is waiting for a verdict';
+  const settledText = settled.length
+    ? `
+Already judged (${settled.length}). An earlier pass gave each of these a verdict, and nothing about the
+claim or its evidence has changed since. That verdict stands: do not replay them. Give one of them
+a new line only when your own work in this pass contradicts it. A finding above that is the same
+hole as one of these gets DUPLICATE <its id>.
+${settled.map((f) => {
+    const verdict = standing.get(idOf(f)) || {};
+    return `- ${f.id || 'F-??'} | ${String(f.severity || 'info').toUpperCase()} | ${String(verdict.verdict || '')} in the ${verdict.pass || 'earlier'} pass | ${f.endpoint || 'no endpoint'} | ${f.title || '(untitled)'}`;
+  }).join('\n')}
+`
+    : '';
   return `You are ONE agent in a multi-agent engagement against ${ctx.url} (${ctx.host}).
 MODE: ${modeBrief(ctx)} The Overseer itself is always read-only: it probes, it never changes state.
 Your role: ${role.title} (id: ${role.id}) - the swarm leader and the final gate.
@@ -850,9 +978,9 @@ Read the raw record yourself. Do not trust the list below and never trust an age
   ${path.join(scanDir, 'findings.json')}
   ${path.join(scanDir, 'board.jsonl')}
   ${path.join(scanDir, 'agents', '<agent-id>', 'events.jsonl')}
-Findings on the table (${findings.length}):
+Findings waiting for your verdict (${open.length}), the most severe first:
 ${findingsText}
-
+${settledText}
 ## Shared board
 Read the board before you start; it is the agents' own story and it is not proof.
   node board.mjs read
@@ -903,8 +1031,12 @@ F-07|DUPLICATE F-03|same hole as F-03, same page and same table|
 EOF
 One line per finding: <findingId>|<PROVEN|PARTIAL|REJECTED|DUPLICATE primaryId>|<why>|<reproduced>
 - The tool prints "accepted N, rejected M". Fix every rejected line and run it again.
-- It appends, so run it as often as you need; every finding gets exactly one line in the end.
-- A finding without a line is unaudited and is deleted from the report.
+- It appends; every finding gets exactly one line in the end. Record your verdicts as you go: run
+  the tool after every few findings, never once at the end. A pass that is cut off keeps exactly
+  what is in the file by then, and nothing that was still in your head.
+- ${midRun
+    ? 'A finding you do not reach in this pass stays on the table for the next pass: it is not approved and it is not deleted.'
+    : 'A finding that has no verdict when the final gate closes is unaudited and is deleted from the report.'}
 
 Then record the summary with the same tool. It validates the JSON and stores it, so a broken
 block is refused at once and you can fix it:
@@ -918,8 +1050,12 @@ If it prints "invalid JSON", correct the block and run it again. End your messag
 sentence; the JSON lives in the file, not in the message.
 
 Rules for the contract:
-- One line for EVERY finding listed above. Leaving one out deletes it from the report: that is
-  not mercy, it is neglect.
+- ${midRun
+    ? `Work down the list from the top: it is ordered by severity. Judge each claim properly before
+  you take the next one. A sound verdict on the top of the list is worth more than a hasty line
+  for every finding; what you leave is judged in a later pass.`
+    : `One line for EVERY finding that is waiting for a verdict, from the top of the list down. Leaving
+  one out deletes it from the report: that is not mercy, it is neglect.`}
 - PROVEN only when your own replay produced the claimed observable result. PARTIAL when the
   mechanism is real but impact or scope is not reproduced: name the missing step in "why"; the
   report will mark it SUSPECTED. REJECTED when it does not reproduce or your probe contradicts it.
@@ -934,7 +1070,7 @@ Rules for the contract:
 
 /** Run one agent round. Resolves with its parsed report. */
 function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0, angle = null, history = '',
-  pass = null, findings = [], maxSpendUsd = null, tag = null }) {
+  pass = null, findings = [], standing = null, verdictFile = null, maxSpendUsd = null, tag = null }) {
   // An Elite engagement burns the same tokens on Flash for the lanes and only the gate on Ultra.
   const gateModel = state.premium && role.id === 'overseer' ? 'ultra' : 'flash';
   const agentId = tag || (retry ? `${role.id}-r${round}-retry${retry}` : `${role.id}-r${round}`);
@@ -956,7 +1092,7 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
 
   const prompt = rolePrompt(role, {
     url: state.url, host: state.host, aggressive: state.aggressive, mode: state.mode,
-    sliceUsd, retry, angle, history, pass, findings, scanDir: dir,
+    sliceUsd, retry, angle, history, pass, findings, standing, scanDir: dir,
     gaps: role.id === 'overseer' ? [] : laneGaps(dir, role.id),
   });
 
@@ -1018,7 +1154,8 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
         // against it, or the gate's own pass would shorten the scan it is judging.
         if (role.id !== 'overseer') state.exploreSpentUsd = (state.exploreSpentUsd || 0) + c;
         state.steps = (state.steps || 0) + 1;
-        save(dir, state);
+        // Not at once: this fires for every step of every lane (see saveSoon).
+        saveSoon(dir, state);
         emit({ type: 'cost', state, agent: rec });
         if (rec.spentUsd >= sliceUsd) {
           rec.error = 'budget slice exhausted';
@@ -1038,7 +1175,8 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
     }
   });
   child.stderr.setEncoding('utf8');
-  child.stderr.on('data', (c) => { if (rec.stderr) rec.stderr += c; else rec.stderr = c; });
+  // The record of a lane is part of scan.json, which is written over and over: keep the tail only.
+  child.stderr.on('data', (c) => { rec.stderr = `${rec.stderr || ''}${c}`.slice(-STDERR_KEEP); });
 
   return new Promise((resolve) => {
     let settled = false;
@@ -1049,7 +1187,13 @@ function runAgent({ id, dir, state, role, round, sliceUsd, env, emit, retry = 0,
       clearInterval(wd);
       events.end();
       live.delete(agentId);
-      const report = parseJson(text);
+      let report = parseJson(text);
+      // The gate's report is its verdict file; its closing message is one sentence. Without this
+      // a gate that did its work was recorded, and shown to the customer, as "no report produced".
+      if (verdictFile) {
+        const lines = readVerdictLines(verdictFile);
+        if (lines.length) report = { ...(report || {}), overseer: { ...((report && report.overseer) || {}), verdicts: lines } };
+      }
       rec.endedAt = Date.now();
       rec.findings = report?.findings?.length || 0;
       rec.steps = rec.steps || 0;
@@ -1170,6 +1314,11 @@ export function mergeReport(dir, report, meta = {}) {
   for (const f of (report?.findings || [])) {
     if (!f || !f.title) continue;
     const next = normalizeEvidence(f);
+    // Only the gate writes a verdict on a finding. A lane that sends one along does not get it in.
+    delete next.overseer;
+    // And the harness numbers the findings. The gate's verdicts are matched by id, so a claim that
+    // brought the id of another finding along would have taken that finding's verdict with it.
+    delete next.id;
     // attribution: the Overseer must know which agent made which claim
     if (meta.agent && !next.agent) next.agent = meta.agent;
     let target = key(f);
@@ -1218,9 +1367,18 @@ export function mergeReport(dir, report, meta = {}) {
  * The Overseer's enforcement pass. Each verdict is matched to a finding (id first, then title):
  *   PROVEN  -> status CONFIRMED + finding.overseer = {verdict, why, reproduced}
  *   PARTIAL -> status SUSPECTED + finding.overseer = {verdict, why, reproduced}
- *   REJECTED or no verdict (unaudited) -> removed from findings.json and archived.
+ *   REJECTED -> removed from findings.json and archived.
  *   DUPLICATE of another finding -> removed and folded into the primary: the primary keeps one
  *   point in the report and the duplicate title/reporter stay visible on it.
+ * A finding that gets no verdict in this pass:
+ *   - keeps the verdict an earlier pass gave it, when the claim and its evidence have not changed
+ *     since (the gate ledger): PROVEN and PARTIAL stay as they were judged, REJECTED is removed
+ *     again. The gate does not pay twice for the same reproduction;
+ *   - is otherwise unaudited: removed and archived. With meta.pending it stays on the table for
+ *     the next pass instead. The swarm runs its gate that way, and removes what nobody judged when
+ *     the final gate closes (meta.closing: the harness ends the round, there is no agent report).
+ * meta.only limits a pass to the findings it was given (a follow-up of the final gate); every
+ * other finding is left exactly as it is, unless the gate wrote a line for it after all.
  * Penalties are applied to state.agents, terminated agents are not retried (state.penalizedRoles),
  * and a run entry is appended to overseer.json. A missing/invalid Overseer report keeps every
  * finding but sets state.overseer.failed: the deterministic verify_claims.mjs gate is the backstop.
@@ -1228,6 +1386,9 @@ export function mergeReport(dir, report, meta = {}) {
 export function applyOverseerReport(dir, state, report, meta = {}) {
   const at = new Date().toISOString();
   const pass = meta.pass || 'final';
+  const keepPending = meta.pending === true;
+  const closing = meta.closing === true;
+  const followUp = meta.followUp === true;
   const file = readOverseerJson(dir);
   if (!file.scanId) file.scanId = state?.id || path.basename(dir);
   const prevOverseer = (state.overseer && typeof state.overseer === 'object') ? state.overseer : {};
@@ -1238,7 +1399,9 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
     rejected: Number(prevTotals.rejected || 0),
     unaudited: Number(prevTotals.unaudited || 0),
     duplicate: Number(prevTotals.duplicate || 0),
+    carried: Number(prevTotals.carried || 0),
   };
+  const noVerdicts = () => ({ proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0, carried: 0 });
   const prev = readFindings(dir);
   const findings = Array.isArray(prev.findings) ? prev.findings : [];
   const overseer = (report && report.overseer && typeof report.overseer === 'object') ? report.overseer : null;
@@ -1246,29 +1409,33 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
 
   // A gate report that judges nothing is not a valid gate report. Keep the findings and leave
   // the deterministic verifier as backstop instead of silently deleting the whole report.
-  if (!verdicts.length) {
+  if (!verdicts.length && !closing) {
     const reason = String(meta.error || 'Overseer returned no valid report (no verdicts)');
-    state.overseer = {
-      ...prevOverseer,
-      runs: Number(prevOverseer.runs || 0),
-      verdicts: totals,
-      penalties: Number(prevOverseer.penalties || 0),
-      terminated: Number(prevOverseer.terminated || 0),
-      lastAt: at,
-      lastPass: pass,
-      failed: true,
-      failedReason: reason,
-    };
-    file.runs = [...(file.runs || []), { pass, at, agent: meta.agent || null, failed: true, error: reason }];
+    file.runs = [...(file.runs || []), { pass, at, agent: meta.agent || null, failed: true, error: reason, ...(followUp ? { followUp: true } : {}) }];
     file.verdicts = totals;
     file.lastAt = at;
     fs.writeFileSync(path.join(dir, 'overseer.json'), JSON.stringify(file, null, 2));
-    appendDossier(dir, [`Overseer ${pass} pass produced no usable verdicts. The findings stay in place and the deterministic verifier is the backstop.`], { role: 'overseer', agent: meta.agent, round: meta.round });
-    state.dossier = readDossier(dir).length;
+    // A follow-up that judged nothing leaves the gate as the pass before it left it: that pass
+    // did judge, and its verdicts are not undone by a helper that fell over.
+    if (!followUp) {
+      state.overseer = {
+        ...prevOverseer,
+        runs: Number(prevOverseer.runs || 0),
+        verdicts: totals,
+        penalties: Number(prevOverseer.penalties || 0),
+        terminated: Number(prevOverseer.terminated || 0),
+        lastAt: at,
+        lastPass: pass,
+        failed: true,
+        failedReason: reason,
+      };
+      appendDossier(dir, [`Overseer ${pass} pass produced no usable verdicts. The findings stay in place and the deterministic verifier is the backstop.`], { role: 'overseer', agent: meta.agent, round: meta.round });
+      state.dossier = readDossier(dir).length;
+    }
     return {
       ok: false, pass, failed: true, failedReason: reason,
       kept: findings.length, removed: 0,
-      verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 }, penalties: 0, terminated: 0,
+      verdicts: noVerdicts(), pending: 0, penalties: 0, terminated: 0,
     };
   }
 
@@ -1281,60 +1448,97 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
     if (id) byId.set(id, v);
     if (v.title) byTitle.set(norm(v.title), v);
   }
+  const ledger = gateLedger(state);
+  const scope = Array.isArray(meta.only) ? new Set(meta.only.map(norm)) : null;
 
   const usedVerdicts = new Set();
-  const runVerdicts = { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 };
+  const runVerdicts = noVerdicts();
   const kept = [];
   const removed = [];
   const folded = [];
+  let pendingCount = 0;
+  const archived = (finding, extra) => ({
+    id: finding.id || '',
+    title: finding.title || '',
+    severity: finding.severity || '',
+    status: finding.status || '',
+    agent: finding.agent || '',
+    ...extra,
+  });
   for (const finding of findings) {
     let match = byId.get(norm(finding.id));
     if (!match && finding.title) match = byTitle.get(norm(finding.title));
+    // Not on this pass's list and no line for it: not judged here, and left exactly as it is.
+    // A line the gate did write counts, also for a finding that was settled: the gate may take
+    // an earlier verdict back when its own work contradicts it.
+    if (scope && !scope.has(norm(finding.id)) && !match) {
+      kept.push(finding);
+      continue;
+    }
     if (match) usedVerdicts.add(match);
     const verdict = String(match?.verdict || '').trim().toUpperCase();
+    const claim = claimHash(finding);
     if (verdict === 'DUPLICATE') {
       // The gate says this finding is the same hole as another: archive it and fold it into the
       // primary after the loop. It is not a rejection; the reporter is not penalised for it.
-      removed.push({
-        id: finding.id || '',
-        title: finding.title || '',
-        severity: finding.severity || '',
-        status: finding.status || '',
-        agent: finding.agent || '',
+      removed.push(archived(finding, {
         verdict: 'DUPLICATE',
         duplicateOf: String(match?.duplicateOf || '').trim(),
         why: String(match?.why || 'duplicate of another finding').slice(0, 2000),
-      });
+      }));
       folded.push({ finding, duplicateOf: String(match?.duplicateOf || '').trim() });
       runVerdicts.duplicate += 1;
       continue;
     }
     if (verdict === 'PROVEN' || verdict === 'PARTIAL') {
+      const why = String(match.why || '').slice(0, 2000);
+      const reproduced = String(match.reproduced || '').slice(0, 6000);
+      ledger.set(claim, { verdict, why, reproduced, pass, at });
       kept.push({
         ...finding,
         status: verdict === 'PROVEN' ? 'CONFIRMED' : 'SUSPECTED',
-        overseer: {
-          verdict,
-          why: String(match.why || '').slice(0, 2000),
-          reproduced: String(match.reproduced || '').slice(0, 6000),
-        },
+        overseer: { verdict, why, reproduced },
       });
       runVerdicts[verdict === 'PROVEN' ? 'proven' : 'partial'] += 1;
-    } else {
-      const rejected = verdict === 'REJECTED';
-      removed.push({
-        id: finding.id || '',
-        title: finding.title || '',
-        severity: finding.severity || '',
-        status: finding.status || '',
-        agent: finding.agent || '',
-        verdict: rejected ? 'REJECTED' : 'UNAUDITED',
-        why: rejected
-          ? String(match?.why || 'rejected by the Overseer: claim not reproduced').slice(0, 2000)
-          : 'unaudited: the Overseer returned no verdict for this finding',
-      });
-      runVerdicts[rejected ? 'rejected' : 'unaudited'] += 1;
+      continue;
     }
+    if (verdict === 'REJECTED') {
+      const why = String(match?.why || 'rejected by the Overseer: claim not reproduced').slice(0, 2000);
+      ledger.set(claim, { verdict: 'REJECTED', why, reproduced: '', pass, at });
+      removed.push(archived(finding, { verdict: 'REJECTED', why }));
+      runVerdicts.rejected += 1;
+      continue;
+    }
+    // No verdict in this pass. What an earlier pass decided about this very claim still stands.
+    const earlier = ledger.get(claim) || null;
+    if (earlier && (earlier.verdict === 'PROVEN' || earlier.verdict === 'PARTIAL')) {
+      kept.push({
+        ...finding,
+        status: earlier.verdict === 'PROVEN' ? 'CONFIRMED' : 'SUSPECTED',
+        overseer: { verdict: earlier.verdict, why: earlier.why, reproduced: earlier.reproduced, carried: true, carriedFrom: earlier.pass },
+      });
+      runVerdicts.carried += 1;
+      continue;
+    }
+    if (earlier && earlier.verdict === 'REJECTED') {
+      removed.push(archived(finding, {
+        verdict: 'REJECTED',
+        carried: true,
+        why: `rejected in the ${earlier.pass} pass and reported again unchanged: ${earlier.why}`.slice(0, 2000),
+      }));
+      runVerdicts.rejected += 1;
+      continue;
+    }
+    if (keepPending) {
+      kept.push(finding);
+      pendingCount += 1;
+      continue;
+    }
+    removed.push(archived(finding, {
+      verdict: 'UNAUDITED',
+      why: 'unaudited: the Overseer returned no verdict for this finding',
+    }));
+    runVerdicts.unaudited += 1;
   }
   // Fold the DUPLICATE findings into their primary: the primary keeps one point in the report and
   // carries the other wordings (and reporters) as duplicates. A duplicate whose primary did not
@@ -1359,7 +1563,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   const appliedPenalties = [];
   const terminatedNow = [];
   const penalizedRoles = Array.isArray(state.penalizedRoles) ? state.penalizedRoles : [];
-  const penaltyInput = Array.isArray(overseer.penalties) ? overseer.penalties : [];
+  const penaltyInput = Array.isArray(overseer?.penalties) ? overseer.penalties : [];
   for (const penalty of penaltyInput) {
     if (!penalty || typeof penalty !== 'object') continue;
     const agentId = String(penalty.agent || '').trim();
@@ -1395,6 +1599,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   totals.rejected += runVerdicts.rejected;
   totals.unaudited += runVerdicts.unaudited;
   totals.duplicate += runVerdicts.duplicate;
+  totals.carried += runVerdicts.carried;
 
   const unmatchedVerdicts = verdicts
     .filter((v) => v && typeof v === 'object' && !usedVerdicts.has(v))
@@ -1403,12 +1608,15 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
 
   file.runs = [...(file.runs || []), {
     pass, at, agent: meta.agent || null, round: meta.round || null,
+    ...(followUp ? { followUp: true } : {}),
+    ...(closing ? { closing: true } : {}),
     verdicts: { ...runVerdicts },
+    ...(pendingCount ? { pending: pendingCount } : {}),
     removed,
     penalties: appliedPenalties,
     terminated: terminatedNow,
     unmatchedVerdicts,
-    summary: String(overseer.summary || '').slice(0, 4000),
+    summary: String(overseer?.summary || '').slice(0, 4000),
     findingsAfter: renumbered.length,
   }];
   file.verdicts = totals;
@@ -1418,7 +1626,8 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
   fs.writeFileSync(path.join(dir, 'overseer.json'), JSON.stringify(file, null, 2));
 
   state.overseer = {
-    runs: Number(prevOverseer.runs || 0) + 1,
+    // Passes of the gate itself; the harness closing a round is not one.
+    runs: Number(prevOverseer.runs || 0) + (closing ? 0 : 1),
     verdicts: totals,
     penalties: Number(prevOverseer.penalties || 0) + appliedPenalties.length,
     terminated: Number(prevOverseer.terminated || 0) + terminatedNow.length,
@@ -1426,14 +1635,29 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
     lastPass: pass,
     failed: false,
     failedReason: null,
+    // Claims still waiting for a verdict after this pass; none once the final gate has closed.
+    open: pendingCount,
   };
   state.findings = renumbered.length;
 
+  // The dossier keeps three sentences of an entry, so the line never has more.
   const foldedNote = runVerdicts.duplicate
     ? ` ${runVerdicts.duplicate} duplicate${runVerdicts.duplicate === 1 ? '' : 's'} folded into another finding.`
     : '';
-  const verdictLine = `Overseer ${pass} pass: ${runVerdicts.proven} proven, ${runVerdicts.partial} partial, ${runVerdicts.rejected} rejected, ${runVerdicts.unaudited} unaudited.${foldedNote} ${renumbered.length} finding(s) allowed into the report, ${removed.length} removed.`;
-  const thoughts = Array.isArray(report.thoughts) ? report.thoughts : [];
+  const carriedNote = runVerdicts.carried ? `, ${runVerdicts.carried} kept on an earlier verdict` : '';
+  const swept = removed.filter((entry) => entry.verdict === 'UNAUDITED').length;
+  let verdictLine;
+  if (closing) {
+    verdictLine = swept
+      ? `Overseer ${pass} gate closed: ${swept} finding(s) never got a verdict and leave the report. ${renumbered.length} finding(s) allowed into the report.`
+      : `Overseer ${pass} gate closed: nothing new to judge${carriedNote}. ${renumbered.length} finding(s) allowed into the report.`;
+  } else {
+    const tail = pendingCount
+      ? ` ${pendingCount} still waiting for a verdict.`
+      : ` ${renumbered.length} finding(s) allowed into the report, ${removed.length} removed.`;
+    verdictLine = `Overseer ${pass} pass: ${runVerdicts.proven} proven, ${runVerdicts.partial} partial, ${runVerdicts.rejected} rejected, ${runVerdicts.unaudited} unaudited${carriedNote}.${foldedNote}${tail}`;
+  }
+  const thoughts = Array.isArray(report?.thoughts) ? report.thoughts : [];
   appendDossier(dir, [...thoughts.slice(0, 2), verdictLine], { role: 'overseer', agent: meta.agent, round: meta.round });
   state.dossier = readDossier(dir).length;
 
@@ -1441,6 +1665,7 @@ export function applyOverseerReport(dir, state, report, meta = {}) {
     ok: true, pass,
     kept: renumbered.length, removed: removed.length,
     verdicts: runVerdicts, totals,
+    pending: pendingCount,
     penalties: appliedPenalties.length, terminated: terminatedNow.length,
     findings: renumbered,
   };
@@ -1542,8 +1767,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   state.overseerReserveFraction = split.overseer;
   state.overseer = {
     runs: 0,
-    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 },
-    penalties: 0, terminated: 0, lastAt: null, failed: false, failedReason: null,
+    verdicts: { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0, carried: 0 },
+    penalties: 0, terminated: 0, lastAt: null, failed: false, failedReason: null, open: 0,
   };
   save(dir, state);
   // Bigger budgets buy more parallel pressure and more total agent attempts. Exploration may
@@ -1552,30 +1777,62 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   const exploreCapUsd = budgetUsd * split.explore;
   const overseerReserveUsd = budgetUsd * split.overseer;
 
-  // One Overseer pass: judge the findings on the table, re-prove what it can, and enforce its
-  // verdicts in findings.json. Runs outside the concurrent queue, with reserved budget.
-  const runOverseerPass = async (passLabel) => {
+  // What the gate has done so far: how many passes of each kind, and what the mid-run ones cost.
+  const gate = { passes: { 'mid-run': 0, final: 0 }, midRunSpentUsd: 0 };
+  /**
+   * The findings on the table, by what the gate still owes them. `open` waits for a verdict;
+   * `standing` (finding id -> verdict) was judged by an earlier pass and has not changed since.
+   * A claim that was rejected and came back unchanged is in neither: the next pass removes it again.
+   */
+  const gateTable = () => {
+    const table = readFindings(dir).findings || [];
+    const open = [];
+    const standing = new Map();
+    const listed = [];
+    for (const finding of table) {
+      const verdict = standingVerdict(state, finding);
+      if (verdict && verdict.verdict === 'REJECTED') continue;
+      listed.push(finding);
+      if (verdict) standing.set(String(finding.id || '').trim().toLowerCase(), verdict);
+      else open.push(finding);
+    }
+    return { table, listed, open, standing };
+  };
+
+  // One Overseer pass: judge the findings that wait for a verdict, re-prove what it can, and
+  // enforce its verdicts in findings.json. Runs outside the concurrent queue, with reserved budget.
+  // What a pass does not reach stays on the table for the next one; closeGate() ends the round.
+  const runOverseerPass = async (passLabel, { followUp = 0 } = {}) => {
     if (!overseerRole) return null;
-    const current = readFindings(dir).findings || [];
+    const { listed, open, standing } = gateTable();
     const remainingUsd = Math.max(0, budgetUsd - (state.spentUsd || 0));
-    const share = passLabel === 'mid-run' ? OVERSEER_MID_RUN_SHARE : 1;
-    const wantedUsd = Math.max(OVERSEER_MIN_SLICE_USD, overseerReserveUsd * share);
-    const sliceUsd = remainingUsd > 0
-      ? Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, remainingUsd))
+    // All mid-run passes share one part of the reserve; the first may use all of it, as before.
+    const wantedUsd = passLabel === 'mid-run'
+      ? Math.max(OVERSEER_MIN_SLICE_USD, overseerReserveUsd * OVERSEER_MID_RUN_SHARE - gate.midRunSpentUsd)
+      : Math.max(OVERSEER_MIN_SLICE_USD, overseerReserveUsd);
+    // A follow-up keeps a margin under the cap: it must not turn a finished run into one that
+    // ran out of budget.
+    const spendableUsd = followUp ? Math.max(0, remainingUsd - GATE_FOLLOWUP_MARGIN_USD) : remainingUsd;
+    const sliceUsd = spendableUsd > 0
+      ? Math.max(OVERSEER_MIN_SLICE_USD, Math.min(wantedUsd, spendableUsd))
       : OVERSEER_MIN_SLICE_USD;
+    gate.passes[passLabel] = (gate.passes[passLabel] || 0) + 1;
+    // Every pass is its own agent with its own log: overseer-final, overseer-final-2, ...
+    const passName = gate.passes[passLabel] > 1 ? `${passLabel}-${gate.passes[passLabel]}` : passLabel;
     state.phase = `overseer-${passLabel}`;
     save(dir, state);
     // Every verdict and the summary land in these files; the message only carries a sentence.
-    const verdictFile = path.join(dir, `overseer-verdicts-${passLabel}.jsonl`);
-    const metaFile = path.join(dir, `overseer-meta-${passLabel}.json`);
+    const verdictFile = path.join(dir, `overseer-verdicts-${passName}.jsonl`);
+    const metaFile = path.join(dir, `overseer-meta-${passName}.json`);
     try { fs.rmSync(verdictFile, { force: true }); } catch {}
     try { fs.rmSync(metaFile, { force: true }); } catch {}
     const { rec, report } = await runAgent({
       id, dir, state, role: overseerRole, round: state.rounds || 1, sliceUsd,
       env: { ...env, HMW_VERDICTS: verdictFile, HMW_OVERSEER_META: metaFile }, emit,
       retry: 0, angle: null, history: priorHistory,
-      pass: passLabel, findings: current, tag: `overseer-${passLabel}`,
+      pass: passLabel, findings: listed, standing, verdictFile, tag: `overseer-${passName}`,
     });
+    if (passLabel === 'mid-run') gate.midRunSpentUsd += Number(rec.spentUsd || 0);
     const verdictLines = readVerdictLines(verdictFile);
     const meta = readOverseerMeta(metaFile);
     // The files are the authority; the parsed message is the fallback for a gate that ignored them.
@@ -1595,12 +1852,64 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
       : (report ? 'Overseer returned a report without usable verdicts' : (rec.error || 'Overseer produced no report'));
     const result = applyOverseerReport(dir, state, effectiveReport, {
       pass: passLabel, agent: rec.id, round: state.rounds || 1, error: gateError,
+      // What this pass did not reach is not deleted here: it waits for the next pass.
+      pending: true,
+      // A follow-up only speaks about the claims it was given; the rest was settled before it.
+      ...(followUp ? { followUp: true, only: open.map((finding) => finding.id) } : {}),
     });
     state.dossier = readDossier(dir).length;
     state.phase = 'swarm';
     save(dir, state);
     emit({ type: 'overseer', state, agent: rec, overseer: result });
     return result;
+  };
+
+  /**
+   * A mid-run audit is due: claims wait for a verdict and the mid-run part of the reserve is not
+   * spent. The first audit takes any claim (after round 2, or the first later round that has one);
+   * a later one waits until MIDRUN_MIN_OPEN claims have gathered.
+   */
+  const midRunDue = (round) => {
+    if (!overseerRole || round < 2 || cancelled.has(runKey)) return false;
+    if (budgetUsd - (state.spentUsd || 0) <= 0) return false;
+    const waiting = gateTable().open.length;
+    if (!waiting) return false;
+    if (!gate.passes['mid-run']) return true;
+    const leftUsd = overseerReserveUsd * OVERSEER_MID_RUN_SHARE - gate.midRunSpentUsd;
+    return waiting >= MIDRUN_MIN_OPEN && leftUsd >= OVERSEER_MIN_SLICE_USD;
+  };
+
+  /**
+   * The end of the final gate. Every finding that stays has a verdict the gate gave on the claim as
+   * it stands now; what no pass judged leaves the report, and the run says how many and how severe
+   * instead of losing them without a word. A gate that judged nothing at all keeps every finding
+   * (state.overseer.failed): the deterministic verifier is then the only gate, as it always was.
+   */
+  const closeGate = () => {
+    if (state.overseer?.failed === true) return;
+    const { table, open, standing } = gateTable();
+    if (!gate.passes.final) {
+      // Everything on the table was judged by a mid-run pass and has not changed since: no agent
+      // has to run to say so again. The round is closed on those verdicts.
+      if (table.length) applyOverseerReport(dir, state, null, { pass: 'final', closing: true, round: state.rounds || 1 });
+    } else {
+      // Whatever has no standing verdict now: the claims no pass judged, and a rejected claim
+      // that came back unchanged while a pass could not speak about it.
+      const unsettled = table.filter((finding) => !standing.has(String(finding.id || '').trim().toLowerCase()));
+      if (unsettled.length) {
+        applyOverseerReport(dir, state, null, {
+          pass: 'final', closing: true, round: state.rounds || 1,
+          only: unsettled.map((finding) => finding.id),
+        });
+      }
+      if (open.length) {
+        const highOrCritical = open.filter((finding) => severityRank(finding.severity) >= 4).length;
+        state.overseer.unjudgedRemoved = { total: open.length, highOrCritical };
+        console.error(`[swarm] ${id}: the final gate closed with ${open.length} finding(s) nobody judged; they leave the report (${highOrCritical} high or critical)`);
+      }
+    }
+    state.dossier = readDossier(dir).length;
+    save(dir, state);
   };
 
   let active = exploreRoles.map((r) => ({ role: r, round: 1, retry: 0, angle: null }));
@@ -1661,10 +1970,12 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     await Promise.all(Array.from({ length: Math.min(maxConcurrent, queue.length || 1) }, worker));
     save(dir, state);
 
-    // Mid-run gate: after round 2 the Overseer judges what the swarm is about to claim.
-    // Only when there is something to judge and budget left; the final pass stays reserved.
-    const budgetLeftUsd = budgetUsd - (state.spentUsd || 0);
-    if (round === 2 && overseerRole && (readFindings(dir).findings || []).length && budgetLeftUsd > 0) {
+    // Mid-run gate: after round 2, and after any later round that leaves enough claims waiting,
+    // the Overseer judges what the swarm is about to claim and takes a fabricating lane off before
+    // the next round (midRunDue). Not when the swarm stops here anyway: the final gate follows at
+    // once, and a mid-run pass in front of it would only build the same context twice.
+    const goesOn = survivors.length + retries.length > 0 && (state.exploreSpentUsd || 0) < exploreCapUsd;
+    if (goesOn && midRunDue(round)) {
       await runOverseerPass('mid-run');
     }
 
@@ -1704,10 +2015,20 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     active = next;
   }
 
-  // The final gate. After this pass findings.json holds only what the Overseer re-proved or
-  // partially confirmed; report_ai.mjs and verify_claims.mjs never see rejected claims.
+  // The final gate. After it findings.json holds only what the Overseer re-proved or partially
+  // confirmed; report_ai.mjs and verify_claims.mjs never see rejected or unjudged claims.
   if (!cancelled.has(runKey) && overseerRole && (readFindings(dir).findings || []).length) {
-    await runOverseerPass('final');
+    if (gateTable().open.length) {
+      await runOverseerPass('final');
+      // A pass that was cut off before it reached every claim: a fresh pass, with an empty
+      // context, goes on with what is left, while there is budget for it.
+      for (let followUp = 1; followUp <= MAX_GATE_FOLLOWUPS; followUp++) {
+        if (cancelled.has(runKey) || !gateTable().open.length) break;
+        if (budgetUsd - (state.spentUsd || 0) - GATE_FOLLOWUP_MARGIN_USD < OVERSEER_MIN_SLICE_USD) break;
+        await runOverseerPass('final', { followUp });
+      }
+    }
+    if (!cancelled.has(runKey)) closeGate();
   }
   state.findings = (readFindings(dir).findings || []).length;
   try {
@@ -1758,7 +2079,11 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
     coverage: state.coverage,
     overseerReserveUsd: Number(overseerReserveUsd.toFixed(4)),
     overseerPasses: state.overseer?.runs || 0,
-    overseerVerdicts: state.overseer?.verdicts || { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0 },
+    overseerMidRunPasses: gate.passes['mid-run'],
+    overseerFinalPasses: gate.passes.final,
+    overseerVerdicts: state.overseer?.verdicts || { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0, carried: 0 },
+    // Claims the final gate closed on without a verdict from any pass (null: there were none).
+    overseerUnjudgedRemoved: state.overseer?.unjudgedRemoved || null,
     overseerTerminated: state.overseer?.terminated || 0,
     penalizedRoles: state.penalizedRoles || [],
   };
@@ -1766,6 +2091,8 @@ export async function startSwarm({ id, url, budgetUsd, aggressive, consent, prem
   emit({ type: 'done', state });
   swarmBus.delete(id);
   cancelled.delete(runKey);
+  // A worker runs one engagement after another: nothing of this one stays behind in memory.
+  coverageCache.delete(coveragePath(dir));
   return state;
 }
 

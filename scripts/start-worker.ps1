@@ -1,8 +1,8 @@
 # Starts the production worker against the local portal in real-scan mode.
 # Reads the worker token from apps/web/.env.local (never prints it), then runs worker/worker.mjs.
 #
-#   pwsh -File scripts/start-worker.ps1                 # real scan, one DSH agent (DeepSeek model)
-#   $env:HMW_SCAN_ENGINE='swarm'; pwsh -File scripts/start-worker.ps1   # ten-lane swarm
+#   pwsh -File scripts/start-worker.ps1                 # real scan: the swarm with its Overseer (as in production)
+#   $env:HMW_SCAN_ENGINE='agent'; pwsh -File scripts/start-worker.ps1   # one DSH agent, development only
 #   $env:HMW_SCAN_ADAPTER='mock'; pwsh -File scripts/start-worker.ps1   # old demo scan
 #
 # This machine only: the local portal on :3123 and the egress override 203.0.113.10.
@@ -20,7 +20,7 @@ $env:HMW_WEB_URL = if ($env:HMW_WEB_URL) { $env:HMW_WEB_URL } else { 'http://loc
 $env:HMW_WORKER_TOKEN = $token
 $env:HMW_EGRESS_IP = if ($env:HMW_EGRESS_IP) { $env:HMW_EGRESS_IP } else { '203.0.113.10' }
 $env:HMW_SCAN_ADAPTER = if ($env:HMW_SCAN_ADAPTER) { $env:HMW_SCAN_ADAPTER } else { 'swarm' }
-$env:HMW_SCAN_ENGINE = if ($env:HMW_SCAN_ENGINE) { $env:HMW_SCAN_ENGINE } else { 'agent' }
+$env:HMW_SCAN_ENGINE = if ($env:HMW_SCAN_ENGINE) { $env:HMW_SCAN_ENGINE } else { 'swarm' }
 $env:DSH_HOME = if ($env:DSH_HOME) { $env:DSH_HOME } else { Join-Path $env:USERPROFILE '.dsh' }
 $env:DSH_PRICING_FILE = if ($env:DSH_PRICING_FILE) { $env:DSH_PRICING_FILE } else { Join-Path $repo 'pricing.deepseek.json' }
 $env:HMW_SCAN_MODEL = if ($env:HMW_SCAN_MODEL) { $env:HMW_SCAN_MODEL } else { 'deepseek-flash' }

@@ -24,7 +24,7 @@ That guide is not official and only covers the local Web UI. It is useful as a s
 
 The scan and report engine grew, but it stays plain Node 24.9+ and adds no new Linux services:
 
-- `swarm.mjs` now runs **ten specialist lanes** (mapper, frontend, api, cloud, authz, session, injector, logic, exploiter, chain) plus the in-run **Overseer** which independently re-proves claims and removes rejected/unaudited findings. Roster tiers depend on mode and budget: core 3 below $8, recon 6, standard 8, full 10 on aggressive runs from $18. Budget shares are dynamic: 85% of the run budget split by role weight, 15% reserved for the Overseer. Capacity: up to 10 concurrent agents and 64 agent attempts per run (`capacityFor`).
+- `swarm.mjs` now runs **ten specialist lanes** (mapper, frontend, api, cloud, authz, session, injector, logic, exploiter, chain) plus the in-run **Overseer** which independently re-proves claims and removes rejected/unaudited findings. Roster tiers depend on mode and budget: core 3 below $8, recon 6, standard 8, full 10 on aggressive runs from $18. Budget shares are dynamic: 85% of the run budget split by role weight, 15% reserved for the Overseer. Capacity: up to 10 concurrent agents and 256 agent attempts per run (`capacityFor`).
 - The report path is gated by `verify_claims.mjs`: a claims phase (raw evidence vs claim, earned/unearned testflags, double-opinion, recommended status) and a blocking `--copy` phase. `report_ai.mjs` refuses to run without `verification.json`; `report_kit_build.mjs` refuses to publish without a fresh passing copy audit and only renders target-returned flags. The production worker must run the pipeline in this order:
 
 ```text
@@ -100,7 +100,7 @@ The test container was removed after the check. No API key was written to the wo
 - [ ] Run a controlled scan against a local authorized lab.
 - [x] Port `runner.mjs` and `swarm.mjs` to the shared DSH launcher.
 - [ ] Run a full swarm on Linux (full ten-lane tier, not the old five roles).
-- [ ] Run `node overseer-selftest.mjs` on Linux (87 passed / 0 failed).
+- [ ] Run `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` on Linux (both: 0 failed).
 - [ ] Run the two-gate report pipeline on a fixture: blocked copy → exit 1; clean copy → exit 0; builder refuses without `--force`.
 - [ ] Confirm `overseer.json`, `verification.json` and the dossier are only inside the encrypted bundle.
 - [ ] Soak a full-tier run (10 agents + Chromium/nuclei) and monitor RAM, child processes, DeepSeek rate limits and cost per step.
@@ -267,7 +267,7 @@ the worker uses Flash and for an Elite run Ultra automatically from `run.premium
 - Chromium/Chrome and Playwright dependencies
 - nuclei and templates
 - `verify_claims.mjs`, `overseer-selftest.mjs` and the report pipeline scripts in the checkout
-- `node overseer-selftest.mjs` = 87/0 and the two-gate pipeline verified on a fixture
+- `node overseer-selftest.mjs` and `node swarm-gate-selftest.mjs` = 0 failed, and the two-gate pipeline verified on a fixture
 - outbound HTTPS only
 - WireGuard to the egress gateway
 - worker token and run directory

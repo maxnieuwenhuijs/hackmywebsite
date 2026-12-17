@@ -9,10 +9,13 @@
 //   Also checks mergeReport's near-duplicate folding and verdict.mjs's DUPLICATE grammar.
 // It also checks the scaled swarm: role weights, budget-aware roster tiers, dynamic shares,
 // capacity and each role's prompt.
+// And the gate over several passes: a verdict that stands for an unchanged claim is carried and
+// not paid for twice, a changed claim needs a new verdict, a pass leaves what it did not reach on
+// the table, a follow-up only speaks about its own list, and the harness closes the final gate.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { applyOverseerReport, capacityFor, mergeReport, rolePrompt, ROLES, selectRoster } from './swarm.mjs';
+import { applyOverseerReport, capacityFor, claimHash, mergeReport, rolePrompt, ROLES, selectRoster, standingVerdict } from './swarm.mjs';
 
 const HERE = import.meta.dirname;
 const SCRATCH = path.join(HERE, '_overseer-test');
@@ -184,7 +187,7 @@ const dossier = readJsonl(path.join(DIR, 'dossier.jsonl'));
 check('gate reports ok', result.ok === true, JSON.stringify(result.verdicts));
 check('gate pass label is final', result.pass === 'final', String(result.pass));
 check('verdict counts are 1 proven / 1 partial / 1 rejected / 1 unaudited',
-  eq(result.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 }), JSON.stringify(result.verdicts));
+  eq(result.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0, carried: 0 }), JSON.stringify(result.verdicts));
 check('kept count is 2 and removed count is 2', result.kept === 2 && result.removed === 2, `kept=${result.kept} removed=${result.removed}`);
 check('findings.json holds only the two approved findings', findings.length === 2, JSON.stringify(findings.map((f) => f.id)));
 
@@ -231,7 +234,7 @@ check('fabricating agent is terminated: survived=false + status/error',
 check('terminated role is in state.penalizedRoles', Array.isArray(state.penalizedRoles) && state.penalizedRoles.includes('exploiter'), JSON.stringify(state.penalizedRoles));
 check('state.overseer updated (runs/verdicts/penalties/terminated/lastAt)',
   state.overseer?.runs === 1
-  && eq(state.overseer?.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 })
+  && eq(state.overseer?.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0, carried: 0 })
   && state.overseer?.penalties === 1
   && state.overseer?.terminated === 1
   && typeof state.overseer?.lastAt === 'string'
@@ -242,12 +245,12 @@ check('state.findings and state.dossier reflect the gate', state.findings === 2 
 // ---------- assertions: overseer.json ----------
 check('overseer.json written with scanId and one run', overseerFile.scanId === 'scan-overseer-selftest' && (overseerFile.runs || []).length === 1, JSON.stringify({ scanId: overseerFile.scanId, runs: (overseerFile.runs || []).length }));
 check('overseer.json run entry has verdict counts, penalties and timestamp',
-  eq(run.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 })
+  eq(run.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0, carried: 0 })
   && Array.isArray(run.penalties) && run.penalties.length === 1
   && typeof run.at === 'string'
   && run.findingsAfter === 2,
   JSON.stringify({ verdicts: run.verdicts, penalties: run.penalties?.length, at: run.at, findingsAfter: run.findingsAfter }));
-check('overseer.json totals accumulate the run', eq(overseerFile.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0 }), JSON.stringify(overseerFile.verdicts));
+check('overseer.json totals accumulate the run', eq(overseerFile.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 1, duplicate: 0, carried: 0 }), JSON.stringify(overseerFile.verdicts));
 check('overseer.json records the terminated agent', (overseerFile.terminated || []).includes('exploiter-r1'), JSON.stringify(overseerFile.terminated));
 
 // ---------- assertions: dossier ----------
@@ -257,8 +260,10 @@ check('dossier has an Overseer entry with the verdict line', Boolean(verdictLine
 check('dossier keeps the Overseer thoughts', overseerEntries.some((entry) => /testflag was written by the agent/.test(String(entry.text))), JSON.stringify(overseerEntries.map((e) => e.text)));
 
 // ---------- second pass: mid-run approval, then a final gate over new claims ----------
-// Simulate the round loop: after the mid-run pass a new finding was merged. The final pass must
-// re-judge everything, accumulate state, keep ids stable and only add role penalties on terminate.
+// Simulate the round loop: after the mid-run pass a new finding was merged. The final pass judges
+// what is new, accumulates state, keeps ids stable and only adds role penalties on terminate. A
+// finding an earlier pass judged, whose claim and evidence have not changed, keeps that verdict
+// without a new line: the gate does not pay twice for the same reproduction.
 const afterMidRun = readJson(path.join(DIR, 'findings.json'));
 afterMidRun.findings.push({
   id: 'F-03',
@@ -290,7 +295,7 @@ const secondReport = {
       { findingId: 'F-04', verdict: 'DUPLICATE', duplicateOf: 'F-01', why: 'same export endpoint and same receipt rows as F-01, in other words' },
     ],
     penalties: [{ agent: 'injector-r1', reason: 'reported XSS the target escapes', terminate: false }],
-    summary: 'Final gate: one claim re-proven, one XSS claim rejected, the partial claim left unaudited.',
+    summary: 'Final gate: one claim re-proven, one XSS claim rejected, the partial claim not judged again.',
   },
   thoughts: ['The search payload was escaped by the target.'],
   tested: ['GET /api/admin/receipts/export - 200 - replay clean'],
@@ -300,10 +305,28 @@ const finalFindings = readJson(path.join(DIR, 'findings.json')).findings;
 const finalOverseer = readJson(path.join(DIR, 'overseer.json'));
 const injector = state.agents['injector-r1'] || {};
 
-check('second pass re-judges and keeps only the re-proven finding', secondResult.ok === true && finalFindings.length === 1 && finalFindings[0].id === 'F-01' && finalFindings[0].status === 'CONFIRMED', JSON.stringify(finalFindings.map((f) => [f.id, f.status])));
-check('second pass removes the newly merged rejected claim and the unaudited one', secondResult.verdicts.proven === 1 && secondResult.verdicts.rejected === 1 && secondResult.verdicts.unaudited === 1 && secondResult.verdicts.duplicate === 1, JSON.stringify(secondResult.verdicts));
+check('second pass keeps the re-proven finding and the one whose earlier verdict still stands',
+  secondResult.ok === true && finalFindings.length === 2
+  && finalFindings[0].id === 'F-01' && finalFindings[0].status === 'CONFIRMED'
+  && finalFindings[1].id === 'F-02' && finalFindings[1].status === 'SUSPECTED',
+  JSON.stringify(finalFindings.map((f) => [f.id, f.status])));
+check('second pass removes the newly merged rejected claim, folds the duplicate and counts the carried verdict',
+  eq(secondResult.verdicts, { proven: 1, partial: 0, rejected: 1, unaudited: 0, duplicate: 1, carried: 1 }),
+  JSON.stringify(secondResult.verdicts));
+check('a finding without a new line keeps the verdict of the earlier pass, and says so',
+  finalFindings[1]?.title === 'Receipt PDF endpoint accepts a foreign tenant id'
+  && finalFindings[1]?.overseer?.verdict === 'PARTIAL'
+  && finalFindings[1]?.overseer?.carried === true
+  && finalFindings[1]?.overseer?.carriedFrom === 'final'
+  && /generic error page/.test(String(finalFindings[1]?.overseer?.why))
+  && String(finalFindings[1]?.overseer?.reproduced).includes('receipt not found'),
+  JSON.stringify(finalFindings[1]?.overseer));
+check('a finding judged again in this pass carries the new verdict, not a carried one',
+  finalFindings[0]?.overseer?.verdict === 'PROVEN' && finalFindings[0]?.overseer?.carried === undefined
+  && /replayed again in the final gate/.test(String(finalFindings[0]?.overseer?.why)),
+  JSON.stringify(finalFindings[0]?.overseer));
 check('DUPLICATE finding is folded into the primary: one point in the report, the other title on it',
-  finalFindings.length === 1
+  finalFindings.filter((f) => /receipt/i.test(String(f.title)) && /export/i.test(String(f.title))).length === 1
   && Array.isArray(finalFindings[0].duplicates)
   && finalFindings[0].duplicates.some((title) => /hands out every customer receipt/.test(String(title)))
   && finalFindings[0].title === 'Anonymous admin export leaks every customer receipt',
@@ -316,17 +339,18 @@ check('the duplicate reporter stays on the primary and is not penalised for the 
   && !(state.agents['api-r1']?.overseerPenalty === true),
   JSON.stringify({ mergedAgents: finalFindings[0]?.mergedAgents }));
 const dossierAfterDupes = readJsonl(path.join(DIR, 'dossier.jsonl'));
-check('dossier verdict line names the folded duplicate',
-  dossierAfterDupes.some((entry) => /Overseer final pass: 1 proven, 0 partial, 1 rejected, 1 unaudited\. 1 duplicate folded into another finding\./.test(String(entry.text))),
+check('dossier verdict line names the carried verdict and the folded duplicate, in the three sentences the dossier keeps',
+  dossierAfterDupes.some((entry) => /^Overseer final pass: 1 proven, 0 partial, 1 rejected, 0 unaudited, 1 kept on an earlier verdict\. 1 duplicate folded into another finding\. 2 finding\(s\) allowed into the report, 2 removed\.$/.test(String(entry.text))),
   JSON.stringify(dossierAfterDupes.map((entry) => entry.text).slice(-4)));
 check('state.overseer accumulates across passes and clears failed',
   state.overseer?.runs === 2
-  && eq(state.overseer?.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 2, duplicate: 1 })
+  && eq(state.overseer?.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 1, duplicate: 1, carried: 1 })
   && state.overseer?.penalties === 2
   && state.overseer?.terminated === 1
-  && state.overseer?.failed === false,
+  && state.overseer?.failed === false
+  && state.overseer?.open === 0,
   JSON.stringify(state.overseer));
-check('overseer.json totals accumulate across passes', eq(finalOverseer.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 2, duplicate: 1 }) && (finalOverseer.runs || []).length === 2, JSON.stringify(finalOverseer.verdicts));
+check('overseer.json totals accumulate across passes', eq(finalOverseer.verdicts, { proven: 2, partial: 1, rejected: 2, unaudited: 1, duplicate: 1, carried: 1 }) && (finalOverseer.runs || []).length === 2, JSON.stringify(finalOverseer.verdicts));
 check('a warning penalty marks the agent but does not terminate the role',
   injector.overseerPenalty === true && injector.survived === true && !state.penalizedRoles.includes('injector'),
   JSON.stringify({ penalty: injector.overseerPenalty, survived: injector.survived, roles: state.penalizedRoles }));
@@ -558,9 +582,26 @@ const wiringChecks = {
   'overseer stays on the roster': swarmSource.includes('if (overseerRole && !roster.includes(overseerRole)) roster.push(overseerRole);'),
   'overseer excluded from the concurrent queue': swarmSource.includes("const exploreRoles = roster.filter((r) => r.id !== 'overseer');")
     && swarmSource.includes('let active = exploreRoles.map'),
-  'mid-run pass after round 2': swarmSource.includes("round === 2 && overseerRole && (readFindings(dir).findings || []).length && budgetLeftUsd > 0"),
+  'mid-run pass from round 2 on, when claims wait and the swarm goes on': swarmSource.includes('if (goesOn && midRunDue(round)) {')
+    && swarmSource.includes('if (!overseerRole || round < 2 || cancelled.has(runKey)) return false;')
+    && swarmSource.includes("if (!gate.passes['mid-run']) return true;")
+    && swarmSource.includes('return waiting >= MIDRUN_MIN_OPEN && leftUsd >= OVERSEER_MIN_SLICE_USD;'),
+  'mid-run passes share one part of the reserve': swarmSource.includes('overseerReserveUsd * OVERSEER_MID_RUN_SHARE - gate.midRunSpentUsd')
+    && swarmSource.includes("if (passLabel === 'mid-run') gate.midRunSpentUsd += Number(rec.spentUsd || 0);"),
   'mid-run pass invoked': swarmSource.includes("await runOverseerPass('mid-run');"),
   'final pass invoked': swarmSource.includes("await runOverseerPass('final');"),
+  'final gate goes on in a fresh pass over what is left, inside the budget': swarmSource.includes("await runOverseerPass('final', { followUp });")
+    && swarmSource.includes('for (let followUp = 1; followUp <= MAX_GATE_FOLLOWUPS; followUp++) {')
+    && swarmSource.includes('if (budgetUsd - (state.spentUsd || 0) - GATE_FOLLOWUP_MARGIN_USD < OVERSEER_MIN_SLICE_USD) break;'),
+  'a pass leaves what it did not reach on the table': swarmSource.includes('pending: true,')
+    && swarmSource.includes('...(followUp ? { followUp: true, only: open.map((finding) => finding.id) } : {}),'),
+  'the final gate is closed by the harness, never on a failed gate': swarmSource.includes('if (!cancelled.has(runKey)) closeGate();')
+    && swarmSource.includes('if (state.overseer?.failed === true) return;')
+    && swarmSource.indexOf('closeGate();') < swarmSource.indexOf("state.status = state.status === 'running' ? 'COMPLETE'"),
+  'the gate reads its verdicts from the ledger in memory, not from the scan directory': swarmSource.includes('const verdict = standingVerdict(state, finding);')
+    && swarmSource.includes("Object.defineProperty(state, 'gateLedger', { value: new Map(), enumerable: false, writable: true, configurable: true });"),
+  'a metered step does not rewrite scan.json at once': swarmSource.includes('saveSoon(dir, state);')
+    && swarmSource.includes('const SAVE_THROTTLE_MS = 1000;'),
   'final pass before COMPLETE': swarmSource.indexOf("runOverseerPass('final')") >= 0
     && swarmSource.indexOf("runOverseerPass('final')") < swarmSource.indexOf("state.status = state.status === 'running' ? 'COMPLETE'"),
   'exploration capped at 0.85': swarmSource.includes('const exploreCapUsd = budgetUsd * split.explore;')
@@ -722,6 +763,323 @@ check('overseer prompt explains duplicate claims and the DUPLICATE verdict',
 check('overseer brief names DUPLICATE and merged duplicates',
   /DUPLICATE <primary id>/.test(overseerRole.brief) && /merged duplicates/i.test(overseerRole.brief),
   'overseer brief misses the duplicate contract');
+
+// ---------- the gate over several passes: ledger, carried verdicts, pending, follow-up, closing ----------
+const LEDGER_DIR = path.join(SCRATCH, 'scan-gate-ledger');
+fs.rmSync(LEDGER_DIR, { recursive: true, force: true });
+fs.mkdirSync(LEDGER_DIR, { recursive: true });
+const claimOf = (id, title, severity, endpoint, observed) => ({
+  id, title, severity, status: 'CONFIRMED', agent: 'authz-r1', endpoint,
+  evidence: { request: endpoint, response: 'HTTP/1.1 200 OK', observed },
+});
+const rejectedClaim = claimOf('F-02', 'Admin page opens without a login', 'critical', 'GET /admin', 'admin table rendered');
+writeJson(path.join(LEDGER_DIR, 'findings.json'), {
+  findings: [
+    claimOf('F-01', 'Invoice of another customer is readable', 'high', 'GET /api/invoices/1042', 'foreign invoice returned'),
+    rejectedClaim,
+    claimOf('F-03', 'Debug header leaks the framework version', 'low', 'GET /', 'x-powered-by header'),
+    claimOf('F-04', 'Password reset token is reusable', 'high', 'POST /api/reset', 'second use accepted'),
+    claimOf('F-05', 'Order total can be set by the client', 'medium', 'POST /api/orders', 'total accepted'),
+  ],
+});
+const ledgerState = { id: 'scan-gate-ledger', agents: {} };
+const ledgerFindings = () => readJson(path.join(LEDGER_DIR, 'findings.json')).findings;
+const titlesOf = (list) => list.map((f) => f.title);
+
+// claimHash: the claim and its evidence, and nothing the gate itself sets or moves.
+const hashBase = claimOf('F-01', 'Invoice of another customer is readable', 'high', 'GET /api/invoices/1042', 'foreign invoice returned');
+check('claimHash ignores id, status, reporter, folded duplicates, the verdict and the order of the evidence keys',
+  claimHash(hashBase) === claimHash({
+    ...hashBase, id: 'F-09', status: 'SUSPECTED', agent: 'api-r2', duplicates: ['other words'], mergedAgents: ['api-r2'],
+    overseer: { verdict: 'PROVEN' },
+    evidence: { observed: 'foreign invoice returned', response: 'HTTP/1.1 200 OK', request: 'GET /api/invoices/1042' },
+  }),
+  `${claimHash(hashBase)}`);
+check('claimHash changes with the title, the place, the severity and the evidence',
+  new Set([
+    claimHash(hashBase),
+    claimHash({ ...hashBase, title: 'Invoice of another customer is writable' }),
+    claimHash({ ...hashBase, endpoint: 'GET /api/invoices/1043' }),
+    claimHash({ ...hashBase, severity: 'critical' }),
+    claimHash({ ...hashBase, evidence: { ...hashBase.evidence, observed: 'foreign invoice and card number returned' } }),
+  ]).size === 5,
+  'two different claims share one hash');
+
+// A mid-run pass as the swarm runs it: what it does not reach stays on the table.
+const midRunResult = applyOverseerReport(LEDGER_DIR, ledgerState, {
+  overseer: {
+    verdicts: [
+      { findingId: 'F-01', verdict: 'PROVEN', why: 'replayed the invoice read', reproduced: 'GET /api/invoices/1042 - 200 - {"customer":"other"}' },
+      { findingId: 'F-02', verdict: 'REJECTED', why: 'the page redirects to the login' },
+      { findingId: 'F-03', verdict: 'PARTIAL', why: 'header seen, no impact shown' },
+    ],
+  },
+}, { pass: 'mid-run', agent: 'overseer-mid-run', round: 2, pending: true });
+const afterMidRunPass = ledgerFindings();
+const dossierOf = (dir) => readJsonl(path.join(dir, 'dossier.jsonl')).map((entry) => entry.text);
+check('a pass leaves what it did not reach on the table: not approved and not deleted',
+  midRunResult.ok === true && midRunResult.pending === 2
+  && eq(midRunResult.verdicts, { proven: 1, partial: 1, rejected: 1, unaudited: 0, duplicate: 0, carried: 0 })
+  && eq(titlesOf(afterMidRunPass), [
+    'Invoice of another customer is readable',
+    'Debug header leaks the framework version',
+    'Password reset token is reusable',
+    'Order total can be set by the client',
+  ])
+  && afterMidRunPass[2].overseer === undefined && afterMidRunPass[3].overseer === undefined
+  && ledgerState.overseer?.open === 2,
+  JSON.stringify({ result: midRunResult.verdicts, pending: midRunResult.pending, table: titlesOf(afterMidRunPass) }));
+check('the dossier line of such a pass says how many claims still wait',
+  dossierOf(LEDGER_DIR).some((text) => /^Overseer mid-run pass: 1 proven, 1 partial, 1 rejected, 0 unaudited\. 2 still waiting for a verdict\.$/.test(String(text))),
+  JSON.stringify(dossierOf(LEDGER_DIR)));
+check('the ledger knows the judged claims, and it is kept out of scan.json',
+  standingVerdict(ledgerState, afterMidRunPass[0])?.verdict === 'PROVEN'
+  && standingVerdict(ledgerState, afterMidRunPass[1])?.verdict === 'PARTIAL'
+  && standingVerdict(ledgerState, rejectedClaim)?.verdict === 'REJECTED'
+  && standingVerdict(ledgerState, afterMidRunPass[2]) === null
+  && !JSON.stringify(ledgerState).includes('gateLedger')
+  && !Object.keys(ledgerState).includes('gateLedger'),
+  JSON.stringify(Object.keys(ledgerState)));
+
+// The lanes go on. One reports the rejected claim again, unchanged. One sends a verdict of its own
+// along with a new claim. One adds evidence to the finding the gate already proved.
+// The second one also claims the id of the finding the gate proved.
+mergeReport(LEDGER_DIR, { findings: [rejectedClaim] }, { agent: 'logic-r3' });
+mergeReport(LEDGER_DIR, {
+  findings: [{
+    id: 'F-01',
+    title: 'Tenant export answers for every tenant', severity: 'critical', status: 'CONFIRMED', endpoint: 'GET /api/export',
+    evidence: { request: 'GET /api/export', response: 'HTTP/1.1 200 OK', observed: 'rows of every tenant' },
+    overseer: { verdict: 'PROVEN', why: 'the lane says so itself', reproduced: 'GET /api/export - 200' },
+  }],
+}, { agent: 'api-r3' });
+mergeReport(LEDGER_DIR, {
+  findings: [{
+    title: 'Invoice of another customer is readable', severity: 'high', status: 'CONFIRMED', endpoint: 'GET /api/invoices/1042',
+    evidence: { observed: 'foreign invoice returned, with the card number on it' },
+  }],
+}, { agent: 'authz-r3' });
+const beforeFinal = ledgerFindings();
+const byTitle = (list, pattern) => list.find((f) => pattern.test(String(f.title)));
+const forged = byTitle(beforeFinal, /Tenant export/);
+const changed = byTitle(beforeFinal, /Invoice of another customer/);
+check('a lane cannot write a verdict: mergeReport drops the one it sends along',
+  Boolean(forged) && forged.overseer === undefined && standingVerdict(ledgerState, forged) === null,
+  JSON.stringify(forged));
+check('a lane cannot pick the id of its finding: the harness numbers them, and no two share one',
+  forged?.id === 'F-06' && new Set(beforeFinal.map((f) => f.id)).size === beforeFinal.length
+  && eq(beforeFinal.map((f) => f.id), ['F-01', 'F-02', 'F-03', 'F-04', 'F-05', 'F-06']),
+  JSON.stringify(beforeFinal.map((f) => [f.id, f.title.slice(0, 30)])));
+check('new evidence on a judged finding makes it a new claim: the old verdict no longer stands',
+  changed?.overseer?.verdict === 'PROVEN' && standingVerdict(ledgerState, changed) === null,
+  JSON.stringify(changed?.evidence));
+
+// The table as startSwarm lays it out for the gate.
+const tableFor = (state, list) => {
+  const listed = [];
+  const open = [];
+  const standing = new Map();
+  for (const finding of list) {
+    const verdict = standingVerdict(state, finding);
+    if (verdict && verdict.verdict === 'REJECTED') continue;
+    listed.push(finding);
+    if (verdict) standing.set(String(finding.id).toLowerCase(), verdict);
+    else open.push(finding);
+  }
+  return { listed, open, standing };
+};
+const finalTable = tableFor(ledgerState, beforeFinal);
+const finalGatePrompt = rolePrompt(overseerRole, { ...promptCtx, scanDir: LEDGER_DIR, pass: 'final', findings: finalTable.listed, standing: finalTable.standing });
+const midRunGatePrompt = rolePrompt(overseerRole, { ...promptCtx, scanDir: LEDGER_DIR, pass: 'mid-run', findings: finalTable.listed, standing: finalTable.standing });
+const waitingPart = finalGatePrompt.slice(finalGatePrompt.indexOf('Findings waiting for your verdict'), finalGatePrompt.indexOf('## Shared board'));
+const at = (text) => waitingPart.indexOf(text);
+check('the gate gets the waiting claims by severity: critical, then high, then medium',
+  /Findings waiting for your verdict \(4\), the most severe first:/.test(waitingPart)
+  && at('Tenant export answers for every tenant') > 0
+  && at('Tenant export answers for every tenant') < at('Invoice of another customer is readable')
+  && at('Invoice of another customer is readable') < at('Password reset token is reusable')
+  && at('Password reset token is reusable') < at('Order total can be set by the client'),
+  waitingPart.slice(0, 900));
+check('a finding judged by an earlier pass is listed as already judged, without its evidence, and is not to be replayed',
+  /Already judged \(1\)\./.test(waitingPart)
+  && /That verdict stands: do not replay them\./.test(waitingPart)
+  && /\| LOW \| PARTIAL in the mid-run pass \| GET \/ \| Debug header leaks the framework version/.test(waitingPart)
+  && at('Debug header leaks the framework version') > at('Already judged (1)'),
+  waitingPart.slice(-700));
+check('a finding whose claim changed since its verdict is back on the list, and the gate is told why',
+  /judged PROVEN in an earlier pass, but the claim or its evidence changed since: judge it again as it stands now/.test(waitingPart)
+  && at('judged PROVEN in an earlier pass') > at('Invoice of another customer is readable')
+  && at('judged PROVEN in an earlier pass') < at('Password reset token is reusable'),
+  waitingPart.slice(0, 900));
+check('a rejected claim that came back unchanged is not put before the gate again',
+  !finalGatePrompt.includes('Admin page opens without a login') && beforeFinal.some((f) => f.title === 'Admin page opens without a login'),
+  'the rejected claim is on the gate list again');
+check('the gate records its verdicts as it goes, in every pass',
+  /Record your verdicts as you go: run\s+the tool after every few findings, never once at the end\./.test(finalGatePrompt)
+  && /A pass that is cut off keeps exactly\s+what is in the file by then/.test(finalGatePrompt)
+  && /Record your verdicts as you go/.test(midRunGatePrompt),
+  'the flush rule is missing from the gate prompt');
+check('the final gate must give every waiting claim a line; a mid-run audit may leave the rest for the next pass',
+  /A finding that has no verdict when the final gate closes is unaudited and is deleted from the report\./.test(finalGatePrompt)
+  && /One line for EVERY finding that is waiting for a verdict, from the top of the list down\./.test(finalGatePrompt)
+  && !/stays on the table for the next pass/.test(finalGatePrompt)
+  && /A finding you do not reach in this pass stays on the table for the next pass: it is not approved and it is not deleted\./.test(midRunGatePrompt)
+  && /Work down the list from the top: it is ordered by severity\./.test(midRunGatePrompt)
+  && !midRunGatePrompt.includes('when the final gate closes'),
+  'the pass rules are missing or mixed up');
+
+// The final pass: it proves the changed claim again, rejects the lane's own "verdict" and runs out
+// before the last two claims.
+const idOfTitle = (pattern) => byTitle(ledgerFindings(), pattern)?.id;
+const finalPassResult = applyOverseerReport(LEDGER_DIR, ledgerState, {
+  overseer: {
+    verdicts: [
+      { findingId: idOfTitle(/Tenant export/), verdict: 'REJECTED', why: 'the export asks for a session' },
+      { findingId: idOfTitle(/Invoice of another customer/), verdict: 'PROVEN', why: 'replayed with the new evidence', reproduced: 'GET /api/invoices/1042 - 200 - {"card":"4111"}' },
+    ],
+  },
+}, { pass: 'final', agent: 'overseer-final', round: 4, pending: true });
+const afterFinalPass = ledgerFindings();
+const finalRun = readJson(path.join(LEDGER_DIR, 'overseer.json')).runs.at(-1);
+check('the final pass keeps the standing verdict, judges the changed claim again and removes the returned rejection without a new line',
+  eq(finalPassResult.verdicts, { proven: 1, partial: 0, rejected: 2, unaudited: 0, duplicate: 0, carried: 1 })
+  && finalPassResult.pending === 2
+  && eq(titlesOf(afterFinalPass), [
+    'Invoice of another customer is readable',
+    'Debug header leaks the framework version',
+    'Password reset token is reusable',
+    'Order total can be set by the client',
+  ])
+  && byTitle(afterFinalPass, /Debug header/).overseer?.carried === true
+  && byTitle(afterFinalPass, /Debug header/).overseer?.carriedFrom === 'mid-run'
+  && byTitle(afterFinalPass, /Debug header/).status === 'SUSPECTED'
+  && byTitle(afterFinalPass, /Invoice of another/).overseer?.carried === undefined
+  && standingVerdict(ledgerState, byTitle(afterFinalPass, /Invoice of another/))?.verdict === 'PROVEN',
+  JSON.stringify({ verdicts: finalPassResult.verdicts, pending: finalPassResult.pending, table: titlesOf(afterFinalPass) }));
+check('the returned rejection is archived as rejected again, marked as carried, with the first reason',
+  (finalRun.removed || []).some((r) => r.title === 'Admin page opens without a login' && r.verdict === 'REJECTED' && r.carried === true
+    && /rejected in the mid-run pass and reported again unchanged: the page redirects to the login/.test(String(r.why))),
+  JSON.stringify(finalRun.removed));
+
+// A follow-up pass only speaks about the claims it was given.
+const resetId = idOfTitle(/Password reset/);
+const orderId = idOfTitle(/Order total/);
+const followUpResult = applyOverseerReport(LEDGER_DIR, ledgerState, {
+  overseer: { verdicts: [{ findingId: resetId, verdict: 'PARTIAL', why: 'the token is accepted twice, no account was taken' }] },
+}, { pass: 'final', agent: 'overseer-final-2', round: 4, pending: true, followUp: true, only: [resetId, orderId] });
+check('a follow-up judges its own list and leaves the settled findings exactly as they are',
+  followUpResult.ok === true
+  && eq(followUpResult.verdicts, { proven: 0, partial: 1, rejected: 0, unaudited: 0, duplicate: 0, carried: 0 })
+  && followUpResult.pending === 1
+  && eq(ledgerFindings().slice(0, 2), afterFinalPass.slice(0, 2))
+  && byTitle(ledgerFindings(), /Password reset/).status === 'SUSPECTED'
+  && ledgerState.overseer?.open === 1 && ledgerState.overseer?.runs === 3,
+  JSON.stringify({ verdicts: followUpResult.verdicts, pending: followUpResult.pending, runs: ledgerState.overseer?.runs }));
+const beforeDeadFollowUp = ledgerFindings();
+const deadFollowUp = applyOverseerReport(LEDGER_DIR, ledgerState, null, {
+  pass: 'final', agent: 'overseer-final-3', round: 4, pending: true, followUp: true, only: [idOfTitle(/Order total/)], error: 'stalled - killed',
+});
+check('a follow-up that judges nothing does not undo the gate: nothing fails, nothing changes',
+  deadFollowUp.ok === false && deadFollowUp.failed === true
+  && ledgerState.overseer?.failed === false && ledgerState.overseer?.runs === 3
+  && eq(ledgerFindings(), beforeDeadFollowUp)
+  && readJson(path.join(LEDGER_DIR, 'overseer.json')).runs.at(-1).followUp === true
+  && !dossierOf(LEDGER_DIR).some((text) => /produced no usable verdicts/.test(String(text))),
+  JSON.stringify({ result: deadFollowUp, failed: ledgerState.overseer?.failed }));
+
+// The harness closes the final gate: what nobody judged leaves the report, and it is said aloud.
+const closingResult = applyOverseerReport(LEDGER_DIR, ledgerState, null, {
+  pass: 'final', closing: true, round: 4, only: [idOfTitle(/Order total/)],
+});
+const closedFindings = ledgerFindings();
+const closingRun = readJson(path.join(LEDGER_DIR, 'overseer.json')).runs.at(-1);
+check('closing the gate removes the claim nobody judged and archives it as unaudited',
+  closingResult.ok === true
+  && eq(closingResult.verdicts, { proven: 0, partial: 0, rejected: 0, unaudited: 1, duplicate: 0, carried: 0 })
+  && closingRun.closing === true
+  && (closingRun.removed || []).length === 1 && closingRun.removed[0].verdict === 'UNAUDITED' && closingRun.removed[0].title === 'Order total can be set by the client'
+  && eq(titlesOf(closedFindings), ['Invoice of another customer is readable', 'Debug header leaks the framework version', 'Password reset token is reusable'])
+  && eq(closedFindings.map((f) => f.id), ['F-01', 'F-02', 'F-03']),
+  JSON.stringify({ verdicts: closingResult.verdicts, run: closingRun, table: titlesOf(closedFindings) }));
+check('after the gate closed every finding in the report has a verdict the gate gave on the claim as it stands',
+  closedFindings.length === 3
+  && closedFindings.every((f) => ['PROVEN', 'PARTIAL'].includes(standingVerdict(ledgerState, f)?.verdict))
+  && closedFindings.every((f) => f.status === (standingVerdict(ledgerState, f).verdict === 'PROVEN' ? 'CONFIRMED' : 'SUSPECTED'))
+  && closedFindings.every((f) => f.overseer?.verdict === standingVerdict(ledgerState, f).verdict),
+  JSON.stringify(closedFindings.map((f) => [f.id, f.status, f.overseer?.verdict])));
+check('closing is the harness, not a pass of the gate: no run is counted, nothing waits, the gate did not fail',
+  ledgerState.overseer?.runs === 3 && ledgerState.overseer?.open === 0 && ledgerState.overseer?.failed === false
+  && ledgerState.overseer?.lastPass === 'final'
+  && eq(ledgerState.overseer?.verdicts, { proven: 2, partial: 2, rejected: 3, unaudited: 1, duplicate: 0, carried: 1 }),
+  JSON.stringify(ledgerState.overseer));
+check('the dossier says what the closed gate left out',
+  dossierOf(LEDGER_DIR).some((text) => /^Overseer final gate closed: 1 finding\(s\) never got a verdict and leave the report\. 3 finding\(s\) allowed into the report\.$/.test(String(text))),
+  JSON.stringify(dossierOf(LEDGER_DIR).slice(-3)));
+
+// A follow-up may take an earlier verdict back: a line it writes for a settled finding counts.
+const TAKEBACK_DIR = path.join(SCRATCH, 'scan-gate-takeback');
+fs.rmSync(TAKEBACK_DIR, { recursive: true, force: true });
+fs.mkdirSync(TAKEBACK_DIR, { recursive: true });
+writeJson(path.join(TAKEBACK_DIR, 'findings.json'), {
+  findings: [
+    claimOf('F-01', 'Invoice of another customer is readable', 'high', 'GET /api/invoices/1042', 'foreign invoice returned'),
+    claimOf('F-02', 'Password reset token is reusable', 'high', 'POST /api/reset', 'second use accepted'),
+    claimOf('F-03', 'Order total can be set by the client', 'medium', 'POST /api/orders', 'total accepted'),
+  ],
+});
+const takebackState = { id: 'scan-gate-takeback', agents: {} };
+applyOverseerReport(TAKEBACK_DIR, takebackState, {
+  overseer: { verdicts: [{ findingId: 'F-01', verdict: 'PROVEN', why: 'replayed', reproduced: 'GET /api/invoices/1042 - 200' }] },
+}, { pass: 'final', agent: 'overseer-final', pending: true });
+const takebackResult = applyOverseerReport(TAKEBACK_DIR, takebackState, {
+  overseer: {
+    verdicts: [
+      { findingId: 'F-02', verdict: 'PROVEN', why: 'the second use is accepted', reproduced: 'POST /api/reset - 200' },
+      { findingId: 'F-01', verdict: 'REJECTED', why: 'the invoice was my own test account after all' },
+    ],
+  },
+}, { pass: 'final', agent: 'overseer-final-2', pending: true, followUp: true, only: ['F-02', 'F-03'] });
+const takebackFindings = readJson(path.join(TAKEBACK_DIR, 'findings.json')).findings;
+check('a follow-up that writes a line for a settled finding is heard: the earlier verdict is taken back',
+  eq(takebackResult.verdicts, { proven: 1, partial: 0, rejected: 1, unaudited: 0, duplicate: 0, carried: 0 })
+  && takebackResult.pending === 1
+  && eq(takebackFindings.map((f) => [f.title, f.status]), [
+    ['Password reset token is reusable', 'CONFIRMED'],
+    ['Order total can be set by the client', 'CONFIRMED'],
+  ])
+  && takebackFindings[1].overseer === undefined
+  && standingVerdict(takebackState, claimOf('F-01', 'Invoice of another customer is readable', 'high', 'GET /api/invoices/1042', 'foreign invoice returned'))?.verdict === 'REJECTED',
+  JSON.stringify({ verdicts: takebackResult.verdicts, table: takebackFindings.map((f) => [f.id, f.title, f.status, f.overseer?.verdict]) }));
+
+// No final pass had to run: a mid-run pass judged everything and nothing changed since.
+const SETTLED_DIR = path.join(SCRATCH, 'scan-gate-settled');
+fs.rmSync(SETTLED_DIR, { recursive: true, force: true });
+fs.mkdirSync(SETTLED_DIR, { recursive: true });
+writeJson(path.join(SETTLED_DIR, 'findings.json'), {
+  findings: [
+    claimOf('F-01', 'Invoice of another customer is readable', 'high', 'GET /api/invoices/1042', 'foreign invoice returned'),
+    claimOf('F-02', 'Debug header leaks the framework version', 'low', 'GET /', 'x-powered-by header'),
+  ],
+});
+const settledState = { id: 'scan-gate-settled', agents: {} };
+applyOverseerReport(SETTLED_DIR, settledState, {
+  overseer: {
+    verdicts: [
+      { findingId: 'F-01', verdict: 'PROVEN', why: 'replayed', reproduced: 'GET /api/invoices/1042 - 200' },
+      { findingId: 'F-02', verdict: 'PARTIAL', why: 'header seen' },
+    ],
+  },
+}, { pass: 'mid-run', agent: 'overseer-mid-run', round: 2, pending: true });
+const settledResult = applyOverseerReport(SETTLED_DIR, settledState, null, { pass: 'final', closing: true, round: 3 });
+const settledFindings = readJson(path.join(SETTLED_DIR, 'findings.json')).findings;
+check('a gate with nothing new to judge is closed on the verdicts that stand, without a pass and without a failure',
+  settledResult.ok === true
+  && eq(settledResult.verdicts, { proven: 0, partial: 0, rejected: 0, unaudited: 0, duplicate: 0, carried: 2 })
+  && settledFindings.length === 2
+  && settledFindings[0].status === 'CONFIRMED' && settledFindings[1].status === 'SUSPECTED'
+  && settledState.overseer?.runs === 1 && settledState.overseer?.failed === false && settledState.overseer?.lastPass === 'final'
+  && dossierOf(SETTLED_DIR).some((text) => /^Overseer final gate closed: nothing new to judge, 2 kept on an earlier verdict\. 2 finding\(s\) allowed into the report\.$/.test(String(text))),
+  JSON.stringify({ result: settledResult.verdicts, state: settledState.overseer, dossier: dossierOf(SETTLED_DIR) }));
 
 // ---------- summary ----------
 console.log('');
